@@ -1,0 +1,510 @@
+.section-heading h2,
+.habits-section-heading h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.section-heading p,
+.habits-section-heading p {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.habits-section {
+  margin-bottom: 28px;
+}
+
+.habits-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  gap: 15px;
+}
+
+.habits-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+
+.habits-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 5px;
+}
+
+.filter-tabs button {
+  font-size: 9px;
+  background: transparent;
+  padding: 7px 11px;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.filter-tabs button.active {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #00000002;
+}
+
+.habits-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0 9px;
+  color: #989aa3;
+  background: var(--surface);
+}
+
+.habit-search input {
+  border: 0;
+  background: transparent;
+  font-size: 9px;
+  height: 29px;
+  min-width: 0;
+  width: 115px;
+  color: var(--text);
+}
+
+.habit-search input:focus {
+  outline: 0;
+}
+
+.habit-search:focus-within {
+  outline: 2px solid #828ab9;
+}
+
+.habit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.habit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px 18px 13px;
+  box-shadow: var(--shadow);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.habit-card:hover {
+  box-shadow: 0 5px 15px #242a4d10;
+  transform: translateY(-2px);
+}
+
+.habit-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.habit-icon {
+  height: 37px;
+  width: 37px;
+  border-radius: 10px;
+  background: var(--tone-light);
+  color: var(--tone);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.habit-category {
+  font-size: 8px;
+  color: var(--tone);
+  padding: 4px 6px;
+  background: var(--tone-light);
+  border-radius: 4px;
+}
+
+.habit-menu {
+  margin-left: auto;
+  position: relative;
+}
+
+.habit-menu summary {
+  list-style: none;
+  cursor: pointer;
+  color: #9d9fa9;
+  padding: 2px;
+  display: flex;
+  border-radius: 5px;
+}
+
+.habit-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.habit-menu-items {
+  position: absolute;
+  right: -5px;
+  top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface);
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  box-shadow: 0 8px 25px #161c3b20;
+  min-width: 145px;
+  z-index: 10;
+}
+
+.habit-menu-items button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  background: transparent;
+  text-align: left;
+  font-size: 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.habit-menu-items button:hover {
+  background: var(--bg);
+}
+
+.habit-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  overflow-wrap: anywhere;
+}
+
+.habit-description {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.habit-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  margin: 20px 0 15px;
+}
+
+.habit-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.habit-day > span {
+  font-size: 8px;
+  color: #9a9ba3;
+}
+
+.habit-day.current > span {
+  color: var(--tone);
+  font-weight: 700;
+}
+
+.habit-day > button {
+  width: 100%;
+  max-width: 37px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: #b2b3bb;
+  font-size: 9px;
+  padding: 0;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+
+.habit-day > button:not(:disabled):hover {
+  border-color: var(--tone);
+  background: var(--tone-light);
+  transform: translateY(-1px);
+}
+
+.habit-day > button.completed {
+  background: var(--tone-light);
+  border-color: transparent;
+  color: var(--tone);
+}
+
+.habit-day.current > button {
+  outline: 1px solid var(--tone);
+  outline-offset: 2px;
+}
+
+.habit-day > button.completed:disabled {
+  opacity: 0.75;
+}
+
+.habit-day > button.rest {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+.habit-day > button.future {
+  opacity: 0.5;
+}
+
+.habit-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.habit-progress {
+  height: 3px;
+  background: var(--track);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.habit-progress i {
+  display: block;
+  height: 100%;
+  background: var(--tone-fill);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.add-habit-card {
+  border: 1px dashed #cfd1db;
+  background: transparent;
+  min-height: 250px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9496a2;
+  gap: 13px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.add-habit-card > span {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #9296aa;
+}
+
+.add-habit-card > strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.add-habit-card > p {
+  font-size: 9px;
+  color: #a4a6ae;
+  margin-top: -5px;
+}
+
+.add-habit-card:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.ranking-progress .habit-progress {
+  width: 110px;
+}
+
+.achievement-card .habit-progress {
+  width: 80%;
+  margin-top: 26px;
+  background: var(--track);
+}
+
+.achievement-card:not(.unlocked) .habit-progress i {
+  background: #b5b7c5;
+}
+
+.empty-state {
+  padding: 52px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state > svg {
+  color: #8f94b2;
+  margin-bottom: 17px;
+}
+
+.empty-state h2,
+.empty-state h3 {
+  font-size: 19px;
+  color: var(--text);
+  font-weight: 550;
+  margin-bottom: 9px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.empty-state .button {
+  margin-top: 20px;
+}
+
+.empty-inline {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  padding: 15px 0;
+}
+
+.habit-day > span,
+.streak-label,
+.streak-label strong,
+.weekly-label > span,
+.map-labels,
+.month-label,
+.chart-value,
+.chart-day,
+.chart-note,
+.app-footer > .footer-brand > span,
+.app-footer > span {
+  color: var(--muted);
+}
+
+.habit-reminder {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.habit-quantity {
+  margin: 12px 0 2px;
+}
+
+.habit-quantity > div {
+  font-size: 10px;
+  color: var(--muted);
+  gap: 4px;
+}
+
+.habit-quantity svg {
+  color: var(--tone);
+}
+
+.habit-quantity strong,
+.quantity-meter strong {
+  margin-left: auto;
+  color: var(--tone);
+}
+
+.habit-quantity progress,
+.quantity-meter progress {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--track);
+  color: var(--tone);
+  margin-top: 5px;
+}
+
+.habit-quantity progress::-webkit-progress-bar,
+.quantity-meter progress::-webkit-progress-bar {
+  background: var(--track);
+}
+
+.habit-quantity progress::-webkit-progress-value,
+.quantity-meter progress::-webkit-progress-value {
+  background: var(--tone);
+  border-radius: 9px;
+}
+
+.habit-quantity progress::-moz-progress-bar,
+.quantity-meter progress::-moz-progress-bar {
+  background: var(--tone);
+  border-radius: 9px;
+}
+
+.habit-day > button.partial {
+  background: var(--tone-light);
+  border-color: var(--tone);
+  color: var(--tone);
+}
+
+.quantity-control {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  gap: 8px;
+  align-items: end;
+}
+
+.quantity-control .button {
+  width: 40px;
+  height: 42px;
+  padding: 0;
+}
+
+.quantity-meter {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.quantity-meter svg {
+  color: var(--tone);
+}
+
+.remove-progress {
+  margin-right: auto;
+}

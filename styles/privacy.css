@@ -1,0 +1,92 @@
+.privacy-page {
+  width: min(740px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 64px) 16px;
+}
+
+.privacy-back,
+.privacy-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.privacy-back {
+  width: max-content;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.privacy-card {
+  padding: clamp(22px, 6vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.privacy-card header {
+  margin: 28px 0 20px;
+}
+
+.privacy-card h1 {
+  font-size: clamp(27px, 5vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+
+.privacy-card h2 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.privacy-card section {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.privacy-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.privacy-card p + p {
+  margin-top: 8px;
+}
+
+.privacy-card p.privacy-kicker,
+.privacy-card p a {
+  color: var(--accent);
+}
+
+.privacy-card p a,
+.privacy-note a,
+.app-footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-link {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-delete-link {
+  align-self: flex-start;
+  color: #b14942;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-delete-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,9 @@
+project_id = "ritmo-habits"
+
+# A função valida o token do usuário e a autenticação recente no Supabase Auth.
+[functions.ritmo-account]
+verify_jwt = false
+
+# O agendador usa um token dedicado, validado pela função.
+[functions.ritmo-reminders]
+verify_jwt = false

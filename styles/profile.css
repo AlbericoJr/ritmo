@@ -1,0 +1,149 @@
+.avatar {
+  height: 34px;
+  width: 34px;
+  display: inline-grid;
+  place-items: center;
+  background: #eee6d9;
+  color: #8b795a;
+  border: 3px solid var(--surface);
+  outline: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 10px;
+  letter-spacing: 0.2px;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+
+.avatar.small {
+  height: 32px;
+  width: 32px;
+}
+
+.profile-avatar-button {
+  display: inline-grid;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.profile-avatar-button:not(:disabled):hover .avatar {
+  outline-color: var(--accent);
+}
+
+.avatar {
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar.avatar-preset {
+  background: var(--tone-light);
+  color: var(--tone);
+}
+
+.avatar.avatar-large {
+  width: 72px;
+  height: 72px;
+  font-size: 20px;
+}
+
+.avatar-large svg {
+  width: 31px;
+  height: 31px;
+}
+
+.avatar-settings,
+.avatar-editor-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-editor {
+  display: grid;
+  gap: 18px;
+}
+
+.avatar-editor-preview p,
+.avatar-editor-status {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+.avatar-editor-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatar-upload {
+  position: relative;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.avatar-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.avatar-upload:focus-within {
+  outline: 3px solid #7a84bf;
+  outline-offset: 3px;
+}
+
+.avatar-options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.avatar-options legend {
+  margin-bottom: 9px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.avatar-choice {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 9px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--tone-light);
+  color: var(--tone);
+  font-size: 11px;
+}
+
+.avatar-choice[aria-pressed='true'] {
+  border-color: var(--tone);
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+
+.avatar-initials {
+  margin-top: 12px;
+}
+
+.avatar-initials[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

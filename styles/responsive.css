@@ -1,0 +1,1154 @@
+@media (min-width: 1600px) {
+  .sidebar {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+  .main-content {
+    padding-top: 44px;
+  }
+  .page-heading {
+    margin-bottom: 28px;
+  }
+  .stats-grid {
+    gap: 20px;
+  }
+  .stat-card {
+    padding: 21px 23px;
+  }
+  .stat-label {
+    font-size: 12px;
+  }
+  .stat-bottom {
+    font-size: 10px;
+  }
+  .stat-status {
+    font-size: 9px;
+  }
+  .habit-card {
+    padding: 21px;
+  }
+  .habit-card h3 {
+    font-size: 15px;
+  }
+  .habit-description {
+    font-size: 11px;
+  }
+  .habit-category {
+    font-size: 9px;
+  }
+  .habit-day > span {
+    font-size: 9px;
+  }
+  .habit-day > button {
+    max-width: 43px;
+    font-size: 10px;
+  }
+  .habit-week {
+    gap: 10px;
+  }
+  .habit-card-bottom .streak-label,
+  .weekly-label > span,
+  .complete-button {
+    font-size: 10px;
+  }
+  .section-heading h2 {
+    font-size: 16px;
+  }
+  .section-heading p {
+    font-size: 11px;
+  }
+  .sidebar-tip {
+    margin-top: 60px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .sidebar {
+    padding: 25px 14px 0;
+  }
+  .sidebar-brand {
+    padding-left: 10px;
+  }
+  .main-content {
+    padding: 30px 26px 0;
+  }
+  .topbar {
+    padding: 0 26px;
+  }
+  .page-heading h1 {
+    font-size: 26px;
+  }
+  .stat-card {
+    padding: 15px 14px;
+  }
+  .stat-status {
+    font-size: 7px;
+  }
+  .stat-status.purple {
+    display: none;
+  }
+  .habit-card {
+    padding: 15px 14px 12px;
+  }
+  .habit-week {
+    gap: 5px;
+  }
+  .weekly-label > span {
+    display: none;
+  }
+  .plant-art {
+    right: -17px;
+    opacity: 0.8;
+    width: 145px;
+  }
+  .growth-card {
+    padding: 24px 19px;
+  }
+  .growth-card h2 {
+    font-size: 20px;
+  }
+  .sidebar-tip {
+    margin-top: 35px;
+  }
+  .map-controls select {
+    max-width: 125px;
+  }
+  .demo-banner p > span {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sidebar {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+  .workspace-label {
+    font-size: 9px;
+  }
+  .nav-item {
+    font-size: 11px;
+    padding: 12px 10px;
+    gap: 9px;
+  }
+  .sidebar-tip {
+    padding: 17px 15px;
+  }
+  .sidebar-tip p {
+    font-size: 17px;
+  }
+  .sidebar-user > .icon-button {
+    width: 23px;
+  }
+  .sidebar-user > div > span {
+    font-size: 8px;
+  }
+  .main-content {
+    padding: 25px 23px 0;
+  }
+  .topbar {
+    padding: 0 23px;
+  }
+  .page-heading h1 {
+    font-size: 25px;
+    max-width: 380px;
+  }
+  .page-heading h1 > span {
+    display: block;
+  }
+  .page-heading p {
+    max-width: 365px;
+  }
+  .stats-grid {
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 13px 12px;
+  }
+  .stat-label {
+    font-size: 9px;
+  }
+  .stat-icon {
+    height: 24px;
+    width: 24px;
+    border-radius: 6px;
+  }
+  .stat-icon svg {
+    height: 16px;
+    width: 16px;
+  }
+  .stat-value {
+    font-size: 28px;
+  }
+  .stat-denominator {
+    font-size: 17px;
+  }
+  .stat-status {
+    display: none;
+  }
+  .stat-bottom {
+    font-size: 7px;
+  }
+  .tiny-progress {
+    width: 35px;
+  }
+  .habit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .habit-week {
+    gap: 8px;
+  }
+  .weekly-label > span {
+    display: inline;
+  }
+  .activity-panel {
+    padding: 20px 19px 15px;
+  }
+  .section-heading h2 {
+    font-size: 13px;
+  }
+  .section-heading p {
+    font-size: 9px;
+  }
+  .map-controls {
+    gap: 7px;
+  }
+  .map-controls select {
+    max-width: 110px;
+    font-size: 8px;
+  }
+  .insights-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+  }
+  .weekly-panel {
+    padding: 20px 17px 15px;
+  }
+  .weekly-panel .subtle-badge {
+    display: none;
+  }
+  .week-chart {
+    padding: 0;
+    gap: 10px;
+  }
+  .growth-card h2 {
+    font-size: 18px;
+  }
+  .growth-card {
+    padding: 23px 17px;
+  }
+  .plant-art {
+    width: 115px;
+    right: -19px;
+    opacity: 0.55;
+    bottom: -15px;
+  }
+  .growth-card p {
+    font-size: 8px;
+  }
+  .achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .achievement-summary h2 {
+    font-size: 16px;
+  }
+  .ranking-progress {
+    width: 90px;
+  }
+  .ranking-progress .habit-progress {
+    width: 70px;
+  }
+  .chart-note-right {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+    padding: 25px 18px 0;
+  }
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sidebar-tip {
+    margin-top: 35px;
+  }
+  .app-main {
+    margin-left: 0;
+  }
+  .mobile-only {
+    display: inline-flex;
+  }
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #171a2c50;
+    backdrop-filter: blur(2px);
+    z-index: 25;
+  }
+  .topbar {
+    height: 62px;
+    padding: 0 22px;
+  }
+  .breadcrumb {
+    gap: 10px;
+  }
+  .breadcrumb .icon-button {
+    margin-left: -5px;
+  }
+  .topbar-right {
+    gap: 9px;
+  }
+  .topbar-date {
+    font-size: 9px;
+  }
+  .topbar-divider {
+    margin-left: 0;
+  }
+  .main-content {
+    padding: 28px 22px 0;
+  }
+  .page-heading h1 {
+    font-size: 29px;
+    max-width: 450px;
+    line-height: 1.3;
+  }
+  .page-heading h1 > span {
+    display: inline;
+  }
+  .page-heading {
+    margin-bottom: 22px;
+  }
+  .page-heading p {
+    font-size: 11px;
+    max-width: 390px;
+  }
+  .eyebrow {
+    font-size: 8px;
+  }
+  .demo-banner {
+    margin-bottom: 19px;
+  }
+  .demo-banner p {
+    font-size: 9px;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .stat-card {
+    padding: 15px 12px;
+  }
+  .stat-bottom {
+    font-size: 8px;
+  }
+  .stat-value {
+    font-size: 30px;
+  }
+  .activity-panel {
+    margin-bottom: 27px;
+  }
+  .sidebar-user strong {
+    font-size: 11px;
+  }
+  .sidebar-user > div > span {
+    font-size: 9px;
+  }
+  .workspace-label {
+    font-size: 11px;
+  }
+  .nav-item {
+    font-size: 12px;
+  }
+  .section-heading h2 {
+    font-size: 14px;
+  }
+  .insights-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .growth-card {
+    min-height: 270px;
+  }
+  .toast {
+    left: 50%;
+  }
+  .sidebar-brand .mobile-only {
+    margin-left: auto;
+    width: 20px;
+  }
+  .habit-card h3 {
+    font-size: 14px;
+  }
+  .habit-description {
+    font-size: 10px;
+  }
+  .habit-category {
+    font-size: 9px;
+  }
+  .habit-day > span {
+    font-size: 9px;
+  }
+  .habit-day > button {
+    max-width: 40px;
+    font-size: 10px;
+  }
+  .complete-button {
+    font-size: 10px;
+  }
+  .habit-card-bottom .streak-label {
+    font-size: 9px;
+  }
+  .weekly-label {
+    font-size: 10px;
+  }
+  .app-footer {
+    padding: 20px 0;
+  }
+  .add-habit-card {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 25px 18px 0;
+  }
+  .topbar {
+    padding: 0 18px;
+  }
+  .topbar-date {
+    display: none;
+  }
+  .topbar-divider {
+    display: none;
+  }
+  .breadcrumb-home {
+    display: none;
+  }
+  .breadcrumb-slash {
+    display: none;
+  }
+  .topbar-right {
+    gap: 12px;
+  }
+  .page-heading {
+    display: block;
+    position: relative;
+  }
+  .page-heading h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    max-width: 340px;
+  }
+  .page-heading h1 > span {
+    display: block;
+  }
+  .page-heading p {
+    font-size: 11px;
+    line-height: 1.8;
+    max-width: 315px;
+    margin-top: 9px;
+  }
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 7px;
+  }
+  .new-habit {
+    margin-top: 17px;
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 12px;
+  }
+  .demo-banner {
+    padding: 11px 10px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .demo-banner > div {
+    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .demo-banner button {
+    font-size: 9px;
+    margin-top: 5px;
+  }
+  .demo-pill {
+    font-size: 6px;
+  }
+  .demo-banner p {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    padding: 16px 15px;
+  }
+  .stat-label {
+    font-size: 10px;
+  }
+  .stat-icon {
+    height: 27px;
+    width: 27px;
+  }
+  .stat-icon svg {
+    height: 17px;
+    width: 17px;
+  }
+  .stat-value {
+    margin-top: 8px;
+    font-size: 32px;
+  }
+  .stat-unit {
+    font-size: 13px;
+  }
+  .stat-denominator {
+    font-size: 20px;
+  }
+  .stat-bottom {
+    font-size: 8px;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .tiny-progress {
+    width: 48px;
+  }
+  .activity-panel {
+    padding: 19px 16px 15px;
+    margin-bottom: 27px;
+  }
+  .activity-panel .section-heading {
+    display: block;
+    margin-bottom: 15px;
+  }
+  .map-controls {
+    margin-top: 15px;
+    justify-content: space-between;
+  }
+  .map-controls select {
+    max-width: 180px;
+    font-size: 9px;
+    flex: 1;
+  }
+  .year-control {
+    gap: 3px;
+  }
+  .map-footer {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .map-footer p {
+    font-size: 8px;
+    line-height: 1.7;
+    max-width: 175px;
+  }
+  .map-legend {
+    font-size: 7px;
+    gap: 3px;
+    margin-top: 2px;
+  }
+  .map-legend .map-cell {
+    height: 9px;
+    width: 9px;
+    min-width: 9px;
+  }
+  .section-heading h2 {
+    font-size: 14px;
+  }
+  .section-heading p {
+    font-size: 9px;
+    line-height: 1.7;
+    max-width: 270px;
+  }
+  .habits-section-heading {
+    display: block;
+    margin-bottom: 16px;
+  }
+  .habits-section-heading h2 {
+    font-size: 19px;
+  }
+  .habits-section-heading p {
+    font-size: 10px;
+  }
+  .week-navigation {
+    margin-top: 14px;
+    justify-content: flex-end;
+  }
+  .week-navigation > span {
+    font-size: 10px;
+    min-width: 145px;
+  }
+  .week-navigation .icon-button {
+    width: 29px;
+  }
+  .today-button {
+    font-size: 10px;
+  }
+  .habits-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .filter-tabs {
+    width: 100%;
+    gap: 5px;
+    justify-content: flex-start;
+  }
+  .filter-tabs button {
+    font-size: 10px;
+    padding: 7px 12px;
+  }
+  .habits-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .habit-search {
+    flex: 1;
+  }
+  .habit-search input {
+    width: 100%;
+    font-size: 10px;
+    height: 32px;
+  }
+  .habits-tools > .icon-button {
+    margin-left: 4px;
+  }
+  .habit-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .habit-card {
+    padding: 18px 19px 15px;
+  }
+  .habit-card-top {
+    margin-bottom: 14px;
+  }
+  .habit-icon {
+    height: 40px;
+    width: 40px;
+    border-radius: 10px;
+  }
+  .habit-category {
+    font-size: 9px;
+    padding: 5px 8px;
+  }
+  .habit-card h3 {
+    font-size: 15px;
+  }
+  .habit-description {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+  .habit-week {
+    margin: 22px 0 17px;
+    gap: 9px;
+  }
+  .habit-day > span {
+    font-size: 9px;
+  }
+  .habit-day > button {
+    max-width: 43px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+  .habit-card-bottom .streak-label {
+    font-size: 9px;
+  }
+  .weekly-label {
+    font-size: 11px;
+  }
+  .weekly-label > span {
+    font-size: 9px;
+  }
+  .complete-button {
+    font-size: 11px;
+    padding-top: 13px;
+    margin-top: 13px;
+  }
+  .add-habit-card {
+    min-height: 185px;
+    gap: 13px;
+  }
+  .add-habit-card > strong {
+    font-size: 12px;
+  }
+  .add-habit-card > p {
+    font-size: 10px;
+  }
+  .insights-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .weekly-panel {
+    padding: 21px 20px 16px;
+  }
+  .week-chart {
+    gap: 16px;
+    padding: 4px 4px 0;
+  }
+  .chart-value,
+  .chart-day,
+  .chart-note {
+    font-size: 9px;
+  }
+  .chart-track {
+    height: 115px;
+    max-width: 31px;
+  }
+  .chart-note {
+    margin-top: 17px;
+    padding-top: 14px;
+  }
+  .chart-note-right {
+    display: inline;
+  }
+  .growth-card {
+    min-height: 272px;
+    padding: 25px;
+  }
+  .growth-card h2 {
+    font-size: 24px;
+  }
+  .growth-card p {
+    font-size: 10px;
+  }
+  .growth-card button {
+    font-size: 10px;
+  }
+  .growth-eyebrow {
+    font-size: 8px;
+  }
+  .plant-art {
+    width: 154px;
+    right: 2px;
+    bottom: 3px;
+    opacity: 1;
+    height: 230px;
+  }
+  .growth-copy {
+    max-width: 235px;
+  }
+  .app-footer {
+    align-items: flex-start;
+    gap: 14px;
+    flex-direction: column;
+    margin-top: 0;
+  }
+  .app-footer > .footer-brand > span,
+  .app-footer > span {
+    font-size: 9px;
+  }
+  .app-footer > span {
+    margin-left: 1px;
+  }
+  .achievements-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .achievement-card {
+    padding: 22px 12px;
+  }
+  .achievement-card h2 {
+    font-size: 12px;
+  }
+  .achievement-card p {
+    font-size: 9px;
+    line-height: 1.7;
+    min-height: 31px;
+  }
+  .achievement-icon {
+    width: 62px;
+    height: 62px;
+  }
+  .achievement-summary {
+    gap: 13px;
+    padding: 19px 15px;
+  }
+  .achievement-summary h2 {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .achievement-summary p {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+  .achievement-trophy {
+    height: 48px;
+    width: 48px;
+    flex-shrink: 0;
+  }
+  .achievement-trophy svg {
+    height: 26px;
+    width: 26px;
+  }
+  .achievement-summary .progress-ring {
+    display: none;
+  }
+  .rankings {
+    padding: 18px 16px;
+  }
+  .rankings .section-heading {
+    gap: 8px;
+  }
+  .rankings .section-heading h2 {
+    font-size: 13px;
+  }
+  .rankings .section-heading .button {
+    padding: 8px;
+    font-size: 9px;
+  }
+  .ranking-row {
+    gap: 10px;
+  }
+  .ranking-row strong {
+    font-size: 10px;
+  }
+  .ranking-row > div > span {
+    font-size: 8px;
+  }
+  .ranking-row .habit-icon {
+    height: 32px;
+    width: 32px;
+    border-radius: 8px;
+  }
+  .ranking-row .habit-icon svg {
+    height: 18px;
+    width: 18px;
+  }
+  .ranking-progress {
+    display: none;
+  }
+  .ranking-row > strong {
+    font-size: 10px;
+  }
+  .modal {
+    max-height: 92dvh;
+    border-radius: 13px;
+  }
+  .modal-inner {
+    padding: 27px 22px 23px;
+  }
+  .modal-heading {
+    margin-bottom: 23px;
+  }
+  .modal-heading h2 {
+    font-size: 23px;
+    max-width: 290px;
+  }
+  .modal-heading p {
+    font-size: 11px;
+  }
+  .form-stack {
+    gap: 17px;
+  }
+  .form-stack input {
+    font-size: 13px;
+  }
+  .form-stack label,
+  .form-stack legend {
+    font-size: 12px;
+  }
+  .form-stack input,
+  .form-stack select {
+    height: 44px;
+  }
+  .form-stack .input-icon input {
+    height: 42px;
+  }
+  .form-stack .button,
+  .modal-actions .button {
+    font-size: 11px;
+    padding: 11px 13px;
+  }
+  .form-stack fieldset > small {
+    font-size: 9px;
+  }
+  .icon-picker {
+    gap: 6px;
+  }
+  .color-picker {
+    gap: 13px;
+  }
+  .privacy-note {
+    font-size: 10px;
+  }
+  .toast {
+    bottom: 18px;
+    width: calc(100% - 32px);
+    font-size: 11px;
+    padding: 13px;
+  }
+  .day-detail-row strong {
+    font-size: 12px;
+  }
+  .day-detail-row small {
+    font-size: 10px;
+  }
+  .setting-row p {
+    font-size: 10px;
+  }
+  .settings-stack .button {
+    font-size: 12px;
+  }
+  .network-banner {
+    font-size: 10px;
+  }
+  .help-steps p {
+    font-size: 11px;
+  }
+  .detail-stats span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  .main-content {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+  .habit-week {
+    gap: 6px;
+  }
+  .filter-tabs button {
+    padding: 7px 8px;
+  }
+  .weekly-label > span {
+    display: none;
+  }
+  .growth-card {
+    padding: 23px 18px;
+  }
+  .plant-art {
+    right: -20px;
+    opacity: 0.75;
+  }
+  .modal-inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .icon-picker {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .day-picker {
+    gap: 4px;
+  }
+}
+
+@media (min-width: 761px) {
+  .nav-item {
+    font-size: 13px;
+  }
+  .nav-label {
+    font-size: 10px;
+  }
+  .workspace-label {
+    font-size: 11px;
+  }
+  .sidebar-user strong {
+    font-size: 12px;
+  }
+  .sidebar-user > div > span {
+    font-size: 10px;
+  }
+  .breadcrumb,
+  .breadcrumb strong {
+    font-size: 12px;
+  }
+  .topbar-date,
+  .topbar-login {
+    font-size: 11px;
+  }
+  .page-heading p {
+    font-size: 12px;
+  }
+  .page-heading h1 {
+    font-size: 30px;
+  }
+  .eyebrow {
+    font-size: 9px;
+  }
+  .stat-label {
+    font-size: 11px;
+  }
+  .stat-bottom {
+    font-size: 9px;
+  }
+  .stat-status {
+    font-size: 8px;
+  }
+  .section-heading h2 {
+    font-size: 15px;
+  }
+  .section-heading p,
+  .habits-section-heading p {
+    font-size: 11px;
+  }
+  .map-controls select,
+  .year-control strong {
+    font-size: 10px;
+  }
+  .map-labels,
+  .month-label,
+  .map-footer p,
+  .map-legend {
+    font-size: 9px;
+  }
+  .habits-section-heading h2 {
+    font-size: 18px;
+  }
+  .filter-tabs button {
+    font-size: 11px;
+  }
+  .habit-search input {
+    font-size: 10px;
+  }
+  .week-navigation > span,
+  .today-button {
+    font-size: 10px;
+  }
+  .habit-card h3 {
+    font-size: 15px;
+  }
+  .habit-description {
+    font-size: 11px;
+  }
+  .habit-category,
+  .habit-day > span,
+  .streak-label,
+  .weekly-label > span {
+    font-size: 10px;
+  }
+  .habit-day > button {
+    font-size: 10px;
+  }
+  .weekly-label,
+  .complete-button {
+    font-size: 11px;
+  }
+  .chart-value,
+  .chart-day,
+  .chart-note {
+    font-size: 10px;
+  }
+  .growth-card p,
+  .growth-card button {
+    font-size: 11px;
+  }
+  .growth-eyebrow {
+    font-size: 8px;
+  }
+  .growth-card {
+    min-height: 290px;
+  }
+  .growth-card h2 {
+    font-size: 22px;
+  }
+  .demo-banner p,
+  .demo-banner button {
+    font-size: 11px;
+  }
+  .demo-pill {
+    font-size: 8px;
+  }
+  .button {
+    font-size: 12px;
+  }
+  .app-footer > .footer-brand > span,
+  .app-footer > span {
+    font-size: 10px;
+  }
+  .add-habit-card > strong {
+    font-size: 12px;
+  }
+  .add-habit-card > p {
+    font-size: 11px;
+  }
+  .subtle-badge {
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .stat-label {
+    font-size: 10px;
+  }
+  .stat-bottom {
+    font-size: 8px;
+  }
+  .stat-card {
+    padding: 14px 11px;
+  }
+  .stat-status {
+    display: none;
+  }
+  .nav-item {
+    font-size: 12px;
+  }
+  .sidebar-user > div > span {
+    font-size: 8px;
+  }
+  .workspace-label {
+    font-size: 10px;
+  }
+  .page-heading h1 {
+    font-size: 26px;
+  }
+  .growth-card h2 {
+    font-size: 19px;
+  }
+  .growth-card p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .icon-button.mobile-only {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar:not(.is-open) {
+    visibility: hidden;
+  }
+  .sidebar.is-open {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .monthly-panel {
+    padding: 15px;
+  }
+  .report-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .report-weeks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .report-summary strong {
+    font-size: 19px;
+  }
+  .report-summary span,
+  .report-summary small {
+    font-size: 10px;
+  }
+  .report-summary > div {
+    padding: 9px;
+  }
+  .report-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .habit-reminder {
+    font-size: 9px;
+  }
+}

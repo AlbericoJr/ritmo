@@ -1,0 +1,147 @@
+.monthly-panel {
+  padding: 23px;
+  margin-bottom: 26px;
+}
+
+.report-heading svg {
+  color: var(--accent);
+}
+
+.report-month {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.report-month select {
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  min-width: 0;
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.report-summary > div {
+  display: grid;
+  gap: 6px;
+  padding: 13px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  color: var(--accent);
+  min-width: 0;
+}
+
+.report-summary span {
+  font-size: 11px;
+}
+
+.report-summary strong {
+  font-size: 24px;
+  line-height: 1.12;
+}
+
+.report-summary small {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.report-weeks {
+  margin: 17px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px 14px;
+}
+
+.report-week {
+  display: grid;
+  grid-template-columns: 39px 1fr 37px;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.report-week strong {
+  text-align: right;
+  color: var(--accent);
+}
+
+.report-week-track {
+  height: 6px;
+  background: var(--track);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.report-week-track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+.report-table-wrap {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.report-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.report-table th,
+.report-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.report-table thead th {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.report-table tbody th {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+
+.report-table tbody th span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.report-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.report-footer p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.report-download {
+  text-decoration: none;
+}

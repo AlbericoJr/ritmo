@@ -1,118 +1,246 @@
-# Ritmo — hábitos que transformam
+# Ritmo
 
-Aplicativo responsivo em **React + TypeScript + CSS**, com temas claro e escuro em azul e violeta, servido pelo Next.js e integrado ao Supabase Auth e Postgres. Interface em português, clara e escura, com ícones Lucide e fonte DM Sans local.
+![Visualização do Ritmo](./asset/ritmo-print.png)
 
-## O que funciona
+O **Ritmo** é uma aplicação web para acompanhar hábitos e construir uma rotina mais consistente. O projeto transforma pequenos objetivos em uma experiência visual, simples e motivadora, permitindo registrar atividades diárias, acompanhar o progresso e visualizar a evolução ao longo do tempo.
 
-- Cadastro, login por e-mail e senha, sessão persistente e recuperação de senha via Supabase Auth.
-- Verificação em duas etapas por TOTP, com cadastro por QR code e proteção no banco.
-- Hábitos livres: nome, pequena meta, categoria, ícone, cor e dias de prática.
-- Sugestão automática de ícone/cor/categoria por palavras do nome; sem IA ou API paga.
-- Marcação por dia com metas de conclusão ou quantidade, incluindo registros parciais e unidades personalizadas.
-- Lembretes por hábito com fuso horário, dias selecionados e Web Push por dispositivo.
-- PWA instalável, acesso offline após carregar o app e fila local para alterações da conta.
-- Relatórios mensais com metas atingidas, valores registrados e exportação CSV e PDF.
-- Calendário anual no estilo contribuições do GitHub; filtro por hábito e consulta por data.
-- Sequência de cada hábito, sequência geral, porcentagem de cada semana e gráfico da semana atual.
-- Edição, arquivamento, reativação, exclusão confirmada, busca e filtros.
-- Conquistas calculadas com registros reais, detalhes do hábito, perfil e exportação JSON.
-- Modo de demonstração identificado, com dados locais persistentes e isolados da conta.
-- Foto de perfil ou avatar sincronizado entre dispositivos.
-- Contas novas começam vazias. A demonstração não é enviada automaticamente ao banco.
-- O painel diferencia alterações guardadas no dispositivo e alterações sincronizadas.
+O foco do produto é ajudar o usuário a manter constância sem pressão excessiva. Cada hábito pode ter metas, categorias, dias de prática e lembretes, oferecendo uma visão clara do que já foi realizado e do que ainda pode ser feito.
 
-## Executar
+---
 
-Use Node.js 24 e npm. Antes de instalar as dependências, copie `.env.example` para `.env.local`. O arquivo `package-lock.json` registra as versões das dependências.
+## Visão geral
+
+O Ritmo foi desenvolvido para pessoas que desejam criar novas rotinas ou melhorar hábitos existentes.
+
+Entre os principais objetivos do projeto estão:
+
+- Facilitar o acompanhamento de hábitos no dia a dia.
+- Estimular a continuidade por meio de progresso visual.
+- Organizar diferentes áreas da vida em um único lugar.
+- Disponibilizar uma experiência clara em computadores e celulares.
+- Permitir o uso do aplicativo mesmo sem conexão com a internet.
+
+---
+
+## Funcionalidades
+
+### Gestão de hábitos
+
+- Criação de hábitos personalizados.
+- Definição de nome, categoria, ícone e cor.
+- Escolha dos dias em que o hábito deve ser praticado.
+- Metas de conclusão diária ou por quantidade.
+- Registro parcial de metas quantitativas.
+- Arquivamento, reativação, edição e exclusão de hábitos.
+- Busca e filtros por categoria.
+
+### Acompanhamento
+
+- Controle das atividades concluídas por dia.
+- Sequência de dias consecutivos.
+- Resumo da semana atual.
+- Porcentagem de progresso.
+- Calendário anual de atividades.
+- Consulta detalhada de registros por data.
+- Relatórios mensais com resultados e evolução.
+
+### Relatórios e conquistas
+
+- Exportação dos registros em formato JSON.
+- Exportação mensal em planilha.
+- Geração de relatório em PDF.
+- Conquistas baseadas no progresso real do usuário.
+- Destaques para marcos importantes de constância.
+
+### Conta e segurança
+
+- Cadastro e acesso com e-mail e senha.
+- Recuperação de senha.
+- Sessão persistente no dispositivo.
+- Opção de ativação de verificação em duas etapas.
+- Possibilidade de excluir a própria conta.
+- Dados protegidos por autorização individual de usuário.
+
+### Perfil e preferências
+
+- Personalização do nome de apresentação.
+- Foto de perfil ou avatar escolhido pelo usuário.
+- Tema claro e tema escuro.
+- Sincronização da conta entre dispositivos.
+- Dados locais disponíveis para continuar usando o aplicativo sem internet.
+
+### Lembretes
+
+- Ativação de notificações no dispositivo.
+- Horário e dias configuráveis para cada hábito.
+- Avisos pensados para incentivar a prática sem excesso de conteúdo.
+
+---
+
+## Experiência do usuário
+
+O painel foi organizado para apresentar rapidamente:
+
+- Quantos hábitos devem ser concluídos no dia.
+- Qual é a sequência atual.
+- Como está o progresso da semana.
+- Quantos hábitos estão ativos.
+- Quando cada atividade foi realizada.
+- Quais conquistas já foram alcançadas.
+
+As informações são apresentadas em cartões, gráficos e calendários com uma identidade visual em azul e violeta, com suporte a tema claro e escuro.
+
+---
+
+## Tecnologias utilizadas
+
+- React
+- TypeScript
+- Next.js
+- CSS
+- Supabase
+- Banco de dados PostgreSQL
+- Service Worker para suporte de instalação e acesso offline
+
+---
+
+## Pré-requisitos
+
+Antes de executar o projeto, instale:
+
+- [Node.js](https://nodejs.org/) versão 24 ou mais recente.
+- [npm](https://www.npmjs.com/) — normalmente instalado junto com o Node.js.
+- Git, caso queira baixar o projeto pelo terminal.
+
+É necessário ter acesso à internet na primeira execução para instalar as dependências e acessar os recursos da conta.
+
+---
+
+## Como baixar o projeto
+
+### Opção 1: Git
+
+No terminal, execute:
+
+```bash
+git clone https://github.com/AlbericoJr/ritmo.git
+cd ritmo
+```
+
+### Opção 2: Download manual
+
+1. Abra a página do projeto no GitHub.
+2. Clique em **Code**.
+3. Selecione **Download ZIP**.
+4. Extraia os arquivos.
+5. Abra a pasta extraída no terminal ou no editor de código.
+
+---
+
+## Como executar localmente
+
+### 1. Instale as dependências
+
+Na pasta do projeto, execute:
 
 ```bash
 npm ci
-npm run dev
-npm run typecheck
-npm test
-npm run build
 ```
 
-Abra <http://localhost:3000/>. Para preparar as variáveis, publicar na Vercel e autorizar o domínio no Supabase, siga [COMO-RODAR.md](COMO-RODAR.md).
+### 2. Configure o ambiente
 
-## Organização do código
+Crie um arquivo chamado `.env.local` na pasta principal do projeto.
 
-| Pasta | Responsabilidade |
-| --- | --- |
-| app/ | Rotas, metadados e entrada dos estilos |
-| components/app/ | Composição do painel e controle de diálogos |
-| components/layout/ | Navegação, cabeçalho e rodapé |
-| components/dashboard/ | Resumos, mapa anual, gráficos e conquistas |
-| components/habits/ | Lista, cartões, formulário, detalhes e registro de metas |
-| components/auth/ | Login, cadastro, autenticação em duas etapas e exclusão de conta |
-| components/profile/ | Foto, avatares e configurações |
-| components/reports/ | Relatório mensal e exportações |
-| components/shared/ | Marca, ícones, modal, ajuda e carregamento |
-| components/ui/ | Componentes da biblioteca de interface |
-| hooks/ | Hábitos, sincronização, instalação e perfil |
-| lib/ | Regras de hábitos, dados offline, Supabase e geração de relatórios |
-| config/ | Navegação do aplicativo |
-| styles/ | Cores e estilos separados por área |
-| supabase/functions/ | Funções executadas no servidor |
-| docs/ | Esquema SQL e roteiro de operação |
-| tests/ | Testes automatizados das regras e da PWA |
+Caso exista um arquivo de exemplo chamado `.env.example`, copie o conteúdo dele para o novo arquivo:
 
-As cores principais estão em styles/tokens.css. Cada tema define fundo, superfície, texto, bordas e destaques. As cores escolhidas para os hábitos ficam nos estilos tone e continuam identificadas pelos mesmos valores do banco.
+```bash
+copy .env.example .env.local
+```
 
-## Supabase
+No macOS ou Linux:
 
-Projeto conectado: `ritmo-habits`, região São Paulo (`sa-east-1`).
+```bash
+cp .env.example .env.local
+```
 
-- `lib/supabase.ts` usa somente URL e chave **publishable**. Essa chave é pública por definição e não concede acesso aos hábitos sem uma sessão autorizada.
-- `lib/database.types.ts` contém os tipos gerados do banco.
-- `docs/schema.sql` documenta o esquema original. `docs/ritmo-v2.sql` contém a evolução de metas e lembretes. Aplique `docs/ritmo-avatars.sql` depois desses arquivos para habilitar as fotos e avatares.
-- `habits` pertence ao usuário autenticado; `habit_checkins` usa chave composta de hábito/dia para impedir duplicação.
-- RLS em ambas as tabelas; leitura, atualização, exclusão e inserção dependem de `auth.uid()` corresponder ao proprietário.
-- Uma chave estrangeira composta impede vincular uma marcação ao hábito de outra conta.
-- Acesso anônimo às tabelas é negado. Metadados editáveis de perfil não participam da autorização.
-- O SDK do Supabase gerencia a sessão. O IndexedDB guarda uma cópia dos hábitos e as alterações pendentes por conta. O cache de leitura fica vinculado à sessão que o autorizou.
-- Chaves secretas, `service_role`, tokens de gerenciamento e credenciais Git não entram no código.
+Informe no arquivo as configurações públicas necessárias para conectar o aplicativo ao Supabase:
 
-### Autenticação por e-mail
+```env
+NEXT_PUBLIC_SUPABASE_URL=sua_url_do_supabase
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sua_chave_publica
+```
 
-O Ritmo usa e-mail e senha. A confirmação de cadastro e a recuperação de senha dependem do envio de e-mails pelo Supabase.
+### 3. Inicie o aplicativo
 
-1. Em **Authentication > URL Configuration**, configure a Site URL e os redirecionamentos permitidos para o domínio de produção, conforme [COMO-RODAR.md](COMO-RODAR.md).
-2. Em **Authentication > Emails > SMTP Settings**, configure o provedor de e-mail e o remetente verificado. As credenciais ficam no painel. Confira a entrega de confirmação e recuperação com uma caixa sob seu controle.
-3. Abra o link de recuperação no navegador que iniciou a solicitação. O fluxo PKCE usa o verificador guardado nesse navegador.
+```bash
+npm run dev
+```
 
-[Configuração de SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+### 4. Abra no navegador
 
-A conta de hábitos usa Supabase Auth.
+Acesse:
 
-### Instalação, sincronização e lembretes
+```text
+http://localhost:3000
+```
 
-Em **Configurações**, use **Instalar Ritmo** ou consulte as instruções do navegador. Abra o app e carregue seus hábitos com internet para preparar o uso offline. Ao recuperar a conexão com o Ritmo aberto, as alterações seguem na ordem em que foram registradas. Se dois aparelhos alterarem a mesma quantidade no mesmo dia, prevalece a última sincronização.
+---
 
-Use **Ativar notificações** em cada aparelho que deve receber avisos. Depois, defina o horário no hábito. O servidor verifica os lembretes a cada minuto e envia avisos para hábitos programados que ainda estejam pendentes. A mensagem da tela bloqueada usa texto genérico. No iPhone e no iPad, abra o Ritmo pela tela inicial para ativar notificações em navegadores compatíveis.
+## Outros comandos disponíveis
 
-O trabalho `ritmo-habit-reminders` usa pg_cron e pg_net para chamar `ritmo-reminders`. O Vault guarda `ritmo_push_private`, `ritmo_push_public` e `ritmo_push_cron_token`. O agendador usa o token dedicado e a função usa as credenciais de serviço do ambiente Supabase. A fila privada evita repetir avisos para o mesmo hábito, dia e dispositivo.
+### Executar a versão de produção
 
-## Como os números são calculados
+```bash
+npm run build
+npm start
+```
 
-- A semana vai de **segunda a domingo** e inclui os dias futuros da semana na meta.
-- O hábito só conta na meta a partir da sua criação e em seus dias de prática.
-- A sequência do hábito ignora dias de descanso. O dia atual pendente não interrompe a sequência até terminar.
-- A sequência geral é de dias corridos com pelo menos uma conclusão. Uma meta quantitativa conta quando a quantidade registrada atinge o objetivo salvo para aquele dia.
-- O relatório mensal considera os dias decorridos e soma as quantidades por unidade. Mudanças na meta ou unidade preservam o histórico de registros já feitos.
-- A intensidade do mapa representa a proporção entre conclusões e hábitos previstos naquele dia. Registros históricos preservados continuam visíveis.
-- Datas são datas locais do dispositivo; somar dias usa calendário UTC para evitar erros de horário de verão. O painel inicia com a data local do navegador.
-- Alterar dias de prática recalcula porcentagens históricas segundo a frequência atual. Um histórico de mudanças de agenda é uma evolução futura.
-- Arquivar mantém as conclusões. A meta atual considera somente hábitos ativos. Reativar volta a usar a programação vigente, sem calendário de pausas.
+### Verificar possíveis problemas no código
 
-## Validação desta versão
+```bash
+npm run lint
+```
 
-- A suíte automatizada cobre datas, metas, sequências, relatórios, fila offline, service worker e autorização de exclusão de conta por origem, sessão e segundo fator.
-- Verifique a entrega dos lembretes em um dispositivo inscrito no novo domínio.
-- A confirmação e a recuperação por e-mail dependem da configuração externa acima.
+### Verificar tipos e estruturas
 
-## Piloto privado
+```bash
+npm run typecheck
+```
 
-Consulte [o roteiro de operação do piloto](docs/piloto.md) para configurar o acesso, verificar os lembretes e preparar backups. A migração [ritmo-operations.sql](docs/ritmo-operations.sql) acompanha a saúde do agendador. O aviso de privacidade fica em `/privacidade`.
+### Executar os testes automatizados
 
-A Edge Function `ritmo-account` verifica a identidade, a entrada recente e o segundo fator antes de remover a própria conta. Os vínculos do banco removem os hábitos, as marcações e as inscrições de lembrete em cascata.
+```bash
+npm test
+```
+
+---
+
+## Estrutura principal do projeto
+
+```text
+app/            páginas e estrutura principal
+components/     componentes visuais e telas
+lib/            regras de negócio e integrações
+hooks/          recursos de sincronização e comportamento
+public/         ícones, imagens e arquivos públicos
+styles/         temas e estilos da interface
+tests/          testes automatizados
+docs/           documentação e scripts relacionados ao banco
+asset/          imagens utilizadas na documentação
+```
+
+---
+
+## Sobre o projeto
+
+O Ritmo foi criado como uma aplicação completa de acompanhamento de hábitos, com foco em usabilidade, consistência e evolução pessoal.
+
+O projeto reúne interface responsiva, gerenciamento de estado, armazenamento local, sincronização de dados, autenticação de usuários, relatórios, exportação de resultados e suporte a instalação como aplicativo.
+
+Além da demonstração local, a aplicação pode trabalhar com uma conta autenticada para sincronizar hábitos e registros entre dispositivos.
+
+---
+
+## Status
+
+Projeto em desenvolvimento contínuo, com novas melhorias e funcionalidades planejadas para aprimorar a experiência do usuário.

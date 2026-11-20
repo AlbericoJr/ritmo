@@ -18,7 +18,7 @@ Esta edição usa Next.js, npm e o projeto Supabase que já guarda as contas e o
 
 ## 2. Conectar o Supabase antes do build
 
-Em **Environment Variables**, copie os valores públicos de `.env.example` para o ambiente **Production**. O arquivo já contém os valores do projeto atual. Para validar em um ambiente de prévia, configure também as variáveis desse ambiente.
+Em **Environment Variables**, copie os valores públicos de `.env.example` para o ambiente **Production**. O arquivo já contém os valores do projeto atual. Na Vercel, uma prévia sem essas duas variáveis abre em modo de demonstração local. Para testar login e sincronização em uma prévia, configure as duas variáveis com o projeto Supabase de teste. O build de produção exige ambas.
 
 | Nome | Valor esperado |
 | --- | --- |

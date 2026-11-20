@@ -1,7 +1,7 @@
 'use client';
 
 import { AVATAR_OPTIONS,type ProfileAvatar } from '@/lib/profile-avatar';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { useEffect,useState } from 'react';
 
 type AvatarRecord = {
@@ -24,7 +24,7 @@ export function useProfileAvatar(owner: string | undefined) {
     const controller = new AbortController();
     async function load() {
       try {
-        const { data, error } = await supabase
+        const { data, error } = await getSupabase()
           .from('ritmo_profile_avatars')
           .select('preset, photo')
           .eq('user_id', account)
@@ -48,7 +48,7 @@ export function useProfileAvatar(owner: string | undefined) {
   async function save(avatar: ProfileAvatar | null) {
     if (!owner || !current || current.failed) return false;
 
-    const table = supabase.from('ritmo_profile_avatars');
+    const table = getSupabase().from('ritmo_profile_avatars');
     const { error } = avatar
       ? await table.upsert(
           {

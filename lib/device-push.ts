@@ -1,4 +1,4 @@
-import { supabase } from './supabase';
+import { getSupabase } from './supabase';
 import { PUSH_PUBLIC_KEY } from './push-key';
 
 export function supportedPush(registration: ServiceWorkerRegistration | null) {
@@ -26,7 +26,7 @@ export async function enableDevicePush(registration: ServiceWorkerRegistration, 
     ?? await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(PUSH_PUBLIC_KEY) });
   const data = subscription.toJSON();
   if (!data.keys?.p256dh || !data.keys.auth) throw new Error('Invalid browser subscription');
-  const { error } = await supabase.from('ritmo_push_subscriptions').upsert({
+  const { error } = await getSupabase().from('ritmo_push_subscriptions').upsert({
     user_id: owner, endpoint: subscription.endpoint, p256dh: data.keys.p256dh, auth_key: data.keys.auth,
   }, { onConflict: 'user_id,endpoint' });
   if (error) throw error;
@@ -45,7 +45,7 @@ export async function unsubscribeDevicePush(registration?: ServiceWorkerRegistra
 export async function disableDevicePush(registration: ServiceWorkerRegistration, owner: string) {
   const endpoint = await unsubscribeDevicePush(registration);
   if (!endpoint) return;
-  const { error } = await supabase.from('ritmo_push_subscriptions').delete()
+  const { error } = await getSupabase().from('ritmo_push_subscriptions').delete()
     .eq('user_id', owner).eq('endpoint', endpoint);
   if (error) throw error;
 }
@@ -56,7 +56,7 @@ export async function devicePushEnabled(registration: ServiceWorkerRegistration,
   if (!subscription) return false;
   const local = await (await caches.open('ritmo-device')).match(PUSH_FLAG);
   if (!local) return false;
-  const { data, error } = await supabase.from('ritmo_push_subscriptions').select('id')
+  const { data, error } = await getSupabase().from('ritmo_push_subscriptions').select('id')
     .eq('user_id', owner).eq('endpoint', subscription.endpoint).maybeSingle();
   if (error) throw error;
   return !!data;

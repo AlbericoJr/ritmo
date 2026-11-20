@@ -1,7 +1,7 @@
 'use client';
 
 import { Modal } from '@/components/shared/modal';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -40,7 +40,7 @@ export function MfaChallenge({
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     let active = true;
-    void supabase.auth.mfa.listFactors().then(({ data, error }) => {
+    void getSupabase().auth.mfa.listFactors().then(({ data, error }) => {
       if (!active) return;
       if (error || !data?.totp.length) {
         setError(
@@ -61,7 +61,7 @@ export function MfaChallenge({
     setBusy(true);
     setError('');
     try {
-      const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId, code });
+      const { error } = await getSupabase().auth.mfa.challengeAndVerify({ factorId, code });
       if (error) throw error;
       onVerified();
     } catch {
@@ -120,14 +120,14 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
   const [notice, setNotice] = useState('');
 
   async function list() {
-    const { data, error } = await supabase.auth.mfa.listFactors();
+    const { data, error } = await getSupabase().auth.mfa.listFactors();
     if (error) throw error;
     setFactors(data.totp);
     return data.all;
   }
   useEffect(() => {
     let active = true;
-    void supabase.auth.mfa.listFactors()
+    void getSupabase().auth.mfa.listFactors()
       .then(({ data, error }) => {
         if (error) throw error;
         if (active) setFactors(data.totp);
@@ -147,10 +147,10 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
       for (const factor of all.filter(
         (f) => f.factor_type === 'totp' && f.status === 'unverified',
       )) {
-        const result = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+        const result = await getSupabase().auth.mfa.unenroll({ factorId: factor.id });
         if (result.error) throw result.error;
       }
-      const { data, error } = await supabase.auth.mfa.enroll({
+      const { data, error } = await getSupabase().auth.mfa.enroll({
         factorType: 'totp',
         issuer: 'Ritmo',
         friendlyName: 'Ritmo',
@@ -170,7 +170,7 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
     setBusy(true);
     setError('');
     try {
-      const { error } = await supabase.auth.mfa.challengeAndVerify({
+      const { error } = await getSupabase().auth.mfa.challengeAndVerify({
         factorId: enrollment.id,
         code,
       });
@@ -191,7 +191,7 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
     setBusy(true);
     setError('');
     try {
-      const { error } = await supabase.auth.mfa.unenroll({ factorId: removeId });
+      const { error } = await getSupabase().auth.mfa.unenroll({ factorId: removeId });
       if (error) throw error;
       setRemoveId(null);
       await list();

@@ -6,7 +6,8 @@ export default function nextConfig(phase: string): NextConfig {
     const missing = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY']
       .filter((name) => !process.env[name]?.trim());
 
-    if (missing.length) {
+    const localDemoPreview = process.env.VERCEL_ENV === 'preview' && missing.length === 2;
+    if (missing.length && !localDemoPreview) {
       throw new Error(`Configure as variáveis do Supabase antes do build: ${missing.join(', ')}.`);
     }
   }

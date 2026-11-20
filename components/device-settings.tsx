@@ -19,7 +19,6 @@ export function DeviceSettings({ pwa, owner, onSecurity }: {
 
   useEffect(() => {
     let active = true;
-    setPush(false);
     if (registration && owner && supported) {
       void devicePushEnabled(registration, owner)
         .then(enabled => { if (active) setPush(enabled); })

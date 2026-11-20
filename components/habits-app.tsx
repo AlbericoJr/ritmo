@@ -1,6 +1,6 @@
 'use client';
-import { useCallback, useEffect, useState, type CSSProperties, type FormEvent } from 'react';
-import { Archive, ArrowDownToLine, ArrowRight, Award, BarChart3, CalendarDays, Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CirclePlus, CloudCheck, Ellipsis, Flame, FileText, FolderHeart, Heart, LayoutDashboard, Leaf, LoaderCircle, LogIn, LogOut, Menu, Moon, Pencil, Plus, RotateCcw, Search, Settings2, ShieldCheck, Sparkles, Sprout, Sun, Target, Trash2, TrendingUp, Trophy, WifiOff, X } from 'lucide-react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Archive, ArrowDownToLine, ArrowRight, Award, BarChart3, CalendarDays, Check, CheckCheck, ChevronLeft, ChevronRight, CircleHelp, CloudCheck, Flame, FileText, FolderHeart, Heart, LayoutDashboard, Leaf, LoaderCircle, LogIn, LogOut, Menu, Moon, Pencil, Plus, RotateCcw, Search, Settings2, ShieldCheck, Sparkles, Sprout, Sun, Target, Trash2, TrendingUp, Trophy, WifiOff, X } from 'lucide-react';
 import { addDays, checkinFor, dailyGoal, formatDay, formatQuantity, habitStreak, isComplete, isDone, isScheduled, longestActivityStreak, overview, todayKey, weekDays, weeklyProgress, WEEKDAYS, type Habit } from '@/lib/habits';
 import { useHabits } from '@/lib/use-habits';
 import { supabase } from '@/lib/supabase';
@@ -17,7 +17,7 @@ import { AccountDelete } from './account-delete';
 type Tab='overview'|'habits'|'stats'|'reports'|'achievements';
 const navigation=[{id:'overview' as Tab,label:'Visão geral',icon:LayoutDashboard},{id:'habits' as Tab,label:'Meus hábitos',icon:FolderHeart},{id:'stats' as Tab,label:'Estatísticas',icon:BarChart3},{id:'reports' as Tab,label:'Relatórios',icon:FileText},{id:'achievements' as Tab,label:'Conquistas',icon:Trophy}];
 export default function HabitsApp() {
-  const [today,setToday]=useState(()=>todayKey(new Date(),'UTC')),[tab,setTab]=useState<Tab>('overview');
+  const [today,setToday]=useState(()=>todayKey()),[tab,setTab]=useState<Tab>('overview');
   const [toast,setToast]=useState<{message:string;error?:boolean;id:number}|null>(null);
   const notify=useCallback((message:string,error=false)=>setToast({message,error,id:Date.now()}),[]);
   const pwa = usePwa();
@@ -27,12 +27,12 @@ export default function HabitsApp() {
   const [quantityDialog, setQuantityDialog] = useState<{ habit: Habit; day: string } | null>(null);
   const {user,data,loading,busy,loadError}=store;
   const [auth,setAuth]=useState<AuthMode|null>(null),[editing,setEditing]=useState<Habit|null|undefined>(undefined),[settings,setSettings]=useState(false),[help,setHelp]=useState(false),[menu,setMenu]=useState(false);
-  const [dark,setDark]=useState(false),[weekOffset,setWeekOffset]=useState(0),[filter,setFilter]=useState('Todos'),[search,setSearch]=useState(''),[archived,setArchived]=useState(false);
+  const activeAuth = store.recovery ? 'reset' : auth;
+  const [dark,setDark]=useState(()=>{try{return localStorage.getItem('ritmo.theme')==='dark';}catch{return false;} }),[weekOffset,setWeekOffset]=useState(0),[filter,setFilter]=useState('Todos'),[search,setSearch]=useState(''),[archived,setArchived]=useState(false);
   const [selectedDay,setSelectedDay]=useState<string|null>(null),[confirmDelete,setConfirmDelete]=useState<Habit|null>(null),[detail,setDetail]=useState<Habit|null>(null);
-  useEffect(()=>{setToday(todayKey());try {setDark(localStorage.getItem('ritmo.theme')==='dark');}catch{}const timer=setInterval(()=>setToday(todayKey()),30000);return()=>clearInterval(timer);},[]);
+  useEffect(()=>{const timer=setInterval(()=>setToday(todayKey()),30000);return()=>clearInterval(timer);},[]);
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('ritmo.theme',dark?'dark':'light');}catch{}},[dark]);
   useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(null),4200);return()=>clearTimeout(t);},[toast]);
-  useEffect(()=>{if(store.recovery)setAuth('reset');},[store.recovery]);
   useEffect(() => {
     const url = new URL(window.location.href);
     const hash = new URLSearchParams(url.hash.slice(1));
@@ -40,10 +40,9 @@ export default function HabitsApp() {
     for (const key of ['error', 'error_code', 'error_description']) url.searchParams.delete(key);
     if (hash.has('error')) url.hash = '';
     history.replaceState(history.state, '', url);
-    notify('O link de autenticação expirou ou foi cancelado. Tente entrar novamente.', true);
+    window.setTimeout(() => notify('O link de autenticação expirou ou foi cancelado. Tente entrar novamente.', true), 0);
   }, [notify]);
   const [profileName,setProfileName]=useState('');
-  useEffect(()=>setProfileName(user?.user_metadata?.display_name??''),[user]);
   const stats=overview(data,today),active=data.habits.filter(h=>!h.archived_at);
   const days=weekDays(addDays(today,weekOffset*7));
   const firstName=user?.user_metadata?.display_name?.split(' ')[0]||'Seu espaço';
@@ -76,7 +75,7 @@ export default function HabitsApp() {
       <p className="nav-label">SEU DIA A DIA</p>
       <nav aria-label="Navegação principal">{navigation.map(n=><button key={n.id} className={`nav-item ${tab===n.id?'active':''}`} onClick={()=>navigate(n.id)}><n.icon size={19} strokeWidth={1.8}/><span>{n.label}</span>{n.id==='habits'&&<span className="nav-count">{stats.active}</span>}{n.id==='achievements'&&<span className="new-dot"/>}</button>)}</nav>
       <div className="sidebar-tip"><span className="tip-icon"><Leaf size={23} strokeWidth={1.6}/></span><p>O segredo é<br/><strong>continuar.</strong></p><span>Pequenos passos também<br/>levam a grandes lugares.</span><div className="tip-decoration"><span/><span/><span/></div></div>
-      <div className="sidebar-bottom"><button className="nav-item" onClick={()=>{setSettings(true);setMenu(false);}}><Settings2 size={19}/><span>Configurações</span></button><button className="nav-item" onClick={()=>{setHelp(true);setMenu(false);}}><CircleHelp size={19}/><span>Ajuda e dicas</span></button><div className="sidebar-user"><span className="avatar">{initials}</span><div><strong>{user?firstName:'Visitante'}</strong><span>{user?'Seu espaço, seu ritmo':'Explorando o Ritmo'}</span></div><button className="icon-button" aria-label={user?'Sair da conta':'Entrar na conta'} onClick={()=>user?void store.logout():setAuth('login')}>{user?<LogOut size={17}/>:<LogIn size={17}/>}</button></div></div>
+      <div className="sidebar-bottom"><button className="nav-item" onClick={()=>{setProfileName(user?.user_metadata?.display_name??'');setSettings(true);setMenu(false);}}><Settings2 size={19}/><span>Configurações</span></button><button className="nav-item" onClick={()=>{setHelp(true);setMenu(false);}}><CircleHelp size={19}/><span>Ajuda e dicas</span></button><div className="sidebar-user"><span className="avatar">{initials}</span><div><strong>{user?firstName:'Visitante'}</strong><span>{user?'Seu espaço, seu ritmo':'Explorando o Ritmo'}</span></div><button className="icon-button" aria-label={user?'Sair da conta':'Entrar na conta'} onClick={()=>user?void store.logout():setAuth('login')}>{user?<LogOut size={17}/>:<LogIn size={17}/>}</button></div></div>
     </aside>
     <div className="app-main">
       <header className="topbar"><div className="breadcrumb"><button className="icon-button mobile-only" aria-label="Abrir menu" aria-expanded={menu} aria-controls="main-sidebar" onClick={()=>setMenu(true)}><Menu size={22}/></button><span className="breadcrumb-home">Meu espaço</span><span className="breadcrumb-slash">/</span><strong>{navigation.find(n=>n.id===tab)?.label}</strong></div><div className="topbar-right"><span className="topbar-date"><CalendarDays size={16}/>{formatDay(today,{day:'numeric',month:'long'})}</span><span className="topbar-divider"/><button className="icon-button" aria-label={dark?'Ativar tema claro':'Ativar tema escuro'} onClick={()=>setDark(!dark)}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>{user?<span className="avatar small">{initials}</span>:<button className="topbar-login" onClick={()=>setAuth('login')}>Entrar <ArrowRight size={15}/></button>}</div></header>
@@ -116,7 +115,7 @@ export default function HabitsApp() {
     {editing!==undefined&&!store.mfaRequired&&<HabitForm habit={editing??undefined} onClose={()=>setEditing(undefined)} onSave={store.saveHabit} busy={busy}/>}
     {store.mfaRequired && <MfaChallenge onVerified={() => notify('Segundo fator verificado.')} onExit={() => void store.logout()}/>}
     {security && user && !store.mfaRequired && <MfaSettings onClose={() => setSecurity(false)}/>}
-    {auth&&!store.mfaRequired&&!(auth==='reset'&&loading)&&<AuthForm key={auth} initialMode={auth} onClose={()=>{setAuth(null);store.setRecovery(false);}} onResetDone={()=>{store.setRecovery(false);notify('Senha atualizada com sucesso.');}}/>}
+    {activeAuth&&!store.mfaRequired&&!(activeAuth==='reset'&&loading)&&<AuthForm key={activeAuth} initialMode={activeAuth} onClose={()=>{setAuth(null);store.setRecovery(false);}} onResetDone={()=>{store.setRecovery(false);notify('Senha atualizada com sucesso.');}}/>}
     {selectedDay && !quantityDialog && !store.mfaRequired && <Modal
       title={formatDay(selectedDay, { weekday: 'long', day: 'numeric', month: 'long' })}
       description={selectedDay === today ? 'O que você já fez por você hoje?' : 'Consulte ou ajuste suas marcações anteriores.'}

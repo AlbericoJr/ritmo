@@ -26,8 +26,6 @@ export function MonthlyReportPanel({ data, today, notify }: {
   useEffect(() => {
     let active = true;
     let url: string | undefined;
-    setPdfHref(null);
-    setPdfError(false);
     void import('@/lib/report-pdf').then(async ({ createReportPdf, loadReportFonts }) => {
       const fonts = await loadReportFonts();
       if (!active) return;

@@ -79,14 +79,16 @@ export function useHabits(today: string, notify: (message: string, error?: boole
   const [syncError, setSyncError] = useState(false);
   const [pending, setPending] = useState(0);
   const [recovery, setRecovery] = useState(false);
-  const [offline, setOffline] = useState(false);
+  const [offline, setOffline] = useState(() => typeof navigator === 'undefined' ? false : !navigator.onLine);
   const [mfaRequired, setMfaRequired] = useState(false);
   const dataRef = useRef<HabitData>(EMPTY_DATA);
   const sessionRef = useRef<Session | null>(null);
   const syncRef = useRef<{ key: string; task: Promise<void> } | null>(null);
   const saving = useRef(false);
   const todayRef = useRef(today);
-  todayRef.current = today;
+  useEffect(() => {
+    todayRef.current = today;
+  }, [today]);
 
   const publish = useCallback((next: HabitData, count = 0) => {
     dataRef.current = next;
@@ -214,7 +216,6 @@ export function useHabits(today: string, notify: (message: string, error?: boole
     const online = () => { setOffline(false); if (sessionRef.current) void refresh(); };
     const offline = () => setOffline(true);
     const visible = () => { if (document.visibilityState === 'visible' && sessionRef.current) void refresh(); };
-    setOffline(!navigator.onLine);
     window.addEventListener('online', online);
     window.addEventListener('offline', offline);
     document.addEventListener('visibilitychange', visible);

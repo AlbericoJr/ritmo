@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import Image from 'next/image';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Modal } from './habit-ui';
@@ -78,11 +79,12 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
   async function list() {
     const { data, error } = await supabase.auth.mfa.listFactors();
     if (error) throw error;
-    setFactors(data.totp);
-    return data.all;
+    return { factors: data.totp, all: data.all };
   }
   useEffect(() => {
-    void list().catch(() => setError('Não foi possível carregar a verificação em duas etapas.'))
+    void list()
+      .then(({ factors }) => setFactors(factors))
+      .catch(() => setError('Não foi possível carregar a verificação em duas etapas.'))
       .finally(() => setLoading(false));
   }, []);
 
@@ -91,7 +93,8 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
     setError('');
     setNotice('');
     try {
-      const all = await list();
+      const { factors, all } = await list();
+      setFactors(factors);
       // An abandoned enrollment has no effect on login and can be safely replaced.
       for (const factor of all.filter(f => f.factor_type === 'totp' && f.status === 'unverified')) {
         const result = await supabase.auth.mfa.unenroll({ factorId: factor.id });
@@ -117,7 +120,8 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
       if (error) throw error;
       setEnrollment(null);
       setCode('');
-      await list();
+      const { factors } = await list();
+      setFactors(factors);
       setNotice('Verificação em duas etapas ativada.');
     } catch {
       setError('Não foi possível validar. Confira o código atual do autenticador.');
@@ -134,7 +138,8 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
       const { error } = await supabase.auth.mfa.unenroll({ factorId: removeId });
       if (error) throw error;
       setRemoveId(null);
-      await list();
+      const { factors } = await list();
+      setFactors(factors);
       setNotice('Autenticador removido.');
     } catch {
       setError('Não foi possível remover o autenticador. Entre novamente e valide o segundo fator.');
@@ -148,7 +153,7 @@ export function MfaSettings({ onClose }: { onClose: () => void }) {
       {loading && <p className="privacy-note">Consultando a segurança da conta…</p>}
       {enrollment ? <form className="form-stack" onSubmit={verify}>
         <p className="feature-copy">Escaneie o QR code no seu autenticador ou digite a chave manualmente. Guarde-a em um local seguro para recuperar o acesso se trocar de aparelho.</p>
-        <div className="mfa-qr"><img src={enrollment.qr} width={172} height={172} alt="QR code para cadastrar o Ritmo no autenticador"/></div>
+        <div className="mfa-qr"><Image src={enrollment.qr} width={172} height={172} unoptimized alt="QR code para cadastrar o Ritmo no autenticador"/></div>
         <code className="mfa-secret">{enrollment.secret}</code>
         <CodeField value={code} onChange={setCode}/>
         <button className="button primary" disabled={busy || code.length !== 6}><ShieldCheck size={17}/> Confirmar ativação</button>

@@ -1,4 +1,5 @@
 export const SITE_ORIGIN = 'https://ritmo-habits-alberico.alberico14.chatgpt.site';
+const DEFAULT_ORIGINS = [SITE_ORIGIN, 'https://ritmo-seven-sage.vercel.app'].join(',');
 const RECENT_SECONDS = 15 * 60;
 const PRIMARY_METHODS = new Set(['password', 'oauth', 'otp', 'magiclink']);
 const SECOND_FACTORS = new Set(['totp', 'mfa/totp', 'mfa/phone', 'mfa/webauthn', 'mfa/recovery_code']);
@@ -10,7 +11,7 @@ type Assurance = {
 };
 type Identity = { id: string; assurance: Assurance };
 
-export function accountOrigins(configured = SITE_ORIGIN): ReadonlySet<string> {
+export function accountOrigins(configured = DEFAULT_ORIGINS): ReadonlySet<string> {
   const origins = new Set<string>();
   for (const value of configured.split(',')) {
     const url = new URL(value.trim());

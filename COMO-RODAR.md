@@ -38,15 +38,24 @@ No projeto Supabase do Ritmo, abra **Authentication → URL Configuration**.
 
 ## 4. Autorizar a exclusão de conta no novo domínio
 
-A versão incluída da função `ritmo-account` consulta a lista `RITMO_ALLOWED_ORIGINS` no Supabase. A partir da pasta do projeto, substitua `SEU-DOMINIO.vercel.app` pelo domínio de produção real nos comandos abaixo. O exemplo mantém o domínio anterior autorizado.
+A função `ritmo-account` aceita por padrão as duas origens publicadas do Ritmo, `https://ritmo-seven-sage.vercel.app` e `https://ritmo-habits-alberico.alberico14.chatgpt.site`. Para atualizar a função no Supabase, execute os comandos abaixo na raiz do repositório.
 
 ```bash
 npx supabase login
-npx supabase secrets set "RITMO_ALLOWED_ORIGINS=https://SEU-DOMINIO.vercel.app,https://ritmo-habits-alberico.alberico14.chatgpt.site" --project-ref ybqrkqcnfacjfrirjspa
 npx supabase functions deploy ritmo-account --project-ref ybqrkqcnfacjfrirjspa
 ```
 
-Use origens exatas, separadas por vírgula. A função também verifica a sessão, exige login recente e valida o segundo fator quando a conta o utiliza. O agendador e a função de lembretes continuam no Supabase existente. Os scripts SQL em `docs/` documentam esse banco e não precisam ser reaplicados para mudar a hospedagem.
+Se `RITMO_ALLOWED_ORIGINS` já estiver configurada no Supabase, ela substitui os dois padrões. Confira a lista durante a implantação e inclua o domínio de produção. Para usar um domínio próprio, defina a lista completa em **Edge Functions → Secrets**, com as origens HTTPS exatas separadas por vírgula.
+
+Depois do deploy, é possível verificar a autorização da Vercel no PowerShell sem entrar em uma conta.
+
+```powershell
+$resposta = Invoke-WebRequest -Method Options -Uri "https://ybqrkqcnfacjfrirjspa.supabase.co/functions/v1/ritmo-account" -Headers @{ Origin = "https://ritmo-seven-sage.vercel.app"; "Access-Control-Request-Method" = "POST" }
+$resposta.StatusCode
+$resposta.Headers["Access-Control-Allow-Origin"]
+```
+
+Confira o status `204` e a origem `https://ritmo-seven-sage.vercel.app`. A função também verifica a sessão, exige login recente e valida o segundo fator quando a conta o utiliza. O agendador e a função de lembretes continuam no Supabase existente. Os scripts SQL em `docs/` documentam esse banco e não precisam ser reaplicados para mudar a hospedagem.
 
 ## 5. Conferir a publicação
 

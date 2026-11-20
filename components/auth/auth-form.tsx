@@ -1,6 +1,6 @@
 'use client';
 
-import { supabase } from '@/lib/supabase';
+import { getSupabase, supabaseClient } from '@/lib/supabase';
 import {
   ArrowRight,
   Eye,
@@ -70,7 +70,7 @@ export function AuthForm({
     try {
       const redirectTo = new URL('/', window.location.origin).href;
       if (mode === 'signup') {
-        const { data, error } = await supabase.auth.signUp({
+        const { data, error } = await getSupabase().auth.signUp({
           email: email.trim(),
           password,
           options: { data: { display_name: name.trim() }, emailRedirectTo: redirectTo },
@@ -82,17 +82,17 @@ export function AuthForm({
             'Cadastro enviado! Confira seu e-mail para confirmar a conta. Depois, volte aqui e entre com sua senha.',
           );
       } else if (mode === 'login') {
-        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        const { error } = await getSupabase().auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         onClose();
       } else if (mode === 'forgot') {
-        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+        const { error } = await getSupabase().auth.resetPasswordForEmail(email.trim(), { redirectTo });
         if (error) throw error;
         setSuccess(
           'Se houver uma conta para este e-mail, abra o link de recuperação neste mesmo navegador.',
         );
       } else {
-        const { error } = await supabase.auth.updateUser({ password });
+        const { error } = await getSupabase().auth.updateUser({ password });
         if (error) throw error;
         onResetDone();
         onClose();
@@ -102,6 +102,13 @@ export function AuthForm({
     } finally {
       setBusy(false);
     }
+  }
+  if (!supabaseClient) {
+    return (
+      <Modal title="Conta do Ritmo" description="Esta prévia salva hábitos apenas neste navegador." onClose={onClose}>
+        <a className="button primary" href="https://ritmo-seven-sage.vercel.app/">Acessar o Ritmo publicado</a>
+      </Modal>
+    );
   }
   const titles = {
     login: 'Bom ter você de volta.',

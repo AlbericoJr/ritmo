@@ -78,6 +78,21 @@ test('responde ao preflight e ao POST apenas para origens configuradas', async (
   assert.equal((await handle(request({ origin: production }))).status, 200);
 });
 
+test('aceita os dois sites publicados por padrão e respeita a substituição explícita', async () => {
+  const production = 'https://ritmo-seven-sage.vercel.app';
+  const { handle, deleted } = fixture();
+  for (const origin of [production, SITE_ORIGIN]) {
+    const preflight = await handle(request({ origin, method: 'OPTIONS' }));
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), origin);
+    assert.equal((await handle(request({ origin, token: '' }))).status, 401);
+  }
+  const restricted = fixture({ origins: accountOrigins('https://outro.example') });
+  assert.equal((await restricted.handle(request({ origin: production }))).status, 403);
+  assert.deepEqual(deleted, []);
+  assert.deepEqual(restricted.deleted, []);
+});
+
 test('a configuração de origens rejeita curingas, caminhos e HTTP público', () => {
   for (const value of ['https://*.vercel.app', 'https://site.test/auth', 'http://site.test', 'null']) {
     assert.throws(() => accountOrigins(value));

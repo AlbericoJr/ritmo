@@ -37,7 +37,7 @@ import {
   weekDays,
   type Habit,
 } from '@/lib/habits';
-import { supabase } from '@/lib/supabase';
+import { getSupabase, supabaseClient } from '@/lib/supabase';
 import {
   ArrowRight,
   Check,
@@ -172,7 +172,7 @@ export default function HabitsApp() {
   async function saveProfile(e: FormEvent) {
     e.preventDefault();
     if (!user) return;
-    const { error } = await supabase.auth.updateUser({
+    const { error } = await getSupabase().auth.updateUser({
       data: { display_name: profileName.trim() },
     });
     notify(error ? 'Não foi possível atualizar seu nome.' : 'Nome atualizado!', !!error);
@@ -278,12 +278,14 @@ export default function HabitsApp() {
                 <span className="demo-pill">DEMONSTRAÇÃO</span>
                 <p>
                   Um gostinho do seu novo ritmo.{' '}
-                  <span>Crie uma conta para ter seu espaço na nuvem.</span>
+                  <span>{supabaseClient ? 'Crie uma conta para ter seu espaço na nuvem.' : 'Nesta prévia, seus hábitos ficam salvos neste navegador.'}</span>
                 </p>
               </div>
-              <button onClick={() => setAuth('signup')}>
-                Criar minha conta <ArrowRight size={15} />
-              </button>
+              {supabaseClient && (
+                <button onClick={() => setAuth('signup')}>
+                  Criar minha conta <ArrowRight size={15} />
+                </button>
+              )}
             </div>
           )}
           {(store.offline || store.pending > 0 || store.syncError) && !store.mfaRequired && (

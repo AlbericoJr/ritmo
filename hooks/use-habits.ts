@@ -24,7 +24,7 @@ writeCache,
 type AccountCache,
 type Change,
 } from '@/lib/offline-data';
-import { supabase } from '@/lib/supabase';
+import { getSupabase, supabaseClient } from '@/lib/supabase';
 import { FunctionsHttpError,type Session,type User } from '@supabase/supabase-js';
 import { useCallback,useEffect,useRef,useState } from 'react';
 
@@ -58,7 +58,7 @@ async function cloudData(owner: string): Promise<HabitData> {
   const habits: Habit[] = [];
   const checkins: Checkin[] = [];
   for (let offset = 0; ; offset += 1000) {
-    const result = await supabase
+    const result = await getSupabase()
       .from('habits')
       .select('*')
       .eq('user_id', owner)
@@ -70,7 +70,7 @@ async function cloudData(owner: string): Promise<HabitData> {
     if (result.data.length < 1000) break;
   }
   for (let offset = 0; ; offset += 1000) {
-    const result = await supabase
+    const result = await getSupabase()
       .from('habit_checkins')
       .select('*')
       .eq('user_id', owner)
@@ -88,24 +88,24 @@ async function sendChange(owner: string, change: Change) {
   switch (change.kind) {
     case 'create':
       return (
-        await supabase
+        await getSupabase()
           .from('habits')
           .upsert(change.habit, { onConflict: 'id', ignoreDuplicates: true })
       ).error;
     case 'update':
       return (
-        await supabase
+        await getSupabase()
           .from('habits')
           .update(change.fields)
           .eq('id', change.habitId)
           .eq('user_id', owner)
       ).error;
     case 'remove':
-      return (await supabase.from('habits').delete().eq('id', change.habitId).eq('user_id', owner))
+      return (await getSupabase().from('habits').delete().eq('id', change.habitId).eq('user_id', owner))
         .error;
     case 'progress':
       return (
-        await supabase.rpc('ritmo_record_progress', {
+        await getSupabase().rpc('ritmo_record_progress', {
           p_habit_id: change.habitId,
           p_day: change.day,
           p_amount: change.entry?.amount ?? 0,
@@ -127,8 +127,8 @@ function networkFailure(error: unknown) {
 
 export function useHabits(today: string, notify: (message: string, error?: boolean) => void) {
   const [user, setUser] = useState<User | null>(null);
-  const [data, setData] = useState<HabitData>(EMPTY_DATA);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<HabitData>(() => supabaseClient ? EMPTY_DATA : demoData(today));
+  const [loading, setLoading] = useState(!!supabaseClient);
   const [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [syncing, setSyncing] = useState(false);
@@ -137,7 +137,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
   const [recovery, setRecovery] = useState(false);
   const [offline, setOffline] = useState(() => !navigator.onLine);
   const [mfaRequired, setMfaRequired] = useState(false);
-  const dataRef = useRef<HabitData>(EMPTY_DATA);
+  const dataRef = useRef<HabitData>(data);
   const sessionRef = useRef<Session | null>(null);
   const syncRef = useRef<{ key: string; task: Promise<void> } | null>(null);
   const saving = useRef(false);
@@ -189,7 +189,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
             else setLoadError(true);
             return;
           }
-          const assurance = await supabase.rpc('ritmo_requires_mfa');
+          const assurance = await getSupabase().rpc('ritmo_requires_mfa');
           if (assurance.error) throw assurance.error;
           if (!current()) return;
           setMfaRequired(assurance.data);
@@ -271,9 +271,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
 
   useEffect(() => {
     let mounted = true;
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
+    const listener = supabaseClient?.auth.onAuthStateChange((event, session) => {
       // Keep SDK calls outside its auth event lock.
       setTimeout(() => {
         if (!mounted) return;
@@ -313,7 +311,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
     document.addEventListener('visibilitychange', visible);
     return () => {
       mounted = false;
-      subscription.unsubscribe();
+      listener?.data.subscription.unsubscribe();
       window.removeEventListener('online', online);
       window.removeEventListener('offline', offline);
       document.removeEventListener('visibilitychange', visible);
@@ -439,7 +437,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
         if (registration?.active)
           await disableDevicePush(registration, session.user.id).catch(() => {});
       }
-      const { error } = await supabase.auth.signOut({ scope: 'local' });
+      const { error } = await getSupabase().auth.signOut({ scope: 'local' });
       if (error) throw error;
       await writeCache(session.user.id, (old) =>
         old?.pending.length ? { ...old, sessionKey: '', snapshot: EMPTY_DATA } : undefined,
@@ -459,7 +457,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
     saving.current = true;
     setBusy(true);
     try {
-      const { data: result, error } = await supabase.functions.invoke<{ code: string }>(
+      const { data: result, error } = await getSupabase().functions.invoke<{ code: string }>(
         'ritmo-account',
         {
           body: { confirmation: 'EXCLUIR' },
@@ -483,7 +481,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
         setUser(null);
         publish(EMPTY_DATA);
         cleanup.push(
-          supabase.auth.signOut({ scope: 'local' }).then(({ error }) => {
+          getSupabase().auth.signOut({ scope: 'local' }).then(({ error }) => {
             if (error) throw error;
           }),
         );

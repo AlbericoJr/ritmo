@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, tipos, testes e build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      # O build de produção exige as variáveis do Supabase. Sem elas, o
+      # next.config.ts permite o build no modo preview/demo (o mesmo das
+      # prévias da Vercel); o build com as variáveis reais roda na Vercel.
+      - name: Build (modo preview/demo, sem Supabase)
+        env:
+          VERCEL_ENV: preview
+        run: npm run build

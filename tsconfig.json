@@ -42,13 +42,6 @@
   ],
   "exclude": [
     "node_modules",
-    "supabase/functions",
-    "db",
-    "drizzle",
-    "drizzle.config.ts",
-    "examples/d1",
-    "scripts/vite",
-    "vite.config.ts",
-    "worker"
+    "supabase/functions"
   ]
 }

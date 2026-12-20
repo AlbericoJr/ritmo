@@ -151,7 +151,7 @@ npm ci
 
 Crie um arquivo chamado `.env.local` na pasta principal do projeto.
 
-Caso exista um arquivo de exemplo chamado `.env.example`, copie o conteúdo dele para o novo arquivo:
+Copie o arquivo de exemplo `.env.example` para o novo arquivo:
 
 ```bash
 copy .env.example .env.local
@@ -220,10 +220,12 @@ npm test
 ```text
 app/            páginas e estrutura principal
 components/     componentes visuais e telas
+config/         configuração da navegação
 lib/            regras de negócio e integrações
 hooks/          recursos de sincronização e comportamento
 public/         ícones, imagens e arquivos públicos
 styles/         temas e estilos da interface
+supabase/       configuração e funções do Supabase
 tests/          testes automatizados
 docs/           documentação e scripts relacionados ao banco
 asset/          imagens utilizadas na documentação

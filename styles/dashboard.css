@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   font-weight: 500;
   gap: 10px;
@@ -46,19 +46,19 @@
 .stat-denominator {
   font-size: 20px;
   font-weight: 450;
-  color: #b0b2bb;
+  color: #707483;
   letter-spacing: -0.2px;
 }
 
 .stat-unit {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0;
 }
 
 .stat-status {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--accent);
   font-weight: 500;
   letter-spacing: 0;
@@ -72,12 +72,12 @@
 
 .stat-status.purple {
   background: transparent;
-  color: #9c8bb1;
+  color: #816b9b;
   padding: 0;
 }
 
 .stat-bottom {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -113,7 +113,7 @@
 }
 
 .title-with-info .muted {
-  color: #b4b5bc;
+  color: #898a95;
 }
 
 .map-controls {
@@ -126,10 +126,11 @@
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: 5px;
+  min-height: 40px;
   padding: 7px 8px;
   color: var(--muted);
-  max-width: 145px;
-  font-size: 9px;
+  max-width: 160px;
+  font-size: 13px;
 }
 
 .year-control {
@@ -141,19 +142,20 @@
 }
 
 .year-control .icon-button {
-  width: 24px;
-  height: 26px;
+  width: 40px;
+  height: 40px;
 }
 
 .year-control strong {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   padding: 0 4px;
 }
 
 .map-scroll {
   overflow-x: auto;
-  padding: 1px 0 6px;
+  padding: 1px 12px 6px;
+  scroll-padding-left: 12px;
   scrollbar-width: thin;
   scrollbar-color: #d7d9e3 transparent;
 }
@@ -168,11 +170,11 @@
 .map-labels {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  font-size: 8px;
-  color: #9d9fa7;
-  padding-top: 1px;
-  width: 22px;
+  gap: 18px;
+  font-size: 12px;
+  color: #71747e;
+  padding-top: 2px;
+  width: 30px;
   flex-shrink: 0;
 }
 
@@ -194,8 +196,8 @@
   position: absolute;
   top: -22px;
   left: 0;
-  font-size: 8px;
-  color: #92949e;
+  font-size: 12px;
+  color: #71737f;
   white-space: nowrap;
 }
 
@@ -262,7 +264,7 @@
 }
 
 .map-footer p {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -275,7 +277,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -291,15 +293,15 @@
 }
 
 .weekly-label {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--tone);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .weekly-label > span {
-  font-size: 8px;
-  color: #a0a1a8;
+  font-size: 12px;
+  color: #72737d;
   font-weight: 400;
   margin-left: 2px;
 }
@@ -316,7 +318,7 @@
 }
 
 .subtle-badge {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -338,13 +340,13 @@
   align-items: center;
   gap: 8px;
   flex: 1;
-  max-width: 38px;
+  max-width: 44px;
   padding: 0;
 }
 
 .chart-value {
-  font-size: 8px;
-  color: #9b9da6;
+  font-size: 12px;
+  color: #727480;
   min-height: 12px;
 }
 
@@ -368,10 +370,12 @@
 
 .chart-track > i {
   display: block;
-  background: #c8cbde;
-  min-height: 3px;
+  background: #838ab5;
+  height: 100%;
+  flex-shrink: 0;
   border-radius: 4px;
-  transition: height 0.25s;
+  transform-origin: bottom;
+  transition: transform 0.25s;
 }
 
 .chart-column.current .chart-track > i {
@@ -379,15 +383,15 @@
 }
 
 .chart-track > span {
-  height: 100%;
-  width: 100%;
+  position: absolute;
+  inset: 0;
   border: 1px dashed var(--border);
   border-radius: 4px;
 }
 
 .chart-day {
-  font-size: 8px;
-  color: #9d9fa7;
+  font-size: 12px;
+  color: #71747e;
 }
 
 .chart-column.current .chart-day {
@@ -399,8 +403,8 @@
   border-top: 1px solid var(--border);
   margin-top: 15px;
   padding-top: 12px;
-  font-size: 8px;
-  color: #a1a3ab;
+  font-size: 12px;
+  color: #71747f;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -426,9 +430,8 @@
 }
 
 .growth-eyebrow {
-  font-size: 7px;
+  font-size: 12px;
   letter-spacing: 1px;
-  color: #757b9b;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -450,7 +453,7 @@
 }
 
 .growth-card p {
-  font-size: 9px;
+  font-size: 12px;
   color: #878ba0;
   line-height: 1.8;
 }
@@ -460,9 +463,10 @@
   align-items: center;
   gap: 9px;
   background: transparent;
-  font-size: 9px;
+  font-size: 12px;
   color: #5c6282;
-  padding: 0;
+  min-height: 40px;
+  padding: 8px 0;
   margin-top: 19px;
   font-weight: 600;
 }
@@ -498,14 +502,14 @@
 }
 
 .ranking-row strong {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 550;
 }
 
 .ranking-row > div > span {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 4px;
 }
 
@@ -517,12 +521,12 @@
 }
 
 .ranking-progress > span {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .ranking-row > strong {
-  font-size: 11px;
+  font-size: 13px;
   width: 35px;
   text-align: right;
 }
@@ -545,7 +549,7 @@
   display: grid;
   place-items: center;
   background: #f9f3e7;
-  color: #bb9a51;
+  color: #9c7e3d;
   border-radius: 50%;
 }
 
@@ -556,7 +560,7 @@
 }
 
 .achievement-summary p {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 8px;
 }
@@ -589,7 +593,7 @@
   height: 73px;
   border-radius: 50%;
   background: var(--track);
-  color: #a7a8b0;
+  color: #7c7d89;
   display: grid;
   place-items: center;
   margin: 6px 0 18px;
@@ -604,7 +608,7 @@
 }
 
 .achievement-state {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -617,18 +621,18 @@
 }
 
 .achievement-card h2 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 550;
 }
 
 .achievement-card p {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 7px;
 }
 
 .achievement-progress {
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 8px;
   color: var(--muted);
 }
@@ -674,7 +678,7 @@
 }
 
 :root[data-theme='dark'] .chart-track > i {
-  background: #373d5e;
+  background: #586296;
 }
 
 :root[data-theme='dark'] .chart-column.current .chart-track > i {
@@ -702,4 +706,49 @@
 }
 .growth-eyebrow {
   color: var(--secondary);
+}
+
+/* Dark theme keeps the lighter text tones that pass on dark surfaces. */
+:root[data-theme='dark'] .stat-denominator {
+  color: #b0b2bb;
+}
+
+:root[data-theme='dark'] .stat-status.purple {
+  color: #9c8bb1;
+}
+
+:root[data-theme='dark'] .title-with-info .muted {
+  color: #b4b5bc;
+}
+
+:root[data-theme='dark'] .map-labels {
+  color: #9d9fa7;
+}
+
+:root[data-theme='dark'] .month-label {
+  color: #92949e;
+}
+
+:root[data-theme='dark'] .weekly-label > span {
+  color: #a0a1a8;
+}
+
+:root[data-theme='dark'] .chart-column:not(.current) .chart-value {
+  color: #9b9da6;
+}
+
+:root[data-theme='dark'] .chart-column:not(.current) .chart-day {
+  color: #9d9fa7;
+}
+
+:root[data-theme='dark'] .chart-note {
+  color: #a1a3ab;
+}
+
+:root[data-theme='dark'] .achievement-card:not(.unlocked) .achievement-icon {
+  color: #a7a8b0;
+}
+
+:root[data-theme='dark'] .growth-card button {
+  color: #868ca9;
 }

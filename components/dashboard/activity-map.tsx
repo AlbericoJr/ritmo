@@ -1,5 +1,13 @@
 'use client';
-import { addDays, formatDay, isComplete, isScheduled, weekday, type HabitData } from '@/lib/habits';
+import {
+  addDays,
+  formatDay,
+  isComplete,
+  isScheduled,
+  mapFilterHabits,
+  weekday,
+  type HabitData,
+} from '@/lib/habits';
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 export default function ActivityMap({
@@ -25,15 +33,23 @@ export default function ActivityMap({
       el.scrollLeft = Math.max(0, week * 17 - el.clientWidth * 0.65);
     } else if (el) el.scrollLeft = 0;
   }, [year, currentYear, today]);
-  const habits = habitId === 'all' ? data.habits : data.habits.filter((h) => h.id === habitId);
+  const filterHabits = mapFilterHabits(data.habits);
+  const activeHabitId =
+    habitId === 'all' || filterHabits.some((h) => h.id === habitId) ? habitId : 'all';
+  const habits =
+    activeHabitId === 'all' ? data.habits : data.habits.filter((h) => h.id === activeHabitId);
   const ids = new Set(habits.map((h) => h.id));
   const counts = useMemo(() => {
     const m = new Map<string, number>();
     for (const c of data.checkins)
-      if (isComplete(c) && (habitId === 'all' || c.habit_id === habitId) && c.completed_on <= today)
+      if (
+        isComplete(c) &&
+        (activeHabitId === 'all' || c.habit_id === activeHabitId) &&
+        c.completed_on <= today
+      )
         m.set(c.completed_on, (m.get(c.completed_on) ?? 0) + 1);
     return m;
-  }, [data.checkins, habitId, today]);
+  }, [data.checkins, activeHabitId, today]);
   const first = `${year}-01-01`,
     last = `${year}-12-31`,
     start = addDays(first, -weekday(first));
@@ -68,11 +84,11 @@ export default function ActivityMap({
         <div className="map-controls">
           <select
             aria-label="Filtrar mapa por hábito"
-            value={habitId}
+            value={activeHabitId}
             onChange={(e) => setHabitId(e.target.value)}
           >
             <option value="all">Todos os hábitos</option>
-            {data.habits.map((h) => (
+            {filterHabits.map((h) => (
               <option key={h.id} value={h.id}>
                 {h.name}
               </option>
@@ -100,7 +116,7 @@ export default function ActivityMap({
         </div>
       </div>
       <div className="map-scroll" ref={scrollRef}>
-        <div className="contribution-map" style={{ minWidth: columns * 17 + 38 }}>
+        <div className="contribution-map" style={{ minWidth: columns * 17 + 48 }}>
           <div className="map-labels">
             <span>Seg</span>
             <span>Qua</span>

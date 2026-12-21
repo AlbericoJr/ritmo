@@ -169,7 +169,7 @@ export function HabitCard({
         </span>
       </div>
       <div className="habit-progress">
-        <i style={{ width: `${progress.percent}%` }} />
+        <i style={{ transform: `scaleX(${progress.percent / 100})` }} />
       </div>
       {!habit.archived_at && (
         <button

@@ -20,7 +20,7 @@ body {
     sans-serif;
   color: var(--text);
   background: var(--bg);
-  font-size: 14px;
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -131,8 +131,10 @@ a {
 }
 
 .icon-button {
-  width: 29px;
-  height: 29px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,9 +170,10 @@ h1 > span {
   justify-content: center;
   gap: 8px;
   border-radius: 7px;
+  min-height: 40px;
   padding: 11px 16px;
   line-height: 1.4;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   transition:
@@ -230,7 +233,9 @@ h1 > span {
   background: #737ba9;
   border-radius: 5px;
   height: 100%;
-  transition: width 0.3s;
+  width: 100%;
+  transform-origin: left;
+  transition: transform 0.3s;
 }
 
 .orange-dot,
@@ -247,7 +252,7 @@ h1 > span {
 }
 
 .heading-count {
-  font-size: 9px;
+  font-size: 12px;
   background: var(--track);
   color: var(--muted);
   padding: 3px 6px;
@@ -265,21 +270,23 @@ h1 > span {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
-  min-width: 126px;
+  min-width: 140px;
+  white-space: nowrap;
   justify-content: center;
 }
 
 .week-navigation .icon-button {
-  width: 24px;
+  width: 40px;
 }
 
 .today-button {
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 6px 9px;
-  font-size: 9px;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 12px;
   border-radius: 5px;
   margin-left: 6px;
 }
@@ -290,37 +297,38 @@ h1 > span {
 }
 
 .danger {
-  color: #bb5d5d;
+  color: #b54f4f;
 }
 
 .streak-label {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #a4a5aa;
-  font-size: 8px;
+  color: #6e6f75;
+  font-size: 12px;
   white-space: nowrap;
 }
 
 .streak-label svg {
-  color: #c7a16d;
+  color: #af8143;
 }
 
 .streak-label strong {
   font-weight: 600;
-  color: #83858e;
+  color: #6d6f78;
 }
 
 .complete-button {
   width: 100%;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   background: transparent;
-  color: #8d8f9a;
-  font-size: 9px;
-  padding: 12px 0 0;
+  color: #6d6f7b;
+  font-size: 12px;
+  padding: 12px 0 4px;
   margin-top: 12px;
   border-top: 1px solid var(--border);
 }
@@ -360,7 +368,7 @@ h1 > span {
 }
 
 .progress-ring small {
-  font-size: 8px;
+  font-size: 12px;
   margin-top: 3px;
   margin-left: 2px;
 }
@@ -372,31 +380,48 @@ h1 > span {
   align-items: center;
   justify-content: center;
   gap: 15px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--accent);
 }
 
 /* Forms and native dialogs keep keyboard navigation inside the active task. */
 
 .optional {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--muted);
   margin-left: 5px;
 }
 
 .switch {
-  width: 36px;
-  height: 21px;
-  display: flex;
-  align-items: center;
-  padding: 3px;
-  background: #d6d7df;
-  border-radius: 15px;
+  position: relative;
+  width: 44px;
+  height: 40px;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0;
+  background: transparent;
   flex-shrink: 0;
 }
 
+.switch::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 21px;
+  border-radius: 15px;
+  background: #d6d7df;
+  transition: background 0.2s;
+}
+
 .switch > span {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  margin-top: -7.5px;
   height: 15px;
   width: 15px;
   border-radius: 50%;
@@ -404,7 +429,7 @@ h1 > span {
   transition: transform 0.2s;
 }
 
-.switch.checked {
+.switch.checked::before {
   background: var(--accent);
 }
 
@@ -453,5 +478,27 @@ h1 > span {
 
 .sync-retry {
   margin-left: auto;
-  padding: 5px 9px;
+  min-height: 40px;
+  padding: 5px 12px;
+}
+
+/* Dark theme keeps the lighter text tones that pass on dark surfaces. */
+:root[data-theme='dark'] .danger {
+  color: #c37171;
+}
+
+:root[data-theme='dark'] .streak-label {
+  color: #a4a5aa;
+}
+
+:root[data-theme='dark'] .streak-label svg {
+  color: #c7a16d;
+}
+
+:root[data-theme='dark'] .streak-label strong {
+  color: #868890;
+}
+
+:root[data-theme='dark'] .complete-button:not(.is-complete):not(:hover) {
+  color: #8d8f9a;
 }

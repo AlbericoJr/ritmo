@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, weekDays, todayKey, habitStreak, activityStreak, longestActivityStreak, weeklyProgress, isScheduled, overview, suggestedStyle } from '../lib/habits.ts';
+import { addDays, weekDays, todayKey, habitStreak, activityStreak, longestActivityStreak, weeklyProgress, isScheduled, overview, suggestedStyle, isDayComplete, progressMessage, streakLabel, mapFilterHabits } from '../lib/habits.ts';
 const habit = (patch={}) => ({id:'a',user_id:'u',name:'Teste',description:'',category:'Pessoal',icon:'sparkles',color:'green',weekdays:[0,1,2,3,4,5,6],start_date:'2026-10-01',archived_at:null,created_at:'2026-10-01T00:00:00Z',...patch});
 const checkins = days => days.map(completed_on=>({habit_id:'a',user_id:'u',completed_on}));
 test('semana começa segunda e atravessa a virada do ano',()=>assert.deepEqual(weekDays('2027-01-01'),['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']));
@@ -18,3 +18,14 @@ test('maior sequência suporta dados fora de ordem e lacunas',()=>assert.equal(l
 test('painel vazio inicia sem progresso inventado',()=>assert.deepEqual(overview({habits:[],checkins:[]},'2026-11-03'),{active:0,due:0,done:0,streak:0,weeklyDone:0,weeklyTotal:0,percent:0}));
 test('arquivados não entram na meta atual e histórico é preservado',()=>{const s=overview({habits:[habit({archived_at:'2026-11-02'})],checkins:checkins(['2026-11-02'])},'2026-11-03');assert.equal(s.active,0);assert.equal(s.due,0);assert.equal(s.streak,1);assert.equal(s.percent,0);});
 test('estilo é sugerido para água e programação e admite hábitos livres',()=>{assert.equal(suggestedStyle('Beber ÁGUA').icon,'droplet');assert.equal(suggestedStyle('Praticar TypeScript').category,'Aprendizado');assert.equal(suggestedStyle('Organizar gaveta').icon,'sparkles');});
+const fourHabits = () => [habit({id:'a'}), habit({id:'b'}), habit({id:'c'}), habit({id:'d'})];
+const doneOn = (ids, day) => ids.map(habit_id=>({habit_id,user_id:'u',completed_on:day}));
+test('dia com 3 de 4 hábitos não está completo',()=>assert.equal(isDayComplete(fourHabits(),doneOn(['a','b','c'],'2026-11-03'),'2026-11-03'),false));
+test('dia com todos os hábitos previstos está completo',()=>assert.equal(isDayComplete(fourHabits(),doneOn(['a','b','c','d'],'2026-11-03'),'2026-11-03'),true));
+test('hábito fora do dia previsto não bloqueia o fechamento',()=>assert.equal(isDayComplete([habit({id:'a'}),habit({id:'b',weekdays:[0]})],doneOn(['a'],'2026-11-03'),'2026-11-03'),true));
+test('arquivado depois do dia ainda conta para fechar aquele dia',()=>{const hs=[habit({id:'a'}),habit({id:'b',archived_at:'2026-11-04'})];assert.equal(isDayComplete(hs,doneOn(['a'],'2026-11-03'),'2026-11-03'),false);assert.equal(isDayComplete(hs,doneOn(['a','b'],'2026-11-03'),'2026-11-03'),true);});
+test('toast nomeia o hábito quando o dia ainda não fechou',()=>{const hs=fourHabits();const cs=doneOn(['a','b','c'],'2026-11-03');assert.equal(progressMessage(hs[2],cs[2],hs,cs,'2026-11-03'),'Teste: feito hoje');});
+test('toast de meta só aparece com o dia em 100%',()=>{const hs=fourHabits();const cs=doneOn(['a','b','c','d'],'2026-11-03');assert.equal(progressMessage(hs[3],cs[3],hs,cs,'2026-11-03'),'Meta do dia atingida!');});
+test('toast de progresso parcial e de remoção não falam em meta',()=>{const hs=fourHabits();const partial={habit_id:'a',user_id:'u',completed_on:'2026-11-03',amount:1,target_amount:2};assert.equal(progressMessage(hs[0],partial,hs,[partial],'2026-11-03'),'Progresso registrado.');assert.equal(progressMessage(hs[0],null,hs,[],'2026-11-03'),'Registro removido.');});
+test('sequência usa singular para uma prática',()=>{assert.equal(streakLabel(1),'1 prática em sequência');assert.equal(streakLabel(0),'0 práticas em sequência');assert.equal(streakLabel(5),'5 práticas em sequência');});
+test('filtro do mapa exclui hábitos arquivados',()=>{const hs=[habit({id:'a'}),habit({id:'b',archived_at:'2026-11-02'}),habit({id:'c'})];assert.deepEqual(mapFilterHabits(hs).map(h=>h.id),['a','c']);});

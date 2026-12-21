@@ -1,6 +1,6 @@
 'use client';
 import { HabitIcon } from '@/components/shared/habit-icon';
-import { habitStreak, weeklyProgress, type Habit } from '@/lib/habits';
+import { habitStreak, streakLabel, weeklyProgress, type Habit } from '@/lib/habits';
 import { ArrowDownToLine, ChevronRight } from 'lucide-react';
 
 import type { HabitData } from '@/lib/habits';
@@ -42,11 +42,11 @@ export function HabitRankings({
               </span>
               <div>
                 <strong>{h.name}</strong>
-                <span>{habitStreak(h, data.checkins, today)} práticas em sequência</span>
+                <span>{streakLabel(habitStreak(h, data.checkins, today))}</span>
               </div>
               <div className="ranking-progress">
                 <div className="habit-progress">
-                  <i style={{ width: `${w.percent}%` }} />
+                  <i style={{ transform: `scaleX(${w.percent / 100})` }} />
                 </div>
                 <span>
                   {w.done}/{w.total}

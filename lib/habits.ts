@@ -99,6 +99,27 @@ export function overview(data: HabitData, today: string) {
   const weeklyDone = weekly.reduce((s, w) => s + w.done, 0), weeklyTotal = weekly.reduce((s, w) => s + w.total, 0);
   return { active: active.length, due: due.length, done, streak: activityStreak(data.checkins, today), weeklyDone, weeklyTotal, percent: weeklyTotal ? Math.round(weeklyDone / weeklyTotal * 100) : 0 };
 }
+// A day only closes at 100% when every habit scheduled for it is done;
+// archived habits still count for days up to their archive date.
+export function isDayComplete(habits: Habit[], checkins: Checkin[], day: string) {
+  const due = habits.filter(h => isScheduled(h, day));
+  return due.length > 0 && due.every(h => isDone(checkins, h.id, day));
+}
+// Feedback after recording progress: "Meta do dia atingida" is reserved for
+// a fully closed day; a single completed habit is named instead.
+export function progressMessage(habit: Habit, entry: Checkin | null, habits: Habit[], checkins: Checkin[], day: string) {
+  if (!entry) return 'Registro removido.';
+  if (!isComplete(entry)) return 'Progresso registrado.';
+  return isDayComplete(habits, checkins, day) ? 'Meta do dia atingida!' : `${habit.name}: feito hoje`;
+}
+export function streakLabel(count: number) {
+  return `${count} ${count === 1 ? 'prática' : 'práticas'} em sequência`;
+}
+// The annual map filter only offers habits that are still active; archived
+// history remains visible in the "Todos os hábitos" mode.
+export function mapFilterHabits(habits: Habit[]) {
+  return habits.filter(h => !h.archived_at);
+}
 export function makeDemo(today: string): HabitData {
   const start = addDays(today, -180);
   const base: Array<[string, string, string, string, string, string, number[]]> = [

@@ -9,8 +9,8 @@
   --accent-hover: #3b45b6;
   --accent-soft: #edf0ff;
   --track: #e8ecf5;
-  --focus: #8995ff;
-  --secondary: #8059ce;
+  --focus: #6d7cff;
+  --secondary: #754bca;
   --sidebar-width: 225px;
   --shadow: 0 3px 15px #252b4b08;
   color-scheme: light;
@@ -34,39 +34,39 @@
 }
 
 .tone-green {
-  --tone: #43845f;
+  --tone: #3d7856;
   --tone-light: #eef5ee;
-  --tone-fill: #659c78;
+  --tone-fill: #5d906e;
 }
 
 .tone-blue {
-  --tone: #508bb3;
+  --tone: #417395;
   --tone-light: #edf4fa;
-  --tone-fill: #79a9c9;
+  --tone-fill: #4a8bb6;
 }
 
 .tone-orange {
-  --tone: #c28b4b;
+  --tone: #926531;
   --tone-light: #fbf4e9;
-  --tone-fill: #d2a470;
+  --tone-fill: #b37938;
 }
 
 .tone-purple {
-  --tone: #8e79b4;
+  --tone: #785fa5;
   --tone-light: #f2eff8;
-  --tone-fill: #a998c5;
+  --tone-fill: #907bb4;
 }
 
 .tone-pink {
-  --tone: #bd7e96;
+  --tone: #a35372;
   --tone-light: #fbf0f3;
-  --tone-fill: #cd9daf;
+  --tone-fill: #b66f8a;
 }
 
 .tone-teal {
-  --tone: #59998f;
+  --tone: #45776f;
   --tone-light: #edf6f3;
-  --tone-fill: #82b7ac;
+  --tone-fill: #539083;
 }
 
 :root[data-theme='dark'] .tone-green {

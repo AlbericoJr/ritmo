@@ -4,11 +4,11 @@ import { disableDevicePush,unsubscribeDevicePush } from '@/lib/device-push';
 import {
 checkinFor,
 dailyGoal,
-isComplete,
 isDone,
 isScheduled,
 makeDemo,
 newHabitId,
+progressMessage,
 validQuantity,
 type Checkin,
 type Habit,
@@ -394,11 +394,13 @@ export function useHabits(today: string, notify: (message: string, error?: boole
           unit: goal.unit,
         }
       : null;
-    const message = !entry
-      ? 'Registro removido.'
-      : isComplete(entry)
-        ? 'Meta do dia atingida!'
-        : 'Progresso registrado.';
+    const nextCheckins = [
+      ...dataRef.current.checkins.filter(
+        (c) => !(c.habit_id === habit.id && c.completed_on === day),
+      ),
+      ...(entry ? [entry] : []),
+    ];
+    const message = progressMessage(habit, entry, dataRef.current.habits, nextCheckins, day);
     return queue({ id: newHabitId(), kind: 'progress', habitId: habit.id, day, entry }, message);
   }
 

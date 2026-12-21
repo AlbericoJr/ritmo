@@ -22,7 +22,7 @@ export function SummaryCards({ stats }: { stats: ReturnType<typeof overview> }) 
         </div>
         <div className="stat-bottom">
           <span className="tiny-progress">
-            <i style={{ width: `${doneToday}%` }} />
+            <i style={{ transform: `scaleX(${doneToday / 100})` }} />
           </span>
           <span>{doneToday}% do dia</span>
         </div>

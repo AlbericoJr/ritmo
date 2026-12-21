@@ -129,7 +129,7 @@ export function MonthlyReportPanel({
                     {formatDay(week.last, { day: 'numeric' })}
                   </span>
                   <div className="report-week-track">
-                    <i style={{ width: `${percent}%` }} />
+                    <i style={{ transform: `scaleX(${percent / 100})` }} />
                   </div>
                   <strong>{percent}%</strong>
                 </div>

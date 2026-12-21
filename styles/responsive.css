@@ -16,32 +16,32 @@
     padding: 21px 23px;
   }
   .stat-label {
-    font-size: 12px;
+    font-size: 13px;
   }
   .stat-bottom {
-    font-size: 10px;
+    font-size: 13px;
   }
   .stat-status {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habit-card {
     padding: 21px;
   }
   .habit-card h3 {
-    font-size: 15px;
+    font-size: 16px;
   }
   .habit-description {
-    font-size: 11px;
+    font-size: 13px;
   }
   .habit-category {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habit-day > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habit-day > button {
-    max-width: 43px;
-    font-size: 10px;
+    max-width: 44px;
+    font-size: 13px;
   }
   .habit-week {
     gap: 10px;
@@ -49,13 +49,13 @@
   .habit-card-bottom .streak-label,
   .weekly-label > span,
   .complete-button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .section-heading h2 {
     font-size: 16px;
   }
   .section-heading p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .sidebar-tip {
     margin-top: 60px;
@@ -82,7 +82,7 @@
     padding: 15px 14px;
   }
   .stat-status {
-    font-size: 7px;
+    font-size: 12px;
   }
   .stat-status.purple {
     display: none;
@@ -124,10 +124,10 @@
     padding-right: 11px;
   }
   .workspace-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .nav-item {
-    font-size: 11px;
+    font-size: 13px;
     padding: 12px 10px;
     gap: 9px;
   }
@@ -138,10 +138,10 @@
     font-size: 17px;
   }
   .sidebar-user > .icon-button {
-    width: 23px;
+    width: 40px;
   }
   .sidebar-user > div > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .main-content {
     padding: 25px 23px 0;
@@ -166,7 +166,7 @@
     padding: 13px 12px;
   }
   .stat-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .stat-icon {
     height: 24px;
@@ -187,7 +187,7 @@
     display: none;
   }
   .stat-bottom {
-    font-size: 7px;
+    font-size: 12px;
   }
   .tiny-progress {
     width: 35px;
@@ -205,17 +205,17 @@
     padding: 20px 19px 15px;
   }
   .section-heading h2 {
-    font-size: 13px;
+    font-size: 14px;
   }
   .section-heading p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .map-controls {
     gap: 7px;
   }
   .map-controls select {
     max-width: 110px;
-    font-size: 8px;
+    font-size: 12px;
   }
   .insights-grid {
     grid-template-columns: 1.2fr 1fr;
@@ -244,7 +244,7 @@
     bottom: -15px;
   }
   .growth-card p {
-    font-size: 8px;
+    font-size: 12px;
   }
   .achievements-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -303,7 +303,7 @@
     gap: 9px;
   }
   .topbar-date {
-    font-size: 9px;
+    font-size: 12px;
   }
   .topbar-divider {
     margin-left: 0;
@@ -323,17 +323,17 @@
     margin-bottom: 22px;
   }
   .page-heading p {
-    font-size: 11px;
+    font-size: 13px;
     max-width: 390px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
   .demo-banner {
     margin-bottom: 19px;
   }
   .demo-banner p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .stats-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -343,7 +343,7 @@
     padding: 15px 12px;
   }
   .stat-bottom {
-    font-size: 8px;
+    font-size: 12px;
   }
   .stat-value {
     font-size: 30px;
@@ -352,19 +352,19 @@
     margin-bottom: 27px;
   }
   .sidebar-user strong {
-    font-size: 11px;
+    font-size: 13px;
   }
   .sidebar-user > div > span {
-    font-size: 9px;
-  }
-  .workspace-label {
-    font-size: 11px;
-  }
-  .nav-item {
     font-size: 12px;
   }
+  .workspace-label {
+    font-size: 13px;
+  }
+  .nav-item {
+    font-size: 13px;
+  }
   .section-heading h2 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .insights-grid {
     grid-template-columns: 1.2fr 1fr;
@@ -380,29 +380,29 @@
     width: 20px;
   }
   .habit-card h3 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .habit-description {
-    font-size: 10px;
+    font-size: 13px;
   }
   .habit-category {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habit-day > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habit-day > button {
     max-width: 40px;
-    font-size: 10px;
+    font-size: 13px;
   }
   .complete-button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .habit-card-bottom .streak-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .weekly-label {
-    font-size: 10px;
+    font-size: 13px;
   }
   .app-footer {
     padding: 20px 0;
@@ -447,20 +447,20 @@
     display: block;
   }
   .page-heading p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
     max-width: 315px;
     margin-top: 9px;
   }
   .eyebrow {
     margin-bottom: 10px;
-    font-size: 7px;
+    font-size: 12px;
   }
   .new-habit {
     margin-top: 17px;
     width: 100%;
     padding: 11px 16px;
-    font-size: 12px;
+    font-size: 13px;
   }
   .demo-banner {
     padding: 11px 10px;
@@ -473,14 +473,14 @@
     align-items: flex-start;
   }
   .demo-banner button {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 5px;
   }
   .demo-pill {
-    font-size: 6px;
+    font-size: 12px;
   }
   .demo-banner p {
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.6;
   }
   .stats-grid {
@@ -492,7 +492,7 @@
     padding: 16px 15px;
   }
   .stat-label {
-    font-size: 10px;
+    font-size: 13px;
   }
   .stat-icon {
     height: 27px;
@@ -507,13 +507,13 @@
     font-size: 32px;
   }
   .stat-unit {
-    font-size: 13px;
+    font-size: 14px;
   }
   .stat-denominator {
     font-size: 20px;
   }
   .stat-bottom {
-    font-size: 8px;
+    font-size: 12px;
     gap: 5px;
     margin-top: 10px;
   }
@@ -534,7 +534,7 @@
   }
   .map-controls select {
     max-width: 180px;
-    font-size: 9px;
+    font-size: 12px;
     flex: 1;
   }
   .year-control {
@@ -545,12 +545,12 @@
     gap: 8px;
   }
   .map-footer p {
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.7;
     max-width: 175px;
   }
   .map-legend {
-    font-size: 7px;
+    font-size: 12px;
     gap: 3px;
     margin-top: 2px;
   }
@@ -560,10 +560,10 @@
     min-width: 9px;
   }
   .section-heading h2 {
-    font-size: 14px;
+    font-size: 16px;
   }
   .section-heading p {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.7;
     max-width: 270px;
   }
@@ -575,21 +575,21 @@
     font-size: 19px;
   }
   .habits-section-heading p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .week-navigation {
     margin-top: 14px;
     justify-content: flex-end;
   }
   .week-navigation > span {
-    font-size: 10px;
+    font-size: 13px;
     min-width: 145px;
   }
   .week-navigation .icon-button {
     width: 29px;
   }
   .today-button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .habits-toolbar {
     flex-wrap: wrap;
@@ -601,7 +601,7 @@
     justify-content: flex-start;
   }
   .filter-tabs button {
-    font-size: 10px;
+    font-size: 13px;
     padding: 7px 12px;
   }
   .habits-tools {
@@ -613,8 +613,8 @@
   }
   .habit-search input {
     width: 100%;
-    font-size: 10px;
-    height: 32px;
+    font-size: 16px;
+    height: 40px;
   }
   .habits-tools > .icon-button {
     margin-left: 4px;
@@ -635,14 +635,14 @@
     border-radius: 10px;
   }
   .habit-category {
-    font-size: 9px;
+    font-size: 12px;
     padding: 5px 8px;
   }
   .habit-card h3 {
-    font-size: 15px;
+    font-size: 16px;
   }
   .habit-description {
-    font-size: 11px;
+    font-size: 13px;
     margin-top: 6px;
   }
   .habit-week {
@@ -650,24 +650,24 @@
     gap: 9px;
   }
   .habit-day > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habit-day > button {
     max-width: 43px;
-    font-size: 10px;
+    font-size: 13px;
     border-radius: 8px;
   }
   .habit-card-bottom .streak-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .weekly-label {
-    font-size: 11px;
+    font-size: 13px;
   }
   .weekly-label > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .complete-button {
-    font-size: 11px;
+    font-size: 13px;
     padding-top: 13px;
     margin-top: 13px;
   }
@@ -676,10 +676,10 @@
     gap: 13px;
   }
   .add-habit-card > strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .add-habit-card > p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .insights-grid {
     grid-template-columns: 1fr;
@@ -689,13 +689,13 @@
     padding: 21px 20px 16px;
   }
   .week-chart {
-    gap: 16px;
-    padding: 4px 4px 0;
+    gap: 6px;
+    padding: 4px 0 0;
   }
   .chart-value,
   .chart-day,
   .chart-note {
-    font-size: 9px;
+    font-size: 12px;
   }
   .chart-track {
     height: 115px;
@@ -716,13 +716,13 @@
     font-size: 24px;
   }
   .growth-card p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .growth-card button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .growth-eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
   .plant-art {
     width: 154px;
@@ -742,7 +742,7 @@
   }
   .app-footer > .footer-brand > span,
   .app-footer > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .app-footer > span {
     margin-left: 1px;
@@ -755,10 +755,10 @@
     padding: 22px 12px;
   }
   .achievement-card h2 {
-    font-size: 12px;
+    font-size: 13px;
   }
   .achievement-card p {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.7;
     min-height: 31px;
   }
@@ -771,11 +771,11 @@
     padding: 19px 15px;
   }
   .achievement-summary h2 {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
   }
   .achievement-summary p {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.7;
   }
   .achievement-trophy {
@@ -797,20 +797,20 @@
     gap: 8px;
   }
   .rankings .section-heading h2 {
-    font-size: 13px;
+    font-size: 14px;
   }
   .rankings .section-heading .button {
     padding: 8px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .ranking-row {
     gap: 10px;
   }
   .ranking-row strong {
-    font-size: 10px;
+    font-size: 13px;
   }
   .ranking-row > div > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .ranking-row .habit-icon {
     height: 32px;
@@ -825,7 +825,7 @@
     display: none;
   }
   .ranking-row > strong {
-    font-size: 10px;
+    font-size: 13px;
   }
   .modal {
     max-height: 92dvh;
@@ -842,17 +842,17 @@
     max-width: 290px;
   }
   .modal-heading p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .form-stack {
     gap: 17px;
   }
   .form-stack input {
-    font-size: 13px;
+    font-size: 14px;
   }
   .form-stack label,
   .form-stack legend {
-    font-size: 12px;
+    font-size: 13px;
   }
   .form-stack input,
   .form-stack select {
@@ -863,47 +863,48 @@
   }
   .form-stack .button,
   .modal-actions .button {
-    font-size: 11px;
+    font-size: 13px;
     padding: 11px 13px;
   }
   .form-stack fieldset > small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .icon-picker {
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
   }
   .color-picker {
     gap: 13px;
   }
   .privacy-note {
-    font-size: 10px;
+    font-size: 13px;
   }
   .toast {
     bottom: 18px;
     width: calc(100% - 32px);
-    font-size: 11px;
+    font-size: 13px;
     padding: 13px;
   }
   .day-detail-row strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .day-detail-row small {
-    font-size: 10px;
+    font-size: 13px;
   }
   .setting-row p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .settings-stack .button {
-    font-size: 12px;
+    font-size: 13px;
   }
   .network-banner {
-    font-size: 10px;
+    font-size: 13px;
   }
   .help-steps p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .detail-stats span {
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 
@@ -933,7 +934,7 @@
     padding-right: 18px;
   }
   .icon-picker {
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 4px;
   }
   .day-picker {
@@ -943,106 +944,106 @@
 
 @media (min-width: 761px) {
   .nav-item {
-    font-size: 13px;
+    font-size: 14px;
   }
   .nav-label {
-    font-size: 10px;
+    font-size: 13px;
   }
   .workspace-label {
-    font-size: 11px;
+    font-size: 13px;
   }
   .sidebar-user strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .sidebar-user > div > span {
-    font-size: 10px;
+    font-size: 13px;
   }
   .breadcrumb,
   .breadcrumb strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .topbar-date,
   .topbar-login {
-    font-size: 11px;
+    font-size: 13px;
   }
   .page-heading p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .page-heading h1 {
     font-size: 30px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: 12px;
   }
   .stat-label {
-    font-size: 11px;
+    font-size: 13px;
   }
   .stat-bottom {
-    font-size: 9px;
+    font-size: 12px;
   }
   .stat-status {
-    font-size: 8px;
+    font-size: 12px;
   }
   .section-heading h2 {
-    font-size: 15px;
+    font-size: 16px;
   }
   .section-heading p,
   .habits-section-heading p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .map-controls select,
   .year-control strong {
-    font-size: 10px;
+    font-size: 13px;
   }
   .map-labels,
   .month-label,
   .map-footer p,
   .map-legend {
-    font-size: 9px;
+    font-size: 12px;
   }
   .habits-section-heading h2 {
     font-size: 18px;
   }
   .filter-tabs button {
-    font-size: 11px;
+    font-size: 13px;
   }
   .habit-search input {
-    font-size: 10px;
+    font-size: 16px;
   }
   .week-navigation > span,
   .today-button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .habit-card h3 {
-    font-size: 15px;
+    font-size: 16px;
   }
   .habit-description {
-    font-size: 11px;
+    font-size: 13px;
   }
   .habit-category,
   .habit-day > span,
   .streak-label,
   .weekly-label > span {
-    font-size: 10px;
+    font-size: 13px;
   }
   .habit-day > button {
-    font-size: 10px;
+    font-size: 13px;
   }
   .weekly-label,
   .complete-button {
-    font-size: 11px;
+    font-size: 13px;
   }
   .chart-value,
   .chart-day,
   .chart-note {
-    font-size: 10px;
+    font-size: 13px;
   }
   .growth-card p,
   .growth-card button {
-    font-size: 11px;
+    font-size: 13px;
   }
   .growth-eyebrow {
-    font-size: 8px;
+    font-size: 12px;
   }
   .growth-card {
     min-height: 290px;
@@ -1052,35 +1053,35 @@
   }
   .demo-banner p,
   .demo-banner button {
-    font-size: 11px;
+    font-size: 13px;
   }
   .demo-pill {
-    font-size: 8px;
+    font-size: 12px;
   }
   .button {
-    font-size: 12px;
+    font-size: 13px;
   }
   .app-footer > .footer-brand > span,
   .app-footer > span {
-    font-size: 10px;
+    font-size: 13px;
   }
   .add-habit-card > strong {
-    font-size: 12px;
+    font-size: 13px;
   }
   .add-habit-card > p {
-    font-size: 11px;
+    font-size: 13px;
   }
   .subtle-badge {
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 
 @media (min-width: 761px) and (max-width: 1100px) {
   .stat-label {
-    font-size: 10px;
+    font-size: 13px;
   }
   .stat-bottom {
-    font-size: 8px;
+    font-size: 12px;
   }
   .stat-card {
     padding: 14px 11px;
@@ -1089,13 +1090,13 @@
     display: none;
   }
   .nav-item {
-    font-size: 12px;
+    font-size: 13px;
   }
   .sidebar-user > div > span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .workspace-label {
-    font-size: 10px;
+    font-size: 13px;
   }
   .page-heading h1 {
     font-size: 26px;
@@ -1104,7 +1105,7 @@
     font-size: 19px;
   }
   .growth-card p {
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 
@@ -1139,7 +1140,7 @@
   }
   .report-summary span,
   .report-summary small {
-    font-size: 10px;
+    font-size: 13px;
   }
   .report-summary > div {
     padding: 9px;
@@ -1149,6 +1150,6 @@
     flex-direction: column;
   }
   .habit-reminder {
-    font-size: 9px;
+    font-size: 12px;
   }
 }

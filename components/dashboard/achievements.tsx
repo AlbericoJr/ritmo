@@ -105,7 +105,7 @@ export function Achievements({ data, today }: { data: HabitData; today: string }
             <h2>{a.title}</h2>
             <p>{a.description}</p>
             <div className="habit-progress">
-              <i style={{ width: `${(a.progress / a.total) * 100}%` }} />
+              <i style={{ transform: `scaleX(${a.progress / a.total})` }} />
             </div>
             <span className="achievement-progress">
               {a.progress} / {a.total}

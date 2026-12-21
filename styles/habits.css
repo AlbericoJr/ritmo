@@ -1,13 +1,13 @@
 .section-heading h2,
 .habits-section-heading h2 {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.2px;
 }
 
 .section-heading p,
 .habits-section-heading p {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 6px;
   line-height: 1.5;
@@ -46,8 +46,9 @@
 }
 
 .filter-tabs button {
-  font-size: 9px;
+  font-size: 12px;
   background: transparent;
+  min-height: 40px;
   padding: 7px 11px;
   color: var(--muted);
   border: 1px solid transparent;
@@ -75,19 +76,25 @@
   gap: 7px;
   border: 1px solid var(--border);
   border-radius: 5px;
+  min-height: 40px;
   padding: 0 9px;
-  color: #989aa3;
+  color: #888a95;
   background: var(--surface);
 }
 
 .habit-search input {
   border: 0;
   background: transparent;
-  font-size: 9px;
-  height: 29px;
+  font-size: 16px;
+  height: 40px;
   min-width: 0;
   width: 115px;
   color: var(--text);
+}
+
+.habit-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .habit-search input:focus {
@@ -140,7 +147,7 @@
 }
 
 .habit-category {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--tone);
   padding: 4px 6px;
   background: var(--tone-light);
@@ -155,9 +162,13 @@
 .habit-menu summary {
   list-style: none;
   cursor: pointer;
-  color: #9d9fa9;
+  color: #878a96;
+  min-width: 40px;
+  min-height: 40px;
   padding: 2px;
   display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 5px;
 }
 
@@ -168,7 +179,7 @@
 .habit-menu-items {
   position: absolute;
   right: -5px;
-  top: 30px;
+  top: 44px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -185,10 +196,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 40px;
   padding: 9px;
   background: transparent;
   text-align: left;
-  font-size: 10px;
+  font-size: 13px;
   border-radius: 4px;
   white-space: nowrap;
 }
@@ -198,14 +210,14 @@
 }
 
 .habit-card h3 {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.15px;
   overflow-wrap: anywhere;
 }
 
 .habit-description {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 5px;
   white-space: nowrap;
@@ -228,8 +240,8 @@
 }
 
 .habit-day > span {
-  font-size: 8px;
-  color: #9a9ba3;
+  font-size: 12px;
+  color: #73747e;
 }
 
 .habit-day.current > span {
@@ -239,15 +251,16 @@
 
 .habit-day > button {
   width: 100%;
-  max-width: 37px;
+  max-width: 44px;
+  min-height: 44px;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   border-radius: 7px;
   background: var(--bg);
   border: 1px solid var(--border);
-  color: #b2b3bb;
-  font-size: 9px;
+  color: #838491;
+  font-size: 12px;
   padding: 0;
   transition:
     background 0.16s,
@@ -303,9 +316,11 @@
 .habit-progress i {
   display: block;
   height: 100%;
+  width: 100%;
   background: var(--tone-fill);
   border-radius: 4px;
-  transition: width 0.3s;
+  transform-origin: left;
+  transition: transform 0.3s;
 }
 
 .add-habit-card {
@@ -317,7 +332,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #9496a2;
+  color: #6d6f7d;
   gap: 13px;
   transition:
     background 0.2s,
@@ -332,17 +347,17 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #9296aa;
+  color: #7f849b;
 }
 
 .add-habit-card > strong {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .add-habit-card > p {
-  font-size: 9px;
-  color: #a4a6ae;
+  font-size: 12px;
+  color: #6d6f7a;
   margin-top: -5px;
 }
 
@@ -372,7 +387,7 @@
 }
 
 .empty-state > svg {
-  color: #8f94b2;
+  color: #7d83a6;
   margin-bottom: 17px;
 }
 
@@ -385,7 +400,7 @@
 }
 
 .empty-state p {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -394,7 +409,7 @@
 }
 
 .empty-inline {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.7;
   padding: 15px 0;
@@ -419,7 +434,7 @@
   gap: 4px;
   align-items: center;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
   margin-left: 2px;
 }
 
@@ -428,7 +443,7 @@
 }
 
 .habit-quantity > div {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   gap: 4px;
 }
@@ -497,7 +512,7 @@
   border-radius: 9px;
   background: var(--bg);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -507,4 +522,37 @@
 
 .remove-progress {
   margin-right: auto;
+}
+
+/* Dark theme keeps the lighter tones that pass on dark surfaces. */
+:root[data-theme='dark'] .habit-search {
+  color: #989aa3;
+}
+
+:root[data-theme='dark'] .habit-menu summary {
+  color: #9d9fa9;
+}
+
+:root[data-theme='dark'] .habit-day:not(.current) > span {
+  color: #9a9ba3;
+}
+
+:root[data-theme='dark'] .habit-day > button:not(.completed) {
+  color: #b2b3bb;
+}
+
+:root[data-theme='dark'] .add-habit-card {
+  color: #9496a2;
+}
+
+:root[data-theme='dark'] .add-habit-card > span {
+  color: #9296aa;
+}
+
+:root[data-theme='dark'] .add-habit-card > p {
+  color: #a4a6ae;
+}
+
+:root[data-theme='dark'] .empty-state > svg {
+  color: #8f94b2;
 }

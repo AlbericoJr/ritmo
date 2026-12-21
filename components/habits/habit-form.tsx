@@ -12,7 +12,7 @@ import {
   type HabitInput,
 } from '@/lib/habits';
 import { Bell, Check, LoaderCircle } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 
 import { HabitIcon } from '@/components/shared/habit-icon';
 import { Modal } from '@/components/shared/modal';
@@ -60,8 +60,21 @@ export function HabitForm({
   const [reminder, setReminder] = useState(habit?.remind_at?.slice(0, 5) ?? '');
   const deviceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Recife';
   const [timezone, setTimezone] = useState(habit?.remind_timezone ?? deviceTimezone);
-  const [manualStyle, setManualStyle] = useState(!!habit),
-    [error, setError] = useState('');
+  const [manualStyle, setManualStyle] = useState(!!habit);
+  const [errors, setErrors] = useState<{ name?: string; weekdays?: string; quantity?: string }>({});
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const errorEntries = [
+    errors.name && { id: 'habit-name', message: errors.name },
+    errors.quantity && { id: 'habit-quantity', message: errors.quantity },
+    errors.weekdays && { id: 'habit-weekdays', message: errors.weekdays },
+  ].filter(Boolean) as Array<{ id: string; message: string }>;
+  function focusField(id: string) {
+    const target =
+      id === 'habit-weekdays'
+        ? document.querySelector<HTMLButtonElement>('#habit-weekdays button')
+        : document.getElementById(id);
+    target?.focus();
+  }
   function changeName(value: string) {
     setName(value);
     if (!manualStyle) {
@@ -73,20 +86,20 @@ export function HabitForm({
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!name.trim()) {
-      setError('Dê um nome ao seu hábito.');
-      return;
-    }
-    if (!weekdays.length) {
-      setError('Escolha pelo menos um dia da semana.');
-      return;
-    }
     const amount = parseQuantity(quantity);
-    const remindAt = String(new FormData(event.currentTarget).get('reminder') ?? '');
-    if (quantitative && (!Number.isFinite(amount) || amount === 0 || !unit.trim())) {
-      setError('Informe uma meta maior que zero e uma unidade. Use até três casas decimais.');
+    const nextErrors: typeof errors = {};
+    if (!name.trim()) nextErrors.name = 'Dê um nome ao seu hábito.';
+    if (!weekdays.length) nextErrors.weekdays = 'Escolha pelo menos um dia da semana.';
+    if (quantitative && (!Number.isFinite(amount) || amount === 0 || !unit.trim()))
+      nextErrors.quantity =
+        'Informe uma meta maior que zero e uma unidade. Use até três casas decimais.';
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
+    setErrors({});
+    const remindAt = String(new FormData(event.currentTarget).get('reminder') ?? '');
     const ok = await onSave(
       {
         name: name.trim(),
@@ -114,7 +127,28 @@ export function HabitForm({
       }
       onClose={onClose}
     >
-      <form onSubmit={submit} className="form-stack">
+      <form onSubmit={submit} className="form-stack" noValidate>
+        {errorEntries.length > 0 && (
+          <div className="form-error-summary" role="alert" tabIndex={-1} ref={summaryRef}>
+            <p>Confira os campos destacados:</p>
+            <ul>
+              {errorEntries.map((entry) => (
+                <li key={entry.id}>
+                  <a
+                    href={`#${entry.id}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      focusField(entry.id);
+                    }}
+                  >
+                    {entry.message}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p className="form-required-note">Campos marcados com * são obrigatórios.</p>
         <div className={`habit-preview tone-${color}`}>
           <span className="habit-icon">
             <HabitIcon name={icon} size={26} />
@@ -126,14 +160,28 @@ export function HabitForm({
         </div>
         <label>
           Nome do hábito{' '}
+          <span className="required-mark" aria-hidden="true">
+            *
+          </span>
           <input
+            id="habit-name"
             autoFocus
             required
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'habit-name-error' : undefined}
             maxLength={80}
             value={name}
-            onChange={(e) => changeName(e.target.value)}
+            onChange={(e) => {
+              changeName(e.target.value);
+              if (errors.name) setErrors({ ...errors, name: undefined });
+            }}
             placeholder="Ex.: ler 20 minutos"
           />
+          {errors.name && (
+            <span className="field-error" id="habit-name-error">
+              {errors.name}
+            </span>
+          )}
         </label>
         <label>
           Uma pequena meta <span className="optional">opcional</span>
@@ -171,26 +219,45 @@ export function HabitForm({
             </select>
           </label>
           {quantitative && (
+            <>
             <div className="form-columns">
               <label>
-                Quantidade da meta
+                Quantidade da meta{' '}
+                <span className="required-mark" aria-hidden="true">
+                  *
+                </span>
                 <input
+                  id="habit-quantity"
                   required
+                  aria-invalid={!!errors.quantity}
+                  aria-describedby={errors.quantity ? 'habit-quantity-error' : undefined}
                   inputMode="decimal"
                   value={quantity}
                   maxLength={14}
                   placeholder="Ex.: 2,5"
-                  onChange={(event) => setQuantity(event.target.value)}
+                  onChange={(event) => {
+                    setQuantity(event.target.value);
+                    if (errors.quantity) setErrors({ ...errors, quantity: undefined });
+                  }}
                 />
               </label>
               <label>
-                Unidade
+                Unidade{' '}
+                <span className="required-mark" aria-hidden="true">
+                  *
+                </span>
                 <input
+                  id="habit-unit"
                   required
+                  aria-invalid={!!errors.quantity}
+                  aria-describedby={errors.quantity ? 'habit-quantity-error' : undefined}
                   value={unit}
                   maxLength={24}
                   list="ritmo-quantity-units"
-                  onChange={(event) => setUnit(event.target.value)}
+                  onChange={(event) => {
+                    setUnit(event.target.value);
+                    if (errors.quantity) setErrors({ ...errors, quantity: undefined });
+                  }}
                   placeholder="Ex.: litros"
                 />
                 <datalist id="ritmo-quantity-units">
@@ -200,6 +267,12 @@ export function HabitForm({
                 </datalist>
               </label>
             </div>
+            {errors.quantity && (
+              <p className="field-error" id="habit-quantity-error">
+                {errors.quantity}
+              </p>
+            )}
+            </>
           )}
           {habit && (
             <small>
@@ -239,8 +312,16 @@ export function HabitForm({
             </button>
           )}
         </fieldset>
-        <fieldset>
-          <legend>Em quais dias?</legend>
+        <fieldset
+          id="habit-weekdays"
+          aria-describedby={errors.weekdays ? 'habit-weekdays-error' : undefined}
+        >
+          <legend>
+            Em quais dias?{' '}
+            <span className="required-mark" aria-hidden="true">
+              *
+            </span>
+          </legend>
           <div className="day-picker">
             {WEEKDAYS.map((day, i) => (
               <button
@@ -248,16 +329,22 @@ export function HabitForm({
                 className={weekdays.includes(i) ? 'selected' : ''}
                 aria-pressed={weekdays.includes(i)}
                 key={day}
-                onClick={() =>
+                onClick={() => {
                   setWeekdays(
                     weekdays.includes(i) ? weekdays.filter((d) => d !== i) : [...weekdays, i],
-                  )
-                }
+                  );
+                  if (errors.weekdays) setErrors({ ...errors, weekdays: undefined });
+                }}
               >
                 {day}
               </button>
             ))}
           </div>
+          {errors.weekdays && (
+            <p className="field-error" id="habit-weekdays-error">
+              {errors.weekdays}
+            </p>
+          )}
           <small>Os dias de descanso não interrompem a sequência do hábito.</small>
         </fieldset>
         <fieldset>
@@ -267,7 +354,6 @@ export function HabitForm({
               <button
                 key={name}
                 type="button"
-                aria-label={iconLabels[i]}
                 aria-pressed={icon === name}
                 className={icon === name ? 'selected' : ''}
                 onClick={() => {
@@ -276,6 +362,7 @@ export function HabitForm({
                 }}
               >
                 <HabitIcon name={name} />
+                <span className="picker-label">{iconLabels[i]}</span>
               </button>
             ))}
           </div>
@@ -287,7 +374,6 @@ export function HabitForm({
               <button
                 key={c}
                 type="button"
-                aria-label={colorLabels[i]}
                 aria-pressed={color === c}
                 className={`color-swatch tone-${c} ${color === c ? 'selected' : ''}`}
                 onClick={() => {
@@ -295,16 +381,12 @@ export function HabitForm({
                   setManualStyle(true);
                 }}
               >
-                {color === c && <Check size={17} />}
+                <span className="swatch-dot">{color === c && <Check size={17} />}</span>
+                <span className="picker-label">{colorLabels[i]}</span>
               </button>
             ))}
           </div>
         </fieldset>
-        {error && (
-          <p role="alert" className="form-error">
-            {error}
-          </p>
-        )}
         <div className="modal-actions">
           <button type="button" className="button secondary" onClick={onClose}>
             Cancelar

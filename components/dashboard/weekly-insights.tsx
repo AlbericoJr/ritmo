@@ -42,7 +42,7 @@ export function WeeklyInsights({
               >
                 <span className="chart-value">{day > today ? '—' : `${value}%`}</span>
                 <span className="chart-track">
-                  <i style={{ height: `${value}%` }} />
+                  <i style={{ transform: `scaleY(${Math.max(value, 3) / 100})` }} />
                   {day > today && <span />}
                 </span>
                 <span className="chart-day">{WEEKDAYS[i]}</span>

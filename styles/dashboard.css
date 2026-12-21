@@ -37,16 +37,17 @@
   display: flex;
   align-items: baseline;
   gap: 7px;
-  font-size: 31px;
-  font-weight: 650;
-  letter-spacing: -1px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
   margin-top: 6px;
 }
 
 .stat-denominator {
   font-size: 20px;
   font-weight: 450;
-  color: #707483;
+  color: var(--muted);
   letter-spacing: -0.2px;
 }
 
@@ -59,7 +60,7 @@
 
 .stat-status {
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
   letter-spacing: 0;
   margin-left: auto;
@@ -72,7 +73,7 @@
 
 .stat-status.purple {
   background: transparent;
-  color: #816b9b;
+  color: var(--muted);
   padding: 0;
 }
 
@@ -113,7 +114,7 @@
 }
 
 .title-with-info .muted {
-  color: #898a95;
+  color: var(--muted);
 }
 
 .map-controls {
@@ -157,7 +158,7 @@
   padding: 1px 12px 6px;
   scroll-padding-left: 12px;
   scrollbar-width: thin;
-  scrollbar-color: #d7d9e3 transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 .contribution-map {
@@ -172,7 +173,7 @@
   flex-direction: column;
   gap: 18px;
   font-size: 12px;
-  color: #71747e;
+  color: var(--muted);
   padding-top: 2px;
   width: 30px;
   flex-shrink: 0;
@@ -197,7 +198,7 @@
   top: -22px;
   left: 0;
   font-size: 12px;
-  color: #71737f;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -205,10 +206,10 @@
   height: 13px;
   width: 13px;
   min-width: 13px;
-  border: 1px solid #e5e6eb;
+  border: 1px solid var(--map-0);
   border-radius: 3px;
   display: block;
-  background: #edeef1;
+  background: var(--map-0);
   padding: 0;
   flex-shrink: 0;
   transition:
@@ -223,28 +224,28 @@
 }
 
 .map-cell.level-1 {
-  background: #cfd2e4;
-  border-color: #c9ccdf;
+  background: var(--map-1);
+  border-color: var(--map-1);
 }
 
 .map-cell.level-2 {
-  background: #a1a7cb;
-  border-color: #989ec3;
+  background: var(--map-2);
+  border-color: var(--map-2);
 }
 
 .map-cell.level-3 {
-  background: #757da8;
-  border-color: #6a729d;
+  background: var(--map-3);
+  border-color: var(--map-3);
 }
 
 .map-cell.level-4 {
-  background: #434c81;
-  border-color: #384173;
+  background: var(--map-4);
+  border-color: var(--map-4);
 }
 
 .map-cell.today {
-  outline: 1px solid #6b708f;
-  outline-offset: 2px;
+  outline: 2px solid var(--amber-fill);
+  outline-offset: 1px;
 }
 
 .map-cell.future {
@@ -269,7 +270,7 @@
 }
 
 .map-footer strong {
-  color: #636679;
+  color: var(--muted);
   font-weight: 600;
 }
 
@@ -301,7 +302,7 @@
 
 .weekly-label > span {
   font-size: 12px;
-  color: #72737d;
+  color: var(--muted);
   font-weight: 400;
   margin-left: 2px;
 }
@@ -346,12 +347,12 @@
 
 .chart-value {
   font-size: 12px;
-  color: #727480;
+  color: var(--muted);
   min-height: 12px;
 }
 
 .chart-column.current .chart-value {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 650;
 }
 
@@ -370,7 +371,7 @@
 
 .chart-track > i {
   display: block;
-  background: #838ab5;
+  background: var(--chart-fill);
   height: 100%;
   flex-shrink: 0;
   border-radius: 4px;
@@ -379,7 +380,7 @@
 }
 
 .chart-column.current .chart-track > i {
-  background: #646d9e;
+  background: var(--chart-current);
 }
 
 .chart-track > span {
@@ -391,11 +392,11 @@
 
 .chart-day {
   font-size: 12px;
-  color: #71747e;
+  color: var(--muted);
 }
 
 .chart-column.current .chart-day {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 650;
 }
 
@@ -404,7 +405,7 @@
   margin-top: 15px;
   padding-top: 12px;
   font-size: 12px;
-  color: #71747f;
+  color: var(--muted);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -415,9 +416,9 @@
 }
 
 .growth-card {
-  border-radius: 10px;
-  background: #e9ebf4;
-  border: 1px solid #dfe1ec;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
   padding: 25px 25px;
@@ -429,32 +430,23 @@
   z-index: 1;
 }
 
-.growth-eyebrow {
-  font-size: 12px;
-  letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 650;
-}
 
 .growth-card h2 {
   font-size: 21px;
-  color: #494e67;
+  color: var(--text);
   line-height: 1.35;
-  font-weight: 500;
-  letter-spacing: -0.5px;
+  font-weight: 800;
   margin: 13px 0 9px;
 }
 
-.growth-card h2 em {
+.growth-card h2 .growth-accent {
   font-style: normal;
-  color: #61688d;
+  color: var(--accent-text);
 }
 
 .growth-card p {
-  font-size: 12px;
-  color: #878ba0;
+  font-size: 13px;
+  color: var(--muted);
   line-height: 1.8;
 }
 
@@ -464,7 +456,7 @@
   gap: 9px;
   background: transparent;
   font-size: 12px;
-  color: #5c6282;
+  color: var(--accent-text);
   min-height: 40px;
   padding: 8px 0;
   margin-top: 19px;
@@ -548,14 +540,14 @@
   height: 76px;
   display: grid;
   place-items: center;
-  background: #f9f3e7;
-  color: #9c7e3d;
+  background: var(--amber-soft);
+  color: var(--amber-text);
   border-radius: 50%;
 }
 
 .achievement-summary h2 {
   font-size: 19px;
-  font-weight: 550;
+  font-weight: 800;
   letter-spacing: -0.4px;
 }
 
@@ -593,7 +585,7 @@
   height: 73px;
   border-radius: 50%;
   background: var(--track);
-  color: #7c7d89;
+  color: var(--muted);
   display: grid;
   place-items: center;
   margin: 6px 0 18px;
@@ -622,7 +614,7 @@
 
 .achievement-card h2 {
   font-size: 16px;
-  font-weight: 550;
+  font-weight: 800;
 }
 
 .achievement-card p {
@@ -637,118 +629,9 @@
   color: var(--muted);
 }
 
-:root[data-theme='dark'] .sidebar-tip,
-:root[data-theme='dark'] .growth-card {
-  background: #212330;
-  border-color: #303343;
-}
-
-:root[data-theme='dark'] .sidebar-tip p,
-:root[data-theme='dark'] .growth-card h2 {
-  color: #b1b6d1;
-}
-
-:root[data-theme='dark'] .growth-card h2 em {
-  color: #8c92b2;
-}
-
-:root[data-theme='dark'] .map-cell {
-  background: #272937;
-  border-color: #2c2f40;
-}
-
-:root[data-theme='dark'] .map-cell.level-1 {
-  background: #353b5b;
-  border-color: #393f63;
-}
-
-:root[data-theme='dark'] .map-cell.level-2 {
-  background: #4a5282;
-  border-color: #515a8d;
-}
-
-:root[data-theme='dark'] .map-cell.level-3 {
-  background: #6c74a1;
-  border-color: #6d76a6;
-}
-
-:root[data-theme='dark'] .map-cell.level-4 {
-  background: #9198bf;
-  border-color: #959cc3;
-}
-
-:root[data-theme='dark'] .chart-track > i {
-  background: #586296;
-}
-
-:root[data-theme='dark'] .chart-column.current .chart-track > i {
-  background: #7f86ac;
-}
-
-:root[data-theme='dark'] .map-footer strong {
-  color: #a7abc0;
-}
-
 :root[data-theme='dark'] .plant-art {
   opacity: 0.7;
 }
 
-.growth-card p {
-  color: #666b85;
-}
 
-.growth-card {
-  background: linear-gradient(
-    140deg,
-    var(--accent-soft),
-    color-mix(in srgb, var(--secondary) 15%, var(--surface))
-  );
-}
-.growth-eyebrow {
-  color: var(--secondary);
-}
 
-/* Dark theme keeps the lighter text tones that pass on dark surfaces. */
-:root[data-theme='dark'] .stat-denominator {
-  color: #b0b2bb;
-}
-
-:root[data-theme='dark'] .stat-status.purple {
-  color: #9c8bb1;
-}
-
-:root[data-theme='dark'] .title-with-info .muted {
-  color: #b4b5bc;
-}
-
-:root[data-theme='dark'] .map-labels {
-  color: #9d9fa7;
-}
-
-:root[data-theme='dark'] .month-label {
-  color: #92949e;
-}
-
-:root[data-theme='dark'] .weekly-label > span {
-  color: #a0a1a8;
-}
-
-:root[data-theme='dark'] .chart-column:not(.current) .chart-value {
-  color: #9b9da6;
-}
-
-:root[data-theme='dark'] .chart-column:not(.current) .chart-day {
-  color: #9d9fa7;
-}
-
-:root[data-theme='dark'] .chart-note {
-  color: #a1a3ab;
-}
-
-:root[data-theme='dark'] .achievement-card:not(.unlocked) .achievement-icon {
-  color: #a7a8b0;
-}
-
-:root[data-theme='dark'] .growth-card button {
-  color: #868ca9;
-}

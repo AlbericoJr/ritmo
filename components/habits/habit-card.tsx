@@ -101,9 +101,7 @@ export function HabitCard({
         </details>
       </div>
       <h3>{habit.name}</h3>
-      <p className="habit-description">
-        {habit.description || 'Um compromisso com a sua melhor versão'}
-      </p>
+      {habit.description && <p className="habit-description">{habit.description}</p>}
       {goal.unit && (
         <div className="habit-quantity">
           <div>

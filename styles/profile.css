@@ -3,13 +3,12 @@
   width: 34px;
   display: inline-grid;
   place-items: center;
-  background: #eee6d9;
-  color: #72634a;
+  background: var(--amber-soft);
+  color: var(--amber-text);
   border: 3px solid var(--surface);
   outline: 1px solid var(--border);
   border-radius: 50%;
   font-size: 13px;
-  letter-spacing: 0.2px;
   font-weight: 650;
   flex-shrink: 0;
 }
@@ -98,7 +97,7 @@
 }
 
 .avatar-upload:focus-within {
-  outline: 3px solid #7a84bf;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 

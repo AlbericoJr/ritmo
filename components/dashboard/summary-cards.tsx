@@ -39,8 +39,11 @@ export function SummaryCards({ stats }: { stats: ReturnType<typeof overview> }) 
           <span className="stat-unit">{stats.streak === 1 ? 'dia' : 'dias'}</span>
         </div>
         <div className="stat-bottom">
-          <span className="orange-dot" />
-          <span>{stats.streak ? 'Um compromisso com você' : 'O primeiro passo pode ser hoje'}</span>
+          <span>
+            {stats.streak
+              ? 'Dias seguidos com pelo menos um hábito feito'
+              : 'Nenhum dia marcado ainda'}
+          </span>
         </div>
       </div>
       <div className="stat-card">
@@ -75,7 +78,7 @@ export function SummaryCards({ stats }: { stats: ReturnType<typeof overview> }) 
         </div>
         <div className="stat-bottom">
           <Sprout size={14} />
-          <span>Cultivando sua melhor versão</span>
+          <span>Em acompanhamento nesta semana</span>
         </div>
       </div>
     </section>

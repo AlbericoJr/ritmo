@@ -8,8 +8,14 @@ import {
   weekday,
   type HabitData,
 } from '@/lib/habits';
+import {
+  initialMapDay,
+  mapRange,
+  nextMapDay,
+  MAP_NAV_KEYS,
+} from '@/lib/map-navigation';
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 export default function ActivityMap({
   data,
   today,
@@ -20,9 +26,13 @@ export default function ActivityMap({
   onSelect: (day: string) => void;
 }) {
   const [year, setYear] = useState(Number(today.slice(0, 4))),
-    [habitId, setHabitId] = useState('all');
+    [habitId, setHabitId] = useState('all'),
+    [focusedDay, setFocusedDay] = useState(() =>
+      initialMapDay(Number(today.slice(0, 4)), today),
+    );
   const currentYear = Number(today.slice(0, 4));
   const scrollRef = useRef<HTMLDivElement>(null);
+  const cellRefs = useRef(new Map<string, HTMLButtonElement>());
   useEffect(() => {
     const el = scrollRef.current;
     if (el && year === currentYear && el.scrollWidth > el.clientWidth) {
@@ -59,6 +69,24 @@ export default function ActivityMap({
   const weeks = Array.from({ length: columns }, (_, w) =>
     Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)),
   );
+  // Roving tabindex: um único ponto de Tab para a grade inteira. O dia do
+  // ponto de Tab é o último focado trazido para o ano exibido, então trocar
+  // de ano ou de filtro nunca deixa o Tab apontando para célula inexistente.
+  const range = mapRange(year, today);
+  const tabDay =
+    focusedDay >= range.first && focusedDay <= range.last
+      ? focusedDay
+      : initialMapDay(year, today, focusedDay);
+  const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!(MAP_NAV_KEYS as readonly string[]).includes(event.key)) return;
+    const cell = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-day]');
+    if (!cell?.dataset.day) return;
+    event.preventDefault();
+    const next = nextMapDay(cell.dataset.day, event.key, range);
+    if (!next || next === cell.dataset.day) return;
+    setFocusedDay(next);
+    cellRefs.current.get(next)?.focus();
+  };
   const yearly = data.checkins.filter(
     (c) =>
       isComplete(c) &&
@@ -122,11 +150,25 @@ export default function ActivityMap({
             <span>Qua</span>
             <span>Sex</span>
           </div>
-          <div className="map-weeks">
+          <p className="sr-only" id="map-keyboard-help">
+            Grade de dias do ano. Use as setas para navegar entre os dias: para baixo e
+            para cima muda o dia, para a direita e para a esquerda muda a semana. Home e
+            End vão ao início e ao fim do ano; Page Down e Page Up avançam ou voltam
+            quatro semanas. Pressione Enter para ver o dia focado.
+          </p>
+          <div
+            className="map-weeks"
+            role="grid"
+            aria-label={`Dias de ${year}`}
+            aria-describedby="map-keyboard-help"
+            aria-rowcount={7}
+            aria-colcount={columns}
+            onKeyDown={onGridKeyDown}
+          >
             {weeks.map((days, index) => {
               const monthDay = days.find((d) => d.slice(8) === '01' && d >= first && d <= last);
               return (
-                <div className="map-week" key={days[0]}>
+                <div className="map-week" role="presentation" key={days[0]}>
                   <span className="month-label">
                     {monthDay
                       ? formatDay(monthDay, { month: 'short' }).replace('.', '')
@@ -143,14 +185,28 @@ export default function ActivityMap({
                       : Math.min(4, Math.max(1, Math.ceil((count / Math.max(due, count)) * 4)));
                     const label = `${formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' })}: ${count} ${count === 1 ? 'hábito concluído' : 'hábitos concluídos'}`;
                     return (
-                      <button
+                      <span
                         key={day}
-                        className={`map-cell level-${level} ${outside ? 'outside' : ''} ${day > today ? 'future' : ''} ${day === today ? 'today' : ''}`}
-                        disabled={outside || day > today}
-                        title={label}
-                        aria-label={label}
-                        onClick={() => onSelect(day)}
-                      />
+                        className="map-cell-wrap"
+                        role="gridcell"
+                        aria-rowindex={weekday(day) + 1}
+                        aria-colindex={index + 1}
+                      >
+                        <button
+                          ref={(el) => {
+                            if (el) cellRefs.current.set(day, el);
+                            else cellRefs.current.delete(day);
+                          }}
+                          data-day={day}
+                          className={`map-cell level-${level} ${outside ? 'outside' : ''} ${day > today ? 'future' : ''} ${day === today ? 'today' : ''}`}
+                          disabled={outside || day > today}
+                          tabIndex={day === tabDay ? 0 : -1}
+                          title={label}
+                          aria-label={label}
+                          onFocus={() => setFocusedDay(day)}
+                          onClick={() => onSelect(day)}
+                        />
+                      </span>
                     );
                   })}
                 </div>

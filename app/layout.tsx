@@ -1,5 +1,20 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
+import { Nunito } from "next/font/google"
 import "./globals.css"
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["800"],
+  variable: "--font-nunito",
+  display: "swap",
+})
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f3ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#101711" },
+  ],
+}
 export const metadata: Metadata = {
   metadataBase: new URL("https://ritmo-seven-sage.vercel.app"),
   applicationName: "Ritmo",
@@ -33,7 +48,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={nunito.variable}>
       <body data-ritmo-shell="true">{children}</body>
     </html>
   )

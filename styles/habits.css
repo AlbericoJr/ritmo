@@ -1,8 +1,7 @@
 .section-heading h2,
 .habits-section-heading h2 {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
+  font-size: 20px;
+  font-weight: 800;
 }
 
 .section-heading p,
@@ -29,7 +28,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 17px;
 }
 
 .habits-toolbar {
@@ -61,7 +59,7 @@
   border-color: var(--border);
   color: var(--text);
   font-weight: 600;
-  box-shadow: 0 1px 3px #00000002;
+  box-shadow: 0 1px 3px var(--shadow);
 }
 
 .habits-tools {
@@ -78,7 +76,7 @@
   border-radius: 5px;
   min-height: 40px;
   padding: 0 9px;
-  color: #888a95;
+  color: var(--muted);
   background: var(--surface);
 }
 
@@ -102,7 +100,7 @@
 }
 
 .habit-search:focus-within {
-  outline: 2px solid #828ab9;
+  outline: 2px solid var(--focus);
 }
 
 .habit-grid {
@@ -123,7 +121,7 @@
 }
 
 .habit-card:hover {
-  box-shadow: 0 5px 15px #242a4d10;
+  box-shadow: 0 5px 15px var(--shadow);
   transform: translateY(-2px);
 }
 
@@ -162,7 +160,7 @@
 .habit-menu summary {
   list-style: none;
   cursor: pointer;
-  color: #878a96;
+  color: var(--muted);
   min-width: 40px;
   min-height: 40px;
   padding: 2px;
@@ -187,7 +185,7 @@
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: 7px;
-  box-shadow: 0 8px 25px #161c3b20;
+  box-shadow: 0 8px 25px var(--shadow-strong);
   min-width: 145px;
   z-index: 10;
 }
@@ -210,14 +208,13 @@
 }
 
 .habit-card h3 {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.15px;
+  font-size: 17px;
+  font-weight: 800;
   overflow-wrap: anywhere;
 }
 
 .habit-description {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 5px;
   white-space: nowrap;
@@ -241,7 +238,7 @@
 
 .habit-day > span {
   font-size: 12px;
-  color: #73747e;
+  color: var(--muted);
 }
 
 .habit-day.current > span {
@@ -259,7 +256,7 @@
   border-radius: 7px;
   background: var(--bg);
   border: 1px solid var(--border);
-  color: #838491;
+  color: var(--muted);
   font-size: 12px;
   padding: 0;
   transition:
@@ -280,7 +277,7 @@
 }
 
 .habit-day.current > button {
-  outline: 1px solid var(--tone);
+  outline: 2px solid var(--amber-fill);
   outline-offset: 2px;
 }
 
@@ -324,7 +321,7 @@
 }
 
 .add-habit-card {
-  border: 1px dashed #cfd1db;
+  border: 1px dashed var(--border);
   background: transparent;
   min-height: 250px;
   border-radius: 10px;
@@ -332,7 +329,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #6d6f7d;
+  color: var(--muted);
   gap: 13px;
   transition:
     background 0.2s,
@@ -347,7 +344,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #7f849b;
+  color: var(--muted);
 }
 
 .add-habit-card > strong {
@@ -357,7 +354,7 @@
 
 .add-habit-card > p {
   font-size: 12px;
-  color: #6d6f7a;
+  color: var(--muted);
   margin-top: -5px;
 }
 
@@ -377,7 +374,7 @@
 }
 
 .achievement-card:not(.unlocked) .habit-progress i {
-  background: #b5b7c5;
+  background: var(--border);
 }
 
 .empty-state {
@@ -387,7 +384,7 @@
 }
 
 .empty-state > svg {
-  color: #7d83a6;
+  color: var(--accent-text);
   margin-bottom: 17px;
 }
 
@@ -395,7 +392,7 @@
 .empty-state h3 {
   font-size: 19px;
   color: var(--text);
-  font-weight: 550;
+  font-weight: 800;
   margin-bottom: 9px;
 }
 
@@ -524,35 +521,3 @@
   margin-right: auto;
 }
 
-/* Dark theme keeps the lighter tones that pass on dark surfaces. */
-:root[data-theme='dark'] .habit-search {
-  color: #989aa3;
-}
-
-:root[data-theme='dark'] .habit-menu summary {
-  color: #9d9fa9;
-}
-
-:root[data-theme='dark'] .habit-day:not(.current) > span {
-  color: #9a9ba3;
-}
-
-:root[data-theme='dark'] .habit-day > button:not(.completed) {
-  color: #b2b3bb;
-}
-
-:root[data-theme='dark'] .add-habit-card {
-  color: #9496a2;
-}
-
-:root[data-theme='dark'] .add-habit-card > span {
-  color: #9296aa;
-}
-
-:root[data-theme='dark'] .add-habit-card > p {
-  color: #a4a6ae;
-}
-
-:root[data-theme='dark'] .empty-state > svg {
-  color: #8f94b2;
-}

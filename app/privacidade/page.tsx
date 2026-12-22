@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Activity, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Sprout } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Privacidade | Ritmo' };
 
@@ -8,9 +8,8 @@ export default function PrivacyPage() {
   return <main className="privacy-page">
     <Link className="privacy-back" href="/"><ArrowLeft size={16}/> Voltar ao Ritmo</Link>
     <article className="privacy-card">
-      <div className="brand"><span className="brand-icon"><Activity size={23}/></span><span>ritmo<span className="brand-dot">.</span></span></div>
+      <div className="brand"><span className="brand-icon"><Sprout size={22} strokeWidth={2.2}/></span><span>ritmo</span></div>
       <header>
-        <p className="privacy-kicker"><ShieldCheck size={16}/> Seus dados</p>
         <h1>Aviso de privacidade</h1>
         <p>O Ritmo usa os dados que você fornece para organizar sua rotina, calcular seu progresso e sincronizar seu histórico.</p>
       </header>

@@ -52,9 +52,8 @@ export function AppSidebar({
           <Sprout size={16} />
         </span>
         <span>Meu espaço pessoal</span>
-        <span className="workspace-dot" />
       </div>
-      <p className="nav-label">SEU DIA A DIA</p>
+      <p className="nav-label">Seu dia a dia</p>
       <nav aria-label="Navegação principal">
         {navigation.map((n) => (
           <button
@@ -65,7 +64,6 @@ export function AppSidebar({
             <n.icon size={19} strokeWidth={1.8} />
             <span>{n.label}</span>
             {n.id === 'habits' && <span className="nav-count">{activeCount}</span>}
-            {n.id === 'achievements' && <span className="new-dot" />}
           </button>
         ))}
       </nav>
@@ -82,11 +80,6 @@ export function AppSidebar({
           <br />
           levam a grandes lugares.
         </span>
-        <div className="tip-decoration">
-          <span />
-          <span />
-          <span />
-        </div>
       </div>
       <div className="sidebar-bottom">
         <button className="nav-item" onClick={onSettings}>

@@ -285,7 +285,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: #171a2c50;
+    background: var(--overlay);
     backdrop-filter: blur(2px);
     z-index: 25;
   }
@@ -325,9 +325,6 @@
   .page-heading p {
     font-size: 13px;
     max-width: 390px;
-  }
-  .eyebrow {
-    font-size: 12px;
   }
   .demo-banner {
     margin-bottom: 19px;
@@ -451,10 +448,6 @@
     line-height: 1.8;
     max-width: 315px;
     margin-top: 9px;
-  }
-  .eyebrow {
-    margin-bottom: 10px;
-    font-size: 12px;
   }
   .new-habit {
     margin-top: 17px;
@@ -721,9 +714,6 @@
   .growth-card button {
     font-size: 13px;
   }
-  .growth-eyebrow {
-    font-size: 12px;
-  }
   .plant-art {
     width: 154px;
     right: 2px;
@@ -972,9 +962,6 @@
   .page-heading h1 {
     font-size: 30px;
   }
-  .eyebrow {
-    font-size: 12px;
-  }
   .stat-label {
     font-size: 13px;
   }
@@ -1041,9 +1028,6 @@
   .growth-card p,
   .growth-card button {
     font-size: 13px;
-  }
-  .growth-eyebrow {
-    font-size: 12px;
   }
   .growth-card {
     min-height: 290px;

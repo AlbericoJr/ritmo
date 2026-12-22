@@ -1,4 +1,4 @@
-const CACHE = 'ritmo-shell-v3';
+const CACHE = 'ritmo-shell-v4';
 const STATE = 'ritmo-device';
 const ROOT = '/';
 const PUSH_FLAG = '/.ritmo-push-enabled';

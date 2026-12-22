@@ -234,9 +234,6 @@ export default function HabitsApp() {
         <main className="main-content">
           <section className="page-heading">
             <div>
-              <div className="eyebrow">
-                <span /> UM DIA DE CADA VEZ
-              </div>
               <h1>
                 {tab === 'overview' ? (
                   <>
@@ -275,7 +272,7 @@ export default function HabitsApp() {
           {!user && !loading && (
             <div className="demo-banner">
               <div>
-                <span className="demo-pill">DEMONSTRAÇÃO</span>
+                <span className="demo-pill">Demonstração</span>
                 <p>
                   Um gostinho do seu novo ritmo.{' '}
                   <span>{supabaseClient ? 'Crie uma conta para ter seu espaço na nuvem.' : 'Nesta prévia, seus hábitos ficam salvos neste navegador.'}</span>

@@ -6,7 +6,7 @@
   color: var(--text);
   width: min(470px, calc(100% - 30px));
   max-height: 90dvh;
-  box-shadow: 0 20px 100px #12162f38;
+  box-shadow: 0 20px 100px var(--shadow-strong);
   overflow: auto;
   animation: appear 0.2s ease;
 }
@@ -16,7 +16,7 @@
 }
 
 .modal::backdrop {
-  background: #181b2b52;
+  background: var(--overlay);
   backdrop-filter: blur(4px);
 }
 
@@ -37,9 +37,9 @@
 }
 
 .modal-heading h2 {
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: -0.65px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
   line-height: 1.3;
 }
 
@@ -82,11 +82,11 @@
 }
 
 .form-stack input[aria-invalid='true'] {
-  border-color: #b54f4f;
+  border-color: var(--danger);
 }
 
 .required-mark {
-  color: #b54f4f;
+  color: var(--danger);
   font-weight: 700;
 }
 
@@ -100,20 +100,20 @@
   margin-top: 6px;
   font-size: 13px;
   font-weight: 500;
-  color: #a7574d;
+  color: var(--danger);
 }
 
 .form-error-summary {
-  border: 1px solid #edd1cc;
-  background: #fff2ef;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
   border-radius: 6px;
   padding: 10px 12px;
-  color: #a7574d;
+  color: var(--danger);
   font-size: 13px;
 }
 
 .form-error-summary:focus {
-  outline: 2px solid #b54f4f;
+  outline: 2px solid var(--danger);
   outline-offset: 2px;
 }
 
@@ -125,21 +125,6 @@
 .form-error-summary a {
   color: inherit;
   text-decoration: underline;
-}
-
-:root[data-theme='dark'] .field-error,
-:root[data-theme='dark'] .required-mark {
-  color: #e7b1a3;
-}
-
-:root[data-theme='dark'] .form-error-summary {
-  background: #412c27;
-  border-color: #67463c;
-  color: #e7b1a3;
-}
-
-:root[data-theme='dark'] .form-error-summary:focus {
-  outline-color: #e7b1a3;
 }
 
 .form-stack fieldset {
@@ -180,7 +165,7 @@
 }
 
 .day-picker button.selected {
-  border-color: #b8bcd1;
+  border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -203,7 +188,7 @@
   justify-content: center;
   gap: 4px;
   padding: 8px 4px;
-  color: #6c6f80;
+  color: var(--muted);
 }
 
 .picker-label {
@@ -215,7 +200,7 @@
 .icon-picker button.selected {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: #989dba;
+  border-color: var(--accent);
 }
 
 .color-picker {
@@ -242,7 +227,7 @@
   height: 29px;
   width: 29px;
   border-radius: 50%;
-  color: white;
+  color: var(--on-accent);
   display: grid;
   place-items: center;
   border: 2px solid var(--surface);
@@ -306,10 +291,10 @@
   font-size: 13px;
   line-height: 1.65;
   padding: 10px 12px;
-  border: 1px solid #edd1cc;
-  background: #fff2ef;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
   border-radius: 6px;
-  color: #a7574d;
+  color: var(--danger);
 }
 
 .form-success {
@@ -319,7 +304,7 @@
   font-size: 13px;
   line-height: 1.65;
   padding: 12px;
-  border: 1px solid #cbcede;
+  border: 1px solid var(--border);
   background: var(--accent-soft);
   color: var(--accent);
   border-radius: 7px;
@@ -352,7 +337,7 @@
 .auth-tabs button.active {
   background: var(--surface);
   color: var(--accent);
-  box-shadow: 0 1px 5px #1b1f3810;
+  box-shadow: 0 1px 5px var(--shadow);
   font-weight: 600;
 }
 
@@ -364,7 +349,7 @@
   border: 1px solid var(--border);
   border-radius: 7px;
   margin-top: 7px;
-  color: #838590;
+  color: var(--muted);
   padding: 0 12px;
   gap: 9px;
 }
@@ -382,7 +367,7 @@
 }
 
 .input-icon:focus-within {
-  outline: 2px solid #828ab9;
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -393,7 +378,7 @@
   justify-content: center;
   min-width: 40px;
   min-height: 40px;
-  color: #828590;
+  color: var(--muted);
   padding: 0;
 }
 
@@ -432,7 +417,7 @@
 
 .privacy-note svg {
   margin-top: 1px;
-  color: #808395;
+  color: var(--muted);
 }
 
 .auth-submit + .privacy-note {
@@ -643,7 +628,7 @@
   gap: 10px;
   align-items: flex-start;
   border-radius: 8px;
-  color: #8b7048;
+  color: var(--amber-text);
 }
 
 .help-note p {
@@ -654,16 +639,6 @@
 
 .help-note + .privacy-note {
   margin: 17px 0;
-}
-
-:root[data-theme='dark'] .form-error {
-  background: #412c27;
-  border-color: #67463c;
-  color: #e7b1a3;
-}
-
-:root[data-theme='dark'] .form-success {
-  border-color: #454a64;
 }
 
 .feature-box {
@@ -753,23 +728,3 @@
   text-align: center;
 }
 
-/* Dark theme keeps the lighter tones that pass on dark surfaces. */
-:root[data-theme='dark'] .icon-picker button:not(.selected) {
-  color: #9194a2;
-}
-
-:root[data-theme='dark'] .input-icon {
-  color: #9fa1a9;
-}
-
-:root[data-theme='dark'] .input-icon button {
-  color: #9c9ea7;
-}
-
-:root[data-theme='dark'] .privacy-note svg {
-  color: #9a9dab;
-}
-
-:root[data-theme='dark'] .help-note {
-  color: #ae8f62;
-}

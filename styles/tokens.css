@@ -1,106 +1,150 @@
 :root {
-  --bg: #f5f6fc;
-  --surface: #ffffff;
-  --text: #202740;
-  --muted: #606b86;
-  --border: #e1e5f0;
-  --accent: #4f5bda;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-nunito), 'Nunito', system-ui, sans-serif;
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-2: #f0e9da;
+  --sidebar: #efe7d6;
+  --text: #203126;
+  --muted: #526254;
+  --border: #d9cfbb;
+  --accent: #2f6b45;
+  --accent-text: #2f6b45;
   --on-accent: #ffffff;
-  --accent-hover: #3b45b6;
-  --accent-soft: #edf0ff;
-  --track: #e8ecf5;
-  --focus: #6d7cff;
-  --secondary: #754bca;
+  --accent-hover: #265a39;
+  --accent-soft: #e2efe3;
+  --track: #e7dfce;
+  --focus: #b45309;
+  --secondary: #8a4b08;
+  --amber-fill: #d97706;
+  --amber-soft: #fbeed3;
+  --amber-text: #8a4b08;
+  --danger: #a63a32;
+  --danger-fill: #a63a32;
+  --danger-hover: #8c2f29;
+  --on-danger: #ffffff;
+  --danger-soft: #f7e7e3;
+  --danger-border: #e3b8b1;
+  --map-0: #e7dfce;
+  --map-1: #bfd8b8;
+  --map-2: #84b784;
+  --map-3: #4e8a5a;
+  --map-4: #2f6b45;
+  --chart-fill: #84b784;
+  --chart-current: #2f6b45;
+  --overlay: #20312652;
+  --shadow-strong: #40341c38;
   --sidebar-width: 225px;
-  --shadow: 0 3px 15px #252b4b08;
+  --shadow: 0 3px 14px #40341c14;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #111423;
-  --surface: #191e32;
-  --text: #e9edff;
-  --muted: #a9b3d0;
-  --border: #303953;
-  --accent: #a1adff;
-  --on-accent: #11172e;
-  --accent-hover: #c0c9ff;
-  --accent-soft: #293252;
-  --track: #28314b;
-  --focus: #a1adff;
-  --secondary: #bda0f2;
+  --bg: #101711;
+  --surface: #182119;
+  --surface-2: #1f2b20;
+  --sidebar: #141d15;
+  --text: #f2efe4;
+  --muted: #b9c2b2;
+  --border: #334033;
+  --accent: #7fbf8e;
+  --accent-text: #9bd3a8;
+  --on-accent: #102015;
+  --accent-hover: #93cf9c;
+  --accent-soft: #213626;
+  --track: #243026;
+  --focus: #f2b25c;
+  --secondary: #f2b25c;
+  --amber-fill: #e59a2f;
+  --amber-soft: #3a2b17;
+  --amber-text: #f2b25c;
+  --danger: #f0a49b;
+  --danger-fill: #a63a32;
+  --danger-hover: #8c2f29;
+  --on-danger: #ffffff;
+  --danger-soft: #412c27;
+  --danger-border: #67463c;
+  --map-0: #243026;
+  --map-1: #33523a;
+  --map-2: #47754e;
+  --map-3: #67a36b;
+  --map-4: #93cf9c;
+  --chart-fill: #47754e;
+  --chart-current: #93cf9c;
+  --overlay: #0a0f0b66;
+  --shadow-strong: #00000059;
   --shadow: none;
   color-scheme: dark;
 }
 
 .tone-green {
-  --tone: #3d7856;
-  --tone-light: #eef5ee;
-  --tone-fill: #5d906e;
+  --tone: #2f6b45;
+  --tone-light: #e2efe3;
+  --tone-fill: #4e8a5a;
 }
 
 .tone-blue {
-  --tone: #417395;
-  --tone-light: #edf4fa;
-  --tone-fill: #4a8bb6;
+  --tone: #3e6478;
+  --tone-light: #e6eef2;
+  --tone-fill: #5b87a0;
 }
 
 .tone-orange {
-  --tone: #926531;
-  --tone-light: #fbf4e9;
-  --tone-fill: #b37938;
+  --tone: #8a4b08;
+  --tone-light: #fbeed3;
+  --tone-fill: #d97706;
 }
 
 .tone-purple {
-  --tone: #785fa5;
-  --tone-light: #f2eff8;
-  --tone-fill: #907bb4;
+  --tone: #6e4a63;
+  --tone-light: #f1e8ee;
+  --tone-fill: #8e6482;
 }
 
 .tone-pink {
-  --tone: #a35372;
-  --tone-light: #fbf0f3;
-  --tone-fill: #b66f8a;
+  --tone: #96455c;
+  --tone-light: #f7e7ec;
+  --tone-fill: #b96a82;
 }
 
 .tone-teal {
-  --tone: #45776f;
-  --tone-light: #edf6f3;
-  --tone-fill: #539083;
+  --tone: #2f6b5e;
+  --tone-light: #e0efe9;
+  --tone-fill: #4e8a7a;
 }
 
 :root[data-theme='dark'] .tone-green {
-  --tone: #94cda6;
-  --tone-light: #263c2e;
-  --tone-fill: #77ac8b;
+  --tone: #9bd3a8;
+  --tone-light: #213626;
+  --tone-fill: #67a36b;
 }
 
 :root[data-theme='dark'] .tone-blue {
-  --tone: #86badf;
-  --tone-light: #233845;
-  --tone-fill: #6396b4;
+  --tone: #9cc3d8;
+  --tone-light: #22333d;
+  --tone-fill: #6e97ac;
 }
 
 :root[data-theme='dark'] .tone-orange {
-  --tone: #e5b47c;
-  --tone-light: #403528;
-  --tone-fill: #bc9766;
+  --tone: #f2b25c;
+  --tone-light: #3a2b17;
+  --tone-fill: #e59a2f;
 }
 
 :root[data-theme='dark'] .tone-purple {
-  --tone: #b6a4d7;
-  --tone-light: #332f44;
-  --tone-fill: #9b85b6;
+  --tone: #d3aec6;
+  --tone-light: #372a34;
+  --tone-fill: #a67e9a;
 }
 
 :root[data-theme='dark'] .tone-pink {
-  --tone: #e4abc2;
-  --tone-light: #422f39;
-  --tone-fill: #b68299;
+  --tone: #efa9bc;
+  --tone-light: #3d2730;
+  --tone-fill: #c47e94;
 }
 
 :root[data-theme='dark'] .tone-teal {
-  --tone: #99cec1;
-  --tone-light: #263f38;
-  --tone-fill: #73a99c;
+  --tone: #9bd3c2;
+  --tone-light: #1f352e;
+  --tone-fill: #67a894;
 }

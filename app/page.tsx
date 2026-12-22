@@ -3,9 +3,12 @@
 import dynamic from 'next/dynamic';
 import { LoadingState } from '@/components/shared/loading-state';
 
+// ssr: false stays: the shell reads window/localStorage and the Supabase
+// session during its first render. The skeleton fallback is still rendered
+// into the initial HTML, so first paint already shows the app silhouette.
 const HabitsApp = dynamic(() => import('@/components/app/habits-app'), {
   ssr: false,
-  loading: LoadingState,
+  loading: () => <LoadingState />,
 });
 
 export default function Home() {

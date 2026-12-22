@@ -1,9 +1,9 @@
 'use client';
 
 import { addDays, formatDay, type HabitData } from '@/lib/habits';
-import { measuredText, monthlyReport, reportCsv, type MonthlyReport } from '@/lib/monthly-report';
+import { measuredText, monthlyReport, reportCsv } from '@/lib/monthly-report';
 import { CalendarDays, FileDown, FileSpreadsheet, FileText } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 export function MonthlyReportPanel({
   data,
@@ -15,7 +15,7 @@ export function MonthlyReportPanel({
   notify: (message: string, error?: boolean) => void;
 }) {
   const [selectedMonth, setSelectedMonth] = useState(today.slice(0, 7));
-  const [pdf, setPdf] = useState<{ report: MonthlyReport; href: string | null } | null>(null);
+  const [pdfState, setPdfState] = useState<'idle' | 'preparing' | 'error'>('idle');
   const month = selectedMonth <= today.slice(0, 7) ? selectedMonth : today.slice(0, 7);
   const months = useMemo(() => {
     const current = today.slice(0, 7);
@@ -36,27 +36,29 @@ export function MonthlyReportPanel({
   }, [data.habits, today]);
   const report = useMemo(() => monthlyReport(data, month, today), [data, month, today]);
 
-  const pdfHref = pdf?.report === report ? pdf.href : null;
-  const pdfError = pdf?.report === report && !pdf.href;
-
-  useEffect(() => {
-    let active = true;
-    let url: string | undefined;
-    void import('@/lib/report-pdf')
-      .then(async ({ createReportPdf, loadReportFonts }) => {
-        const fonts = await loadReportFonts();
-        if (!active) return;
-        url = URL.createObjectURL(createReportPdf(report, fonts).output('blob'));
-        setPdf({ report, href: url });
-      })
-      .catch(() => {
-        if (active) setPdf({ report, href: null });
-      });
-    return () => {
-      active = false;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [report]);
+  // jsPDF is heavy, so it is imported only when the user actually exports:
+  // opening the reports tab no longer downloads the chunk or renders a PDF
+  // nobody asked for.
+  async function exportPdf() {
+    if (pdfState === 'preparing') return;
+    setPdfState('preparing');
+    try {
+      const { createReportPdf, loadReportFonts } = await import('@/lib/report-pdf');
+      const fonts = await loadReportFonts();
+      const url = URL.createObjectURL(createReportPdf(report, fonts).output('blob'));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ritmo-relatorio-${month}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      setPdfState('idle');
+      notify('Relatório PDF preparado.');
+    } catch {
+      setPdfState('error');
+    }
+  }
 
   function exportCsv() {
     const file = new Blob([reportCsv(report)], { type: 'text/csv;charset=utf-8' });
@@ -87,7 +89,10 @@ export function MonthlyReportPanel({
           <select
             aria-label="Mês do relatório"
             value={month}
-            onChange={(event) => setSelectedMonth(event.target.value)}
+            onChange={(event) => {
+              setSelectedMonth(event.target.value);
+              setPdfState('idle');
+            }}
           >
             {months.map((value) => (
               <option key={value} value={value}>
@@ -173,20 +178,19 @@ export function MonthlyReportPanel({
           <button className="button secondary" onClick={exportCsv}>
             <FileSpreadsheet size={16} /> CSV
           </button>
-          {pdfHref ? (
-            <a
-              className="button secondary report-download"
-              aria-label="Baixar PDF"
-              href={pdfHref}
-              download={`ritmo-relatorio-${month}.pdf`}
-            >
-              <FileDown size={16} /> PDF
-            </a>
-          ) : (
-            <button className="button secondary" disabled>
-              <FileDown size={16} /> {pdfError ? 'PDF indisponível' : 'Preparando PDF…'}
-            </button>
-          )}
+          <button
+            className="button secondary"
+            onClick={() => void exportPdf()}
+            disabled={pdfState === 'preparing'}
+            aria-label="Baixar PDF"
+          >
+            <FileDown size={16} />{' '}
+            {pdfState === 'preparing'
+              ? 'Preparando PDF…'
+              : pdfState === 'error'
+                ? 'PDF indisponível, tentar de novo'
+                : 'PDF'}
+          </button>
         </div>
       </div>
     </section>

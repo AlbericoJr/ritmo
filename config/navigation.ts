@@ -1,5 +1,7 @@
 import { BarChart3, FileText, FolderHeart, LayoutDashboard, Trophy } from 'lucide-react';
-export type Tab = 'overview' | 'habits' | 'stats' | 'reports' | 'achievements';
+import type { Tab } from '@/lib/tab-route';
+
+export type { Tab };
 export const navigation = [
   { id: 'overview', label: 'Visão geral', icon: LayoutDashboard },
   { id: 'habits', label: 'Meus hábitos', icon: FolderHeart },

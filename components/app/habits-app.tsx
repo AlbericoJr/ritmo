@@ -17,6 +17,7 @@ import { AppSidebar } from '@/components/layout/app-sidebar';
 import { AvatarEditor } from '@/components/profile/profile-avatar';
 import { SettingsDialog } from '@/components/profile/settings-dialog';
 import { MonthlyReportPanel } from '@/components/reports/monthly-report';
+import { Celebration } from '@/components/shared/celebration';
 import { HabitIcon } from '@/components/shared/habit-icon';
 import { HelpDialog } from '@/components/shared/help-dialog';
 import { LoadingState } from '@/components/shared/loading-state';
@@ -36,8 +37,11 @@ import {
   todayKey,
   weekDays,
   type Habit,
+  type HabitInput,
 } from '@/lib/habits';
+import { gsap, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { getSupabase, supabaseClient } from '@/lib/supabase';
+import { searchForTab, tabFromSearch } from '@/lib/tab-route';
 import {
   ArrowRight,
   Check,
@@ -49,7 +53,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { type Tab } from '@/config/navigation';
 function hasAuthError(url: URL) {
@@ -66,7 +70,7 @@ function readDarkTheme() {
 
 export default function HabitsApp() {
   const [today, setToday] = useState(() => todayKey()),
-    [tab, setTab] = useState<Tab>('overview');
+    [tab, setTab] = useState<Tab>(() => tabFromSearch(window.location.search));
   const [toast, setToast] = useState<{ message: string; error?: boolean; id: number } | null>(() =>
     hasAuthError(new URL(window.location.href))
       ? { message: 'O link de autenticação expirou ou foi cancelado. Tente entrar novamente.', error: true, id: 0 }
@@ -143,13 +147,111 @@ export default function HabitsApp() {
     if (dailyGoal(habit, entry).unit) setQuantityDialog({ habit, day });
     else void store.toggle(habit, day);
   }
-  function navigate(next: Tab) {
+  function applyTab(next: Tab) {
     setTab(next);
     setMenu(false);
     setArchived(false);
     setFilter('Todos');
     setSearch('');
   }
+  function navigate(next: Tab) {
+    applyTab(next);
+    const url = `${window.location.pathname}${searchForTab(next, window.location.search)}${window.location.hash}`;
+    window.history.pushState(null, '', url);
+  }
+  // Browser back/forward walks between tabs through the same state reset.
+  useEffect(() => {
+    const onPopState = () => applyTab(tabFromSearch(window.location.search));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Tab entrance: short stagger over the incoming sections and habit cards.
+  // Skips the first mount (skeleton already covered it) and reduced motion.
+  const mainRef = useRef<HTMLElement>(null);
+  const enteredTab = useRef<Tab | null>(null);
+  useGSAP(
+    () => {
+      if (enteredTab.current === null) {
+        enteredTab.current = tab;
+        return;
+      }
+      if (enteredTab.current === tab) return;
+      enteredTab.current = tab;
+      if (loading || prefersReducedMotion() || !mainRef.current) return;
+      const sections = mainRef.current.querySelectorAll(
+        ':scope > section, :scope > .demo-banner, :scope > .network-banner',
+      );
+      gsap.fromTo(
+        sections,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.32, ease: 'power1.out', stagger: 0.04, clearProps: 'transform,opacity' },
+      );
+      const cards = mainRef.current.querySelectorAll('.habit-card');
+      if (cards.length) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.34, ease: 'power1.out', stagger: 0.03, delay: 0.05, clearProps: 'transform,opacity' },
+        );
+      }
+    },
+    { scope: mainRef, dependencies: [tab, loading] },
+  );
+
+  // Day-complete celebration: fires only on the transition into a fully
+  // closed day, never on initial load with the day already complete.
+  const [celebration, setCelebration] = useState(0);
+  const dayWasComplete = useRef<boolean | null>(null);
+  const dayComplete = stats.due > 0 && stats.done === stats.due;
+  useEffect(() => {
+    if (loading) return;
+    if (dayWasComplete.current === false && dayComplete) {
+      setCelebration((key) => key + 1);
+    }
+    dayWasComplete.current = dayComplete;
+  }, [dayComplete, loading]);
+
+  // After creating a habit, take the user to its card: right tab, filters
+  // cleared, scrolled into view with a brief highlight ring. Focus is not
+  // stolen; the toast already announced the creation.
+  const [highlightId, setHighlightId] = useState<string | null>(null);
+  async function handleSaveHabit(input: HabitInput, existing?: Habit) {
+    const result = await store.saveHabit(input, existing);
+    if (!existing && typeof result === 'string') {
+      if (tab !== 'overview' && tab !== 'habits') navigate('habits');
+      else {
+        setArchived(false);
+        setFilter('Todos');
+        setSearch('');
+      }
+      setHighlightId(result);
+    }
+    return !!result;
+  }
+  useEffect(() => {
+    if (!highlightId) return;
+    let cancelled = false;
+    let attempts = 0;
+    const seek = () => {
+      if (cancelled) return;
+      const card = document.querySelector(`[data-habit-id="${highlightId}"]`);
+      if (card) {
+        card.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center',
+        });
+        return;
+      }
+      if (++attempts < 20) requestAnimationFrame(seek);
+    };
+    requestAnimationFrame(seek);
+    const clear = setTimeout(() => setHighlightId(null), 2800);
+    return () => {
+      cancelled = true;
+      clearTimeout(clear);
+    };
+  }, [highlightId, tab, data.habits]);
   function exportData() {
     const blob = new Blob(
       [
@@ -231,7 +333,7 @@ export default function HabitsApp() {
           onAvatar={openAvatarEditor}
           onLogin={() => setAuth('login')}
         />
-        <main className="main-content">
+        <main className="main-content" ref={mainRef}>
           <section className="page-heading">
             <div>
               <h1>
@@ -329,7 +431,7 @@ export default function HabitsApp() {
               </button>
             </section>
           ) : loading ? (
-            <LoadingState />
+            <LoadingState embedded />
           ) : (
             <>
               {(tab === 'overview' || tab === 'stats') && (
@@ -345,6 +447,7 @@ export default function HabitsApp() {
                   days={days}
                   today={today}
                   busy={busy}
+                  highlightedId={highlightId}
                   archived={archived}
                   filter={filter}
                   search={search}
@@ -391,7 +494,7 @@ export default function HabitsApp() {
         <HabitForm
           habit={editing ?? undefined}
           onClose={() => setEditing(undefined)}
-          onSave={store.saveHabit}
+          onSave={handleSaveHabit}
           busy={busy}
         />
       )}
@@ -583,6 +686,7 @@ export default function HabitsApp() {
         <AccountDelete onClose={() => setDeleteAccount(false)} onDelete={store.deleteAccount} />
       )}
       {help && <HelpDialog onClose={() => setHelp(false)} />}
+      <Celebration burstKey={celebration} onDone={() => setCelebration(0)} />
       {toast && (
         <div
           className={`toast ${toast.error ? 'error' : ''}`}

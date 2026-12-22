@@ -1,6 +1,7 @@
 'use client';
 
 import { HabitIcon } from '@/components/shared/habit-icon';
+import { milestonePulse, popIn, useGSAP } from '@/lib/motion';
 import {
   checkinFor,
   dailyGoal,
@@ -9,6 +10,7 @@ import {
   habitStreak,
   isComplete,
   isScheduled,
+  isStreakMilestone,
   WEEKDAYS,
   weeklyProgress,
   type Checkin,
@@ -27,6 +29,7 @@ import {
   Target,
   Trash2,
 } from 'lucide-react';
+import { useRef } from 'react';
 
 export function HabitCard({
   habit,
@@ -34,6 +37,7 @@ export function HabitCard({
   days,
   today,
   busy,
+  highlighted = false,
   onDay,
   onEdit,
   onArchive,
@@ -45,6 +49,7 @@ export function HabitCard({
   days: string[];
   today: string;
   busy: boolean;
+  highlighted?: boolean;
   onDay: (day: string) => void;
   onEdit: () => void;
   onArchive: () => void;
@@ -57,6 +62,42 @@ export function HabitCard({
   const done = !!todayEntry && isComplete(todayEntry);
   const due = isScheduled(habit, today);
   const goalPercent = Math.min(100, Math.round((goal.amount / goal.target) * 100));
+  const streak = habitStreak(habit, checkins, today);
+  const cardRef = useRef<HTMLElement>(null);
+  const flameRef = useRef<HTMLSpanElement>(null);
+  // Check-in pop: only days that newly complete while the card is on screen
+  // animate; the initial set is seeded so mounting never pops.
+  const completedDays = days.filter((day) => {
+    const entry = checkinFor(checkins, habit.id, day);
+    return !!entry && isComplete(entry);
+  });
+  const completedKey = completedDays.join(',');
+  const seenCompleted = useRef<Set<string> | null>(null);
+  const seenStreak = useRef<number | null>(null);
+  useGSAP(
+    () => {
+      if (seenCompleted.current === null) {
+        seenCompleted.current = new Set(completedDays);
+      } else {
+        for (const day of completedDays) {
+          if (!seenCompleted.current.has(day)) {
+            popIn(cardRef.current?.querySelector(`[data-day="${day}"]`) ?? null);
+            if (day === today) popIn(cardRef.current?.querySelector('.complete-button') ?? null);
+          }
+        }
+        seenCompleted.current = new Set(completedDays);
+      }
+      if (seenStreak.current === null) {
+        seenStreak.current = streak;
+      } else {
+        if (streak > seenStreak.current && isStreakMilestone(streak)) {
+          milestonePulse(flameRef.current);
+        }
+        seenStreak.current = streak;
+      }
+    },
+    { scope: cardRef, dependencies: [completedKey, streak] },
+  );
 
   function menuAction(event: React.MouseEvent<HTMLButtonElement>, action: () => void) {
     event.currentTarget.closest('details')?.removeAttribute('open');
@@ -64,7 +105,11 @@ export function HabitCard({
   }
 
   return (
-    <article className={`habit-card tone-${habit.color}`}>
+    <article
+      ref={cardRef}
+      data-habit-id={habit.id}
+      className={`habit-card tone-${habit.color} ${highlighted ? 'is-highlighted' : ''}`}
+    >
       <div className="habit-card-top">
         <span className="habit-icon">
           <HabitIcon name={habit.icon} />
@@ -137,6 +182,7 @@ export function HabitCard({
             <div className={`habit-day ${day === today ? 'current' : ''}`} key={day}>
               <span>{WEEKDAYS[index]}</span>
               <button
+                data-day={day}
                 disabled={busy || day > today || (!scheduled && !entry) || !!habit.archived_at}
                 aria-pressed={quantity ? undefined : completed}
                 aria-haspopup={quantity ? 'dialog' : undefined}
@@ -159,8 +205,10 @@ export function HabitCard({
       </div>
       <div className="habit-card-bottom">
         <span className="streak-label">
-          <Flame size={14} />
-          <strong>{habitStreak(habit, checkins, today)}</strong> em sequência
+          <span className="streak-flame" ref={flameRef}>
+            <Flame size={14} />
+          </span>
+          <strong>{streak}</strong> em sequência
         </span>
         <span className="weekly-label">
           {progress.percent}% <span>na semana</span>

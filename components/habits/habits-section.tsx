@@ -18,6 +18,7 @@ export function HabitsSection({
   days,
   today,
   busy,
+  highlightedId,
   archived,
   filter,
   search,
@@ -39,6 +40,7 @@ export function HabitsSection({
   days: string[];
   today: string;
   busy: boolean;
+  highlightedId?: string | null;
   archived: boolean;
   filter: string;
   search: string;
@@ -138,6 +140,7 @@ export function HabitsSection({
               days={days}
               today={today}
               busy={busy}
+              highlighted={habit.id === highlightedId}
               onDay={(day) => onDay(habit, day)}
               onEdit={() => onEdit(habit)}
               onArchive={() => onArchive(habit)}

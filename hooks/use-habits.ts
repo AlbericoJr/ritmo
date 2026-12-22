@@ -376,7 +376,9 @@ export function useHabits(today: string, notify: (message: string, error?: boole
       archived_at: null,
       created_at: new Date().toISOString(),
     };
-    return queue({ id: newHabitId(), kind: 'create', habit }, 'Hábito criado.');
+    // The created id lets the shell scroll to and highlight the new card.
+    const created = await queue({ id: newHabitId(), kind: 'create', habit }, 'Hábito criado.');
+    return created ? habit.id : false;
   }
 
   async function recordProgress(habit: Habit, day: string, amount: number) {

@@ -115,6 +115,12 @@ export function progressMessage(habit: Habit, entry: Checkin | null, habits: Hab
 export function streakLabel(count: number) {
   return `${count} ${count === 1 ? 'prática' : 'práticas'} em sequência`;
 }
+// Streak milestones worth a contained celebration pulse; every other day
+// gets only the plain check-in feedback.
+export const STREAK_MILESTONES = [7, 30, 100];
+export function isStreakMilestone(count: number) {
+  return STREAK_MILESTONES.includes(count);
+}
 // The annual map filter only offers habits that are still active; archived
 // history remains visible in the "Todos os hábitos" mode.
 export function mapFilterHabits(habits: Habit[]) {

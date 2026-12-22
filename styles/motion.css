@@ -26,60 +26,186 @@
   }
 }
 
-.loading-mark {
-  position: relative;
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  color: var(--surface);
+/* Loading skeleton: app silhouette in the growth palette. Blocks pulse by
+   opacity only (no shimmer gradient); reduced motion keeps them static via
+   the global rule above. */
+.app-skeleton {
+  min-height: 100vh;
+  background: var(--bg);
 }
 
-.loading-mark svg {
-  grid-area: 1 / 1;
+.skeleton-sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 31px 19px 0;
+}
+
+.skeleton-main {
+  margin-left: var(--sidebar-width);
+  max-width: 1450px;
+  margin-right: auto;
+  padding: 37px 37px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.app-skeleton.is-embedded {
+  min-height: 0;
+  background: none;
+}
+
+.app-skeleton.is-embedded .skeleton-main {
+  margin-left: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.skeleton-block {
+  display: block;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .loading-mark svg:first-child {
-    opacity: 0.3;
+  .skeleton-block {
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
   }
 
-  .loading-mark::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--accent);
-    border-radius: inherit;
-    pointer-events: none;
-    animation: loading-pulse 1.65s ease-out infinite;
-  }
-
-  .loading-trace {
-    animation: loading-trace 1.65s ease-in-out infinite;
-  }
-
-  @keyframes loading-pulse {
-    from {
-      opacity: 0.65;
-      transform: scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: scale(1.38);
-    }
-  }
-
-  @keyframes loading-trace {
-    0% {
-      clip-path: inset(0 100% 0 0);
-    }
-    55%,
-    82% {
-      clip-path: inset(0);
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
       opacity: 1;
     }
-    100% {
-      clip-path: inset(0);
-      opacity: 0;
+    50% {
+      opacity: 0.55;
     }
   }
+}
+
+.skeleton-brand {
+  width: 132px;
+  height: 40px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.skeleton-nav {
+  height: 44px;
+  border-radius: 12px;
+}
+
+.skeleton-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-title {
+  width: min(520px, 82%);
+  height: 44px;
+}
+
+.skeleton-subtitle {
+  width: min(380px, 64%);
+  height: 20px;
+  border-radius: 8px;
+}
+
+.skeleton-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skeleton-summary .skeleton-block {
+  height: 118px;
+}
+
+.skeleton-map {
+  height: 230px;
+}
+
+.skeleton-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skeleton-cards .skeleton-block {
+  height: 250px;
+}
+
+@media (max-width: 1000px) {
+  .skeleton-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skeleton-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .skeleton-sidebar {
+    display: none;
+  }
+
+  .skeleton-main {
+    margin-left: 0;
+    padding: 24px 18px 0;
+  }
+
+  .skeleton-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Milestone celebration: leaves burst from the bottom center, contained and
+   decorative. GSAP drives transform/opacity; without motion the component
+   renders nothing. */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.celebration-leaf {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: 13px;
+  height: 13px;
+  border-radius: 0 65% 0 65%;
+  opacity: 0;
+}
+
+/* Freshly created habit card: brief amber ring while it is scrolled into
+   view, so the eye lands on it without focus being stolen. */
+.habit-card {
+  scroll-margin-top: 96px;
+}
+
+.habit-card.is-highlighted {
+  outline: 3px solid var(--amber-fill);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .habit-card.is-highlighted {
+    transition: outline-color 0.4s ease;
+  }
+}
+
+.streak-flame {
+  display: inline-flex;
 }

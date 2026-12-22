@@ -360,17 +360,6 @@ h1 > span {
   margin-left: 2px;
 }
 
-.loading-state {
-  height: 380px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  font-size: 13px;
-  color: var(--accent);
-}
-
 /* Forms and native dialogs keep keyboard navigation inside the active task. */
 
 .optional {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, weekDays, todayKey, habitStreak, activityStreak, longestActivityStreak, weeklyProgress, isScheduled, overview, suggestedStyle, isDayComplete, progressMessage, streakLabel, mapFilterHabits } from '../lib/habits.ts';
+import { addDays, weekDays, todayKey, habitStreak, activityStreak, longestActivityStreak, weeklyProgress, isScheduled, overview, suggestedStyle, isDayComplete, progressMessage, streakLabel, mapFilterHabits, isStreakMilestone } from '../lib/habits.ts';
 const habit = (patch={}) => ({id:'a',user_id:'u',name:'Teste',description:'',category:'Pessoal',icon:'sparkles',color:'green',weekdays:[0,1,2,3,4,5,6],start_date:'2026-10-01',archived_at:null,created_at:'2026-10-01T00:00:00Z',...patch});
 const checkins = days => days.map(completed_on=>({habit_id:'a',user_id:'u',completed_on}));
 test('semana começa segunda e atravessa a virada do ano',()=>assert.deepEqual(weekDays('2027-01-01'),['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']));
@@ -29,3 +29,4 @@ test('toast de meta só aparece com o dia em 100%',()=>{const hs=fourHabits();co
 test('toast de progresso parcial e de remoção não falam em meta',()=>{const hs=fourHabits();const partial={habit_id:'a',user_id:'u',completed_on:'2026-11-03',amount:1,target_amount:2};assert.equal(progressMessage(hs[0],partial,hs,[partial],'2026-11-03'),'Progresso registrado.');assert.equal(progressMessage(hs[0],null,hs,[],'2026-11-03'),'Registro removido.');});
 test('sequência usa singular para uma prática',()=>{assert.equal(streakLabel(1),'1 prática em sequência');assert.equal(streakLabel(0),'0 práticas em sequência');assert.equal(streakLabel(5),'5 práticas em sequência');});
 test('filtro do mapa exclui hábitos arquivados',()=>{const hs=[habit({id:'a'}),habit({id:'b',archived_at:'2026-11-02'}),habit({id:'c'})];assert.deepEqual(mapFilterHabits(hs).map(h=>h.id),['a','c']);});
+test('marcos de sequência são só 7, 30 e 100 dias',()=>{assert.equal(isStreakMilestone(7),true);assert.equal(isStreakMilestone(30),true);assert.equal(isStreakMilestone(100),true);assert.equal(isStreakMilestone(6),false);assert.equal(isStreakMilestone(8),false);assert.equal(isStreakMilestone(0),false);});

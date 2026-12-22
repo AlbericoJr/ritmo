@@ -248,6 +248,18 @@
   outline-offset: 1px;
 }
 
+.map-cell-wrap {
+  display: block;
+  line-height: 0;
+}
+
+.map-cell:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 2;
+}
+
 .map-cell.future {
   opacity: 0.52;
 }

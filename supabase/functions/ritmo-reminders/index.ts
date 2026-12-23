@@ -43,10 +43,12 @@ async function deliver(delivery: Delivery, publicKey: string, privateKey: string
       { endpoint: delivery.endpoint, keys: { p256dh: delivery.p256dh, auth: delivery.auth_key } },
       JSON.stringify({ tag: `ritmo-${delivery.habit_id}-${delivery.due_date}` }),
       {
-        TTL: 900,
-        urgency: 'normal',
+        // A reminder is worthless late: normal urgency lets Android Doze
+        // hold the message past a short TTL, so it expired undelivered.
+        TTL: 3600,
+        urgency: 'high',
         vapidDetails: {
-          subject: 'https://ritmo-habits-alberico.alberico14.chatgpt.site',
+          subject: 'https://ritmo-seven-sage.vercel.app',
           publicKey,
           privateKey,
         },

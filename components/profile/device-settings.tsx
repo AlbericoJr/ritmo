@@ -2,9 +2,9 @@
 
 import type { usePwa } from '@/hooks/use-pwa';
 import {
-  devicePushEnabled,
   disableDevicePush,
   enableDevicePush,
+  reconcileDevicePush,
   supportedPush,
 } from '@/lib/device-push';
 import { Bell, Download, ShieldCheck, Smartphone } from 'lucide-react';
@@ -27,10 +27,14 @@ export function DeviceSettings({
   const supported = supportedPush(registration);
   const push = !!subscription && subscription.owner === owner && subscription.registration === registration && subscription.enabled;
 
+  const permission = typeof Notification !== 'undefined' ? Notification.permission : 'default';
+
   useEffect(() => {
     let active = true;
     if (registration && owner && supported) {
-      void devicePushEnabled(registration, owner)
+      // Reconciling also repairs a rotated subscription or a server row
+      // deleted after an expired endpoint, instead of only reporting off.
+      void reconcileDevicePush(registration, owner)
         .then((enabled) => {
           if (active) setSubscription({ owner, registration, enabled });
         })
@@ -103,6 +107,15 @@ export function DeviceSettings({
           <Bell size={17} /> Lembretes neste dispositivo
         </strong>
         <p>Receba um aviso no horário de cada hábito pendente, mesmo com o Ritmo fechado.</p>
+        {owner && supported && (
+          <p>
+            {push
+              ? 'Avisos ativados neste dispositivo.'
+              : permission === 'denied'
+                ? 'O navegador bloqueou as notificações do Ritmo. Permita nas configurações do navegador ou do app instalado e volte aqui para ativar.'
+                : 'Avisos ainda não ativados neste dispositivo.'}
+          </p>
+        )}
         {!owner ? (
           <p>Entre na sua conta para ativar os lembretes.</p>
         ) : !supported ? (
@@ -132,6 +145,13 @@ export function DeviceSettings({
               </button>
             )}
           </div>
+        )}
+        {owner && supported && push && (
+          <p className="feature-copy">
+            Se um aviso atrasar com o app fechado, confira a otimização de bateria do Android para
+            o navegador ou para o Ritmo instalado: alguns aparelhos seguram notificações para
+            economizar energia.
+          </p>
         )}
         {message && <p role="status">{message}</p>}
       </div>

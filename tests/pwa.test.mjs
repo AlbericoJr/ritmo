@@ -58,12 +58,12 @@ test('PWA não guarda a tela de acesso privado como se fosse o app', async () =>
   assert.equal(await response.text(), 'fallback');
 });
 
-test('push respeita consentimento local e usa mensagem genérica', async () => {
+test('push sempre exibe a notificação genérica, sem depender de cache local', async () => {
+  // Consent lives server-side: disabling or logging out deletes the
+  // subscription, so a push that arrives was asked for. Gating on Cache
+  // Storage silently swallowed reminders after cache eviction.
   const app = worker('');
   const event = { data: { json: () => ({ tag: 'ritmo-fixture', body: 'informação pessoal' }) } };
-  await app.dispatch('push', event);
-  assert.equal(app.notifications.length, 0);
-  await app.cache.put('/.ritmo-push-enabled', new Response('enabled'));
   await app.dispatch('push', event);
   assert.equal(app.notifications.length, 1);
   assert.equal(app.notifications[0].options.tag, 'ritmo-fixture');

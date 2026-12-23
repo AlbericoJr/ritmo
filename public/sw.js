@@ -1,7 +1,5 @@
-const CACHE = 'ritmo-shell-v4';
-const STATE = 'ritmo-device';
+const CACHE = 'ritmo-shell-v5';
 const ROOT = '/';
-const PUSH_FLAG = '/.ritmo-push-enabled';
 const PRECACHE = ['/offline.html', '/manifest.webmanifest', '/favicon.svg', '/ritmo-192.png', '/ritmo-512.png', '/fonts/ritmo-report-regular.ttf', '/fonts/ritmo-report-bold.ttf'];
 const assets = /\.(?:js|mjs|css|woff2|png|svg|webmanifest)$/;
 const safeAsset = url => url.origin === self.location.origin && (
@@ -81,10 +79,14 @@ self.addEventListener('message', event => {
 
 });
 
+// Consent is enforced where it belongs: the server only sends to
+// subscriptions the user enabled, and disabling or logging out deletes the
+// subscription server-side and unsubscribes locally. Gating here on a Cache
+// Storage flag silently swallowed real reminders whenever the browser
+// evicted that cache — and a userVisibleOnly push that shows nothing can
+// get the permission revoked by Chrome. Always show the notification.
 self.addEventListener('push', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(STATE);
-    if (!await cache.match(PUSH_FLAG)) return;
     let tag = 'ritmo-lembrete';
     try {
       const payload = event.data?.json();
@@ -99,12 +101,27 @@ self.addEventListener('push', event => {
   })());
 });
 
+// Browsers rotate push subscriptions; without this the server keeps sending
+// to a dead endpoint, deletes the row on 410 and reminders stop silently.
+// Resubscribe with the same key right away — the app reconciles the new
+// endpoint into the database on its next open.
+self.addEventListener('pushsubscriptionchange', event => {
+  const options = event.oldSubscription?.options;
+  if (!options?.applicationServerKey) return;
+  event.waitUntil(
+    self.registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: options.applicationServerKey,
+    }).catch(() => {}),
+  );
+});
+
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const app = windows.find(client => new URL(client.url).origin === self.location.origin);
     if (app) await app.focus();
-    else await self.clients.openWindow('/');
+    else await self.clients.openWindow('/?aba=habitos');
   })());
 });

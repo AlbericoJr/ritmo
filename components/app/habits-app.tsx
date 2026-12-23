@@ -24,6 +24,7 @@ import { HelpDialog } from '@/components/shared/help-dialog';
 import { LoadingState } from '@/components/shared/loading-state';
 import { Modal } from '@/components/shared/modal';
 import { useHabits } from '@/hooks/use-habits';
+import { useLocalReminders } from '@/hooks/use-local-reminders';
 import { useProfileAvatar } from '@/hooks/use-profile-avatar';
 import { usePwa } from '@/hooks/use-pwa';
 import {
@@ -88,6 +89,7 @@ export default function HabitsApp() {
   const [quantityDialog, setQuantityDialog] = useState<{ habit: Habit; day: string } | null>(null);
   const { user, data, loading, busy, loadError } = store;
   const avatarOwner = user && !loading && !store.mfaRequired ? user.id : undefined;
+  useLocalReminders({ registration: pwa.registration, owner: avatarOwner, data });
   const profileAvatar = useProfileAvatar(avatarOwner);
   const [avatarEditorOwner, setAvatarEditorOwner] = useState<string | null>(null);
   const [requestedAuth, setAuth] = useState<AuthMode | null>(null),

@@ -2,6 +2,7 @@
 import { AccountDelete } from '@/components/auth/account-delete';
 import { MfaChallenge, MfaSettings } from '@/components/auth/account-security';
 import { AuthForm, type AuthMode } from '@/components/auth/auth-form';
+import { EntryScreen } from '@/components/auth/entry-screen';
 import { Achievements } from '@/components/dashboard/achievements';
 import ActivityMap from '@/components/dashboard/activity-map';
 import { HabitRankings } from '@/components/dashboard/habit-rankings';
@@ -39,6 +40,7 @@ import {
   type Habit,
   type HabitInput,
 } from '@/lib/habits';
+import { resolveAppAccess, type AppAccess } from '@/lib/app-access';
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { getSupabase, supabaseClient } from '@/lib/supabase';
 import { searchForTab, tabFromSearch } from '@/lib/tab-route';
@@ -48,7 +50,6 @@ import {
   CloudCheck,
   Plus,
   RotateCcw,
-  ShieldCheck,
   Trash2,
   WifiOff,
   X,
@@ -102,6 +103,9 @@ export default function HabitsApp() {
   const [selectedDay, setSelectedDay] = useState<string | null>(null),
     [confirmDelete, setConfirmDelete] = useState<Habit | null>(null),
     [detail, setDetail] = useState<Habit | null>(null);
+  // The demonstration is an explicit, in-memory choice: reloading returns
+  // to the signed-out entry screen instead of opening the menu by default.
+  const [demoGeneration, setDemoGeneration] = useState<number | null>(null);
   useEffect(() => {
     const timer = setInterval(() => setToday(todayKey()), 30000);
     return () => clearInterval(timer);
@@ -118,6 +122,49 @@ export default function HabitsApp() {
     return () => clearTimeout(t);
   }, [toast]);
   const auth = store.recovery ? 'reset' : requestedAuth;
+  const demoEntered = demoGeneration !== null && demoGeneration === store.authGeneration;
+  const access = resolveAppAccess({
+    authResolved: store.authResolved,
+    hasUser: !!user,
+    demoEntered,
+    mfaRequired: store.mfaRequired,
+    passwordRecovery: store.recovery,
+  });
+  const pageHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousAccess = useRef<AppAccess>('loading');
+  // Leaving the shell (logout, session end, MFA/recovery gate) closes every
+  // app-only surface so no menu or dialog survives into the entry screen.
+  // State is adjusted during render when access changes, per React guidance,
+  // instead of cascading through an effect.
+  const [accessSnapshot, setAccessSnapshot] = useState<AppAccess>('loading');
+  if (access !== accessSnapshot) {
+    setAccessSnapshot(access);
+    if (access !== 'app') {
+      setMenu(false);
+      setSettings(false);
+      setHelp(false);
+      setEditing(undefined);
+      setSelectedDay(null);
+      setQuantityDialog(null);
+      setConfirmDelete(null);
+      setDetail(null);
+      setSecurity(false);
+      setDeleteAccount(false);
+      setAvatarEditorOwner(null);
+    }
+  }
+  // Entering the shell from the entry screen (login or demonstration)
+  // lands focus on the page heading; the tab in the URL is preserved, so
+  // a signed-out deep link opens on the requested tab after login.
+  useEffect(() => {
+    const previous = previousAccess.current;
+    previousAccess.current = access;
+    if (previous !== 'entry' || access !== 'app') return;
+    const frame = requestAnimationFrame(() =>
+      pageHeadingRef.current?.focus({ preventScroll: true }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [access]);
   useEffect(() => {
     const url = new URL(window.location.href);
     const hash = new URLSearchParams(url.hash.slice(1));
@@ -286,7 +333,50 @@ export default function HabitsApp() {
     setAvatarEditorOwner(avatarOwner);
   }
   const weekLabel = `${formatDay(days[0], { day: '2-digit', month: 'short' }).replace('.', '')} — ${formatDay(days[6], { day: '2-digit', month: 'short' }).replace('.', '')}`;
+  function enterDemo() {
+    setAuth(null);
+    setDemoGeneration(store.authGeneration);
+  }
+  function exitDemo() {
+    setDemoGeneration(null);
+    setMenu(false);
+    setSettings(false);
+    setHelp(false);
+  }
+  const toastNode = toast && (
+    <div
+      className={`toast ${toast.error ? 'error' : ''} ${access === 'app' ? '' : 'is-entry'}`}
+      role={toast.error ? 'alert' : 'status'}
+    >
+      {toast.error ? <WifiOff size={18} /> : <Check size={18} />}
+      <span>{toast.message}</span>
+      <button aria-label="Fechar aviso" onClick={() => setToast(null)}>
+        <X size={15} />
+      </button>
+    </div>
+  );
+  // While the saved session resolves, only the neutral skeleton shows:
+  // neither the entry screen nor the menu flashes first.
+  if (access === 'loading') {
+    return (
+      <>
+        <LoadingState />
+        {toastNode}
+      </>
+    );
+  }
   return (
+    <>
+      {access === 'entry' ? (
+        <EntryScreen
+          dark={dark}
+          accountAvailable={!!supabaseClient}
+          onTheme={() => setDark(!dark)}
+          onLogin={() => setAuth('login')}
+          onSignup={() => setAuth('signup')}
+          onDemo={enterDemo}
+        />
+      ) : (
     <div className="app-shell">
       {menu && (
         <button
@@ -300,6 +390,7 @@ export default function HabitsApp() {
         tab={tab}
         activeCount={stats.active}
         user={user}
+        demo={demoEntered}
         firstName={firstName}
         initials={initials}
         avatar={profileAvatar.avatar}
@@ -317,6 +408,7 @@ export default function HabitsApp() {
         onAvatar={openAvatarEditor}
         onLogin={() => setAuth('login')}
         onLogout={() => void store.logout()}
+        onExitDemo={exitDemo}
       />
       <div className="app-main">
         <AppHeader
@@ -336,7 +428,7 @@ export default function HabitsApp() {
         <main className="main-content" ref={mainRef}>
           <section className="page-heading">
             <div>
-              <h1>
+              <h1 ref={pageHeadingRef} tabIndex={-1}>
                 {tab === 'overview' ? (
                   <>
                     Pequenos hábitos. <span>Grandes mudanças.</span>
@@ -371,7 +463,7 @@ export default function HabitsApp() {
               <Plus size={18} /> Novo hábito
             </button>
           </section>
-          {!user && !loading && (
+          {!user && demoEntered && !loading && (
             <div className="demo-banner">
               <div>
                 <span className="demo-pill">Demonstração</span>
@@ -412,13 +504,7 @@ export default function HabitsApp() {
               )}
             </div>
           )}
-          {store.mfaRequired ? (
-            <section className="panel empty-state">
-              <ShieldCheck size={32} />
-              <h2>Confirme o segundo fator</h2>
-              <p>Seus hábitos aparecem após validar o código.</p>
-            </section>
-          ) : loadError ? (
+          {loadError ? (
             <section className="empty-state panel">
               <CloudCheck size={35} />
               <h2>Vamos tentar de novo?</h2>
@@ -490,7 +576,9 @@ export default function HabitsApp() {
           )}
         </main>
       </div>
-      {editing !== undefined && !store.mfaRequired && (
+    </div>
+      )}
+      {access === 'app' && editing !== undefined && !store.mfaRequired && (
         <HabitForm
           habit={editing ?? undefined}
           onClose={() => setEditing(undefined)}
@@ -504,7 +592,7 @@ export default function HabitsApp() {
           onExit={() => void store.logout()}
         />
       )}
-      {security && user && !store.mfaRequired && <MfaSettings onClose={() => setSecurity(false)} />}
+      {access === 'app' && security && user && !store.mfaRequired && <MfaSettings onClose={() => setSecurity(false)} />}
       {auth && !store.mfaRequired && !(auth === 'reset' && loading) && (
         <AuthForm
           key={auth}
@@ -519,7 +607,7 @@ export default function HabitsApp() {
           }}
         />
       )}
-      {selectedDay && !quantityDialog && !store.mfaRequired && (
+      {access === 'app' && selectedDay && !quantityDialog && !store.mfaRequired && (
         <Modal
           title={formatDay(selectedDay, { weekday: 'long', day: 'numeric', month: 'long' })}
           description={
@@ -571,7 +659,7 @@ export default function HabitsApp() {
           </div>
         </Modal>
       )}
-      {quantityDialog && !store.mfaRequired && (
+      {access === 'app' && quantityDialog && !store.mfaRequired && (
         <ProgressDialog
           habit={quantityDialog.habit}
           day={quantityDialog.day}
@@ -583,7 +671,7 @@ export default function HabitsApp() {
           }
         />
       )}
-      {confirmDelete && (
+      {access === 'app' && confirmDelete && (
         <Modal
           title="Excluir este hábito?"
           description={`“${confirmDelete.name}” e todas as suas marcações serão excluídos permanentemente. Para guardar seu histórico, prefira arquivar.`}
@@ -607,7 +695,7 @@ export default function HabitsApp() {
           </div>
         </Modal>
       )}
-      {detail && (
+      {access === 'app' && detail && (
         <HabitDetails
           habit={detail}
           data={data}
@@ -619,7 +707,7 @@ export default function HabitsApp() {
           }}
         />
       )}
-      {settings && !store.mfaRequired && (
+      {access === 'app' && settings && !store.mfaRequired && (
         <SettingsDialog
           user={user}
           pwa={pwa}
@@ -652,7 +740,8 @@ export default function HabitsApp() {
           }}
         />
       )}
-      {avatarOwner &&
+      {access === 'app' &&
+        avatarOwner &&
         avatarEditorOwner === avatarOwner &&
         (profileAvatar.loading || profileAvatar.failed ? (
           <Modal title="Foto ou avatar" onClose={() => setAvatarEditorOwner(null)}>
@@ -682,23 +771,12 @@ export default function HabitsApp() {
             }}
           />
         ))}
-      {deleteAccount && user && !store.mfaRequired && (
+      {access === 'app' && deleteAccount && user && !store.mfaRequired && (
         <AccountDelete onClose={() => setDeleteAccount(false)} onDelete={store.deleteAccount} />
       )}
-      {help && <HelpDialog onClose={() => setHelp(false)} />}
-      <Celebration burstKey={celebration} onDone={() => setCelebration(0)} />
-      {toast && (
-        <div
-          className={`toast ${toast.error ? 'error' : ''}`}
-          role={toast.error ? 'alert' : 'status'}
-        >
-          {toast.error ? <WifiOff size={18} /> : <Check size={18} />}
-          <span>{toast.message}</span>
-          <button aria-label="Fechar aviso" onClick={() => setToast(null)}>
-            <X size={15} />
-          </button>
-        </div>
-      )}
-    </div>
+      {access === 'app' && help && <HelpDialog onClose={() => setHelp(false)} />}
+      {access === 'app' && <Celebration burstKey={celebration} onDone={() => setCelebration(0)} />}
+      {toastNode}
+    </>
   );
 }

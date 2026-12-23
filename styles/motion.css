@@ -26,28 +26,44 @@
   }
 }
 
-/* Loading skeleton: app silhouette in the growth palette. Blocks pulse by
-   opacity only (no shimmer gradient); reduced motion keeps them static via
-   the global rule above. */
+/* Loading skeleton in the growth palette. Blocks pulse by opacity only
+   (no shimmer gradient); reduced motion keeps them static via the global
+   rule above. The initial skeleton is a neutral entry-card silhouette:
+   no sidebar/menu shapes before the session resolves. */
 .app-skeleton {
   min-height: 100vh;
   background: var(--bg);
 }
 
-.skeleton-sidebar {
-  width: var(--sidebar-width);
-  background: var(--sidebar);
-  border-right: 1px solid var(--border);
-  position: fixed;
-  inset: 0 auto 0 0;
+.entry-skeleton {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 31px 19px 0;
+  padding: 28px clamp(20px, 5vw, 56px) 40px;
+}
+
+.skeleton-entry-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.skeleton-entry-card {
+  width: min(600px, 100%);
+  margin: auto;
+  padding: clamp(28px, 5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 18px 45px var(--shadow);
 }
 
 .skeleton-main {
-  margin-left: var(--sidebar-width);
   max-width: 1450px;
   margin-right: auto;
   padding: 37px 37px 0;
@@ -94,12 +110,39 @@
   width: 132px;
   height: 40px;
   border-radius: 12px;
-  margin-bottom: 22px;
 }
 
-.skeleton-nav {
-  height: 44px;
-  border-radius: 12px;
+.skeleton-theme {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.skeleton-entry-pill {
+  width: 170px;
+  height: 30px;
+  border-radius: 999px;
+}
+
+.skeleton-entry-title {
+  width: min(440px, 92%);
+  height: 76px;
+}
+
+.skeleton-entry-copy {
+  width: 100%;
+  height: 20px;
+}
+
+.skeleton-entry-copy.is-short {
+  width: 72%;
+  margin-bottom: 10px;
+}
+
+.skeleton-entry-button {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
 }
 
 .skeleton-heading {
@@ -154,12 +197,15 @@
 }
 
 @media (max-width: 760px) {
-  .skeleton-sidebar {
-    display: none;
+  .entry-skeleton {
+    padding: 20px 18px 28px;
+  }
+
+  .skeleton-entry-card {
+    padding: 28px 22px;
   }
 
   .skeleton-main {
-    margin-left: 0;
     padding: 24px 18px 0;
   }
 

@@ -262,6 +262,10 @@
 
 
 
+.page-heading h1:focus {
+  outline: none;
+}
+
 .page-heading p {
   margin-top: 9px;
   color: var(--muted);
@@ -431,3 +435,153 @@
   min-width: 140px;
 }
 
+
+/* Signed-out entry screen: intentional full-page layout with no app menu.
+   The sidebar only exists inside the authenticated/demo shell. */
+.entry-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(20px, 5vw, 56px) 40px;
+  background: var(--bg);
+}
+
+.entry-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.entry-card {
+  width: min(600px, 100%);
+  margin: auto;
+  padding: clamp(28px, 5vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 18px 45px var(--shadow);
+}
+
+.entry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.entry-card h1 {
+  margin-top: 20px;
+  font-size: clamp(32px, 6vw, 46px);
+  line-height: 1.12;
+}
+
+.entry-card h1:focus {
+  outline: none;
+}
+
+.entry-copy {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.entry-features {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.entry-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.entry-features svg {
+  color: var(--accent-text);
+}
+
+.entry-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 10px;
+}
+
+.entry-actions .button,
+.entry-demo {
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.entry-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.entry-divider::before,
+.entry-divider::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+
+.entry-demo {
+  width: 100%;
+}
+
+.entry-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.entry-privacy {
+  display: flex;
+  width: fit-content;
+  min-height: 40px;
+  align-items: center;
+  margin: 10px auto 0;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toast.is-entry {
+  left: 50%;
+}
+
+@media (max-width: 600px) {
+  .entry-screen {
+    padding: 20px 18px 28px;
+  }
+
+  .entry-card {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .entry-actions {
+    grid-template-columns: 1fr;
+  }
+}

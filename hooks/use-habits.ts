@@ -127,6 +127,12 @@ function networkFailure(error: unknown) {
 
 export function useHabits(today: string, notify: (message: string, error?: boolean) => void) {
   const [user, setUser] = useState<User | null>(null);
+  // Until Supabase reports the initial session, the shell must not guess
+  // between the signed-out entry screen and the authenticated menu.
+  const [authResolved, setAuthResolved] = useState(!supabaseClient);
+  // Bumps whenever the authenticated identity changes, so an explicit demo
+  // entry cannot silently resume after a login/logout cycle.
+  const [authGeneration, setAuthGeneration] = useState(0);
   const [data, setData] = useState<HabitData>(() => supabaseClient ? EMPTY_DATA : demoData(today));
   const [loading, setLoading] = useState(!!supabaseClient);
   const [loadError, setLoadError] = useState(false);
@@ -281,6 +287,8 @@ export function useHabits(today: string, notify: (message: string, error?: boole
           (previous && session && accessKey(previous) !== accessKey(session));
         sessionRef.current = session;
         setUser(session?.user ?? null);
+        setAuthResolved(true);
+        if (changed || event === 'SIGNED_OUT') setAuthGeneration((value) => value + 1);
         if (event === 'PASSWORD_RECOVERY') setRecovery(true);
         if (
           changed ||
@@ -518,6 +526,8 @@ export function useHabits(today: string, notify: (message: string, error?: boole
 
   return {
     user,
+    authResolved,
+    authGeneration,
     data,
     loading,
     loadError,

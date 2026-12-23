@@ -11,6 +11,7 @@ export function AppSidebar({
   tab,
   activeCount,
   user,
+  demo,
   firstName,
   initials,
   avatar,
@@ -22,11 +23,13 @@ export function AppSidebar({
   onAvatar,
   onLogin,
   onLogout,
+  onExitDemo,
 }: {
   menu: boolean;
   tab: Tab;
   activeCount: number;
   user: User | null;
+  demo: boolean;
   firstName: string;
   initials: string;
   avatar: ProfileAvatar | null;
@@ -38,6 +41,7 @@ export function AppSidebar({
   onAvatar: () => void;
   onLogin: () => void;
   onLogout: () => void;
+  onExitDemo: () => void;
 }) {
   return (
     <aside id="main-sidebar" className={`sidebar ${menu ? 'is-open' : ''}`}>
@@ -104,15 +108,15 @@ export function AppSidebar({
             <AvatarImage avatar={null} initials={initials} />
           )}
           <div>
-            <strong>{user ? firstName : 'Visitante'}</strong>
-            <span>{user ? 'Seu espaço, seu ritmo' : 'Explorando o Ritmo'}</span>
+            <strong>{user ? firstName : 'Demonstração'}</strong>
+            <span>{user ? 'Seu espaço, seu ritmo' : 'Explorando sem conta'}</span>
           </div>
           <button
             className="icon-button"
-            aria-label={user ? 'Sair da conta' : 'Entrar na conta'}
-            onClick={user ? onLogout : onLogin}
+            aria-label={user ? 'Sair da conta' : demo ? 'Sair da demonstração' : 'Entrar na conta'}
+            onClick={user ? onLogout : demo ? onExitDemo : onLogin}
           >
-            {user ? <LogOut size={17} /> : <LogIn size={17} />}
+            {user || demo ? <LogOut size={17} /> : <LogIn size={17} />}
           </button>
         </div>
       </div>

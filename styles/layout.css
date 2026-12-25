@@ -2,6 +2,11 @@
   min-height: 100vh;
 }
 
+/* Anchors and keyboard focus land below the sticky topbar, never under it. */
+html {
+  scroll-padding-top: calc(73px + env(safe-area-inset-top, 0px) + 12px);
+}
+
 .sidebar {
   width: var(--sidebar-width);
   background: var(--sidebar);
@@ -10,7 +15,9 @@
   inset: 0 auto 0 0;
   display: flex;
   flex-direction: column;
-  padding: 31px 19px 0;
+  padding: 31px 19px env(safe-area-inset-bottom, 0px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   z-index: 30;
 }
 
@@ -187,14 +194,21 @@
   margin-left: var(--sidebar-width);
 }
 
+/* Sticky nav: stays at the top while the page scrolls, on desktop and
+   mobile. Solid background so content never shows through; z-index below
+   the sidebar (30) and the mobile backdrop (25). */
 .topbar {
-  height: 73px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: calc(73px + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 37px;
+  padding: env(safe-area-inset-top, 0px) 37px 0;
   background: var(--bg);
+  box-shadow: var(--shadow);
 }
 
 .breadcrumb {

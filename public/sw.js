@@ -1,4 +1,4 @@
-const CACHE = 'ritmo-shell-v5';
+const CACHE = 'ritmo-shell-v6';
 const ROOT = '/';
 const PRECACHE = ['/offline.html', '/manifest.webmanifest', '/favicon.svg', '/ritmo-192.png', '/ritmo-512.png', '/fonts/ritmo-report-regular.ttf', '/fonts/ritmo-report-bold.ttf'];
 const assets = /\.(?:js|mjs|css|woff2|png|svg|webmanifest)$/;

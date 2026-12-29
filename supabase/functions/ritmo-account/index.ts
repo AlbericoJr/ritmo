@@ -17,4 +17,4 @@ Deno.serve(accountHandler(async token => {
 }, async userId => {
   const { error } = await admin.auth.admin.deleteUser(userId);
   if (error && error.code !== 'user_not_found') throw error;
-}, undefined, accountOrigins(Deno.env.get('RITMO_ALLOWED_ORIGINS'))));
+}, undefined, accountOrigins(Deno.env.get('RITMO_ALLOWED_ORIGINS')?.trim() || undefined)));

@@ -39,10 +39,25 @@ export function zonedTimeToEpoch(day: string, time: string, timeZone: string): n
   if (!match) return null;
   const [year, month, date] = day.split('-').map(Number);
   const wallAsUtc = Date.UTC(year, month - 1, date, Number(match[1]), Number(match[2]));
-  // Two passes settle DST transitions around the target wall time.
-  let epoch = wallAsUtc - timeZoneOffsetMs(wallAsUtc, timeZone);
-  epoch = wallAsUtc - timeZoneOffsetMs(epoch, timeZone);
-  return epoch;
+  try {
+    // Two passes settle DST transitions around the target wall time.
+    let epoch = wallAsUtc - timeZoneOffsetMs(wallAsUtc, timeZone);
+    epoch = wallAsUtc - timeZoneOffsetMs(epoch, timeZone);
+    return epoch;
+  } catch {
+    return null;
+  }
+}
+
+function resolveValidTimeZone(candidate: string | undefined): string {
+  const fallback = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  if (!candidate) return fallback;
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: candidate });
+    return candidate;
+  } catch {
+    return fallback;
+  }
 }
 
 /**
@@ -61,7 +76,7 @@ export function upcomingReminders(
   const reminders: LocalReminder[] = [];
   for (const habit of habits) {
     if (!habit.remind_at || habit.archived_at) continue;
-    const timeZone = habit.remind_timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const timeZone = resolveValidTimeZone(habit.remind_timezone);
     const today = todayKey(new Date(now), timeZone);
     for (const dueDate of [today, addDays(today, 1)]) {
       if (!isScheduled(habit, dueDate) || isDone(checkins, habit.id, dueDate)) continue;

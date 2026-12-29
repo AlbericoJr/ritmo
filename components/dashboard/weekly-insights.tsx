@@ -1,9 +1,9 @@
 'use client';
-import { isDone, isScheduled, weekDays, WEEKDAYS } from '@/lib/habits';
+import { isComplete, weekDays, WEEKDAYS, type HabitData } from '@/lib/habits';
 import { ArrowRight } from 'lucide-react';
+import { memo, useMemo } from 'react';
 
-import type { HabitData } from '@/lib/habits';
-export function WeeklyInsights({
+export const WeeklyInsights = memo(function WeeklyInsights({
   data,
   today,
   onDay,
@@ -14,7 +14,30 @@ export function WeeklyInsights({
   onDay: (day: string) => void;
   onHelp: () => void;
 }) {
-  const active = data.habits.filter((h) => !h.archived_at);
+  const columns = useMemo(() => {
+    const active = data.habits.filter((h) => !h.archived_at);
+    const days = weekDays(today);
+    const weekSet = new Set(days);
+    const completedKeys = new Set<string>();
+    for (const c of data.checkins) {
+      if (weekSet.has(c.completed_on) && isComplete(c)) {
+        completedKeys.add(`${c.habit_id}:${c.completed_on}`);
+      }
+    }
+    return days.map((day, i) => {
+      let due = 0;
+      let complete = 0;
+      for (const h of active) {
+        if (day >= h.start_date && h.weekdays.includes(i)) {
+          due++;
+          if (completedKeys.has(`${h.id}:${day}`)) complete++;
+        }
+      }
+      const value = due ? Math.round((complete / due) * 100) : 0;
+      return { day, label: WEEKDAYS[i], due, complete, value };
+    });
+  }, [data.habits, data.checkins, today]);
+
   return (
     <section className="insights-grid">
       <div className="panel weekly-panel">
@@ -26,29 +49,22 @@ export function WeeklyInsights({
           <span className="subtle-badge">Esta semana</span>
         </div>
         <div className="week-chart">
-          {weekDays(today).map((day, i) => {
-            const due = active.filter((h) => isScheduled(h, day)).length,
-              complete = active.filter(
-                (h) => isScheduled(h, day) && isDone(data.checkins, h.id, day),
-              ).length;
-            const value = due ? Math.round((complete / due) * 100) : 0;
-            return (
-              <button
-                key={day}
-                disabled={day > today}
-                onClick={() => onDay(day)}
-                className={`chart-column ${day === today ? 'current' : ''}`}
-                aria-label={`${WEEKDAYS[i]}: ${complete} de ${due} hábitos concluídos`}
-              >
-                <span className="chart-value">{day > today ? '—' : `${value}%`}</span>
-                <span className="chart-track">
-                  <i style={{ transform: `scaleY(${Math.max(value, 3) / 100})` }} />
-                  {day > today && <span />}
-                </span>
-                <span className="chart-day">{WEEKDAYS[i]}</span>
-              </button>
-            );
-          })}
+          {columns.map(({ day, label, due, complete, value }) => (
+            <button
+              key={day}
+              disabled={day > today}
+              onClick={() => onDay(day)}
+              className={`chart-column ${day === today ? 'current' : ''}`}
+              aria-label={`${label}: ${complete} de ${due} hábitos concluídos`}
+            >
+              <span className="chart-value">{day > today ? '—' : `${value}%`}</span>
+              <span className="chart-track">
+                <i style={{ transform: `scaleY(${Math.max(value, 3) / 100})` }} />
+                {day > today && <span />}
+              </span>
+              <span className="chart-day">{label}</span>
+            </button>
+          ))}
         </div>
         <div className="chart-note">
 Hábitos concluídos{' '}
@@ -98,4 +114,4 @@ Hábitos concluídos{' '}
       </div>
     </section>
   );
-}
+});

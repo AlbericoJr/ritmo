@@ -16,13 +16,14 @@ type HabitData,
 type HabitInput,
 } from '@/lib/habits';
 import {
-applyChange,
-cacheView,
-EMPTY_DATA,
-readCache,
-writeCache,
-type AccountCache,
-type Change,
+  applyChange,
+  cacheView,
+  EMPTY_DATA,
+  isPermanentSyncConflict,
+  readCache,
+  writeCache,
+  type AccountCache,
+  type Change,
 } from '@/lib/offline-data';
 import { getSupabase, supabaseClient } from '@/lib/supabase';
 import { FunctionsHttpError,type Session,type User } from '@supabase/supabase-js';
@@ -146,7 +147,9 @@ export function useHabits(today: string, notify: (message: string, error?: boole
   const dataRef = useRef<HabitData>(data);
   const sessionRef = useRef<Session | null>(null);
   const syncRef = useRef<{ key: string; task: Promise<void> } | null>(null);
-  const saving = useRef(false);
+  const accountActionRef = useRef(false);
+  const pendingSavesRef = useRef(0);
+  const queueChainRef = useRef(Promise.resolve());
   const todayRef = useRef(today);
   useEffect(() => {
     todayRef.current = today;
@@ -216,8 +219,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
               if (!current()) return;
               const error = await sendChange(owner, next);
               if (!current()) return;
-              const conflict =
-                next.kind === 'progress' && ['P0002', '22023'].includes(error?.code ?? '');
+              const conflict = isPermanentSyncConflict(error);
               if (error && !conflict) throw error;
               if (conflict) conflicts++;
               cached = await writeCache(
@@ -242,7 +244,7 @@ export function useHabits(today: string, notify: (message: string, error?: boole
             if (cached) show(cached);
             if (conflicts)
               notify(
-                'Alguns registros foram ignorados porque o hábito ou seus dias mudaram em outro dispositivo.',
+                'Algumas alterações foram ignoradas porque o hábito ou seus dados mudaram em outro dispositivo.',
                 true,
               );
           };
@@ -330,40 +332,51 @@ export function useHabits(today: string, notify: (message: string, error?: boole
     if (user && pending && !offline && !syncing && !syncError && !mfaRequired) void refresh();
   }, [user, pending, offline, syncing, syncError, mfaRequired, refresh]);
 
-  async function queue(change: Change, message: string) {
-    if (saving.current || loading || loadError || mfaRequired) return false;
-    saving.current = true;
+  async function queue(change: Change, message: string | ((next: HabitData) => string)) {
+    if (accountActionRef.current || loading || loadError || mfaRequired) return false;
+    pendingSavesRef.current += 1;
     setBusy(true);
-    const session = sessionRef.current;
-    try {
-      if (!session) {
-        const next = applyChange(dataRef.current, change);
-        localStorage.setItem(DEMO_KEY, JSON.stringify(next));
-        publish(next);
-      } else {
-        const key = accessKey(session);
-        const next = await writeCache(session.user.id, (old) => ({
-          sessionKey: key,
-          snapshot: old?.snapshot ?? EMPTY_DATA,
-          pending: [...(old?.pending ?? []), change],
-        }));
-        if (
-          next &&
-          sessionRef.current?.user.id === session.user.id &&
-          accessKey(sessionRef.current) === key
-        ) {
-          publish(cacheView(next), next.pending.length);
+    const run = async () => {
+      try {
+        if (accountActionRef.current) return false;
+        const session = sessionRef.current;
+        let published: HabitData = dataRef.current;
+        if (!session) {
+          published = applyChange(dataRef.current, change);
+          localStorage.setItem(DEMO_KEY, JSON.stringify(published));
+          publish(published);
+        } else {
+          const key = accessKey(session);
+          const next = await writeCache(session.user.id, (old) => ({
+            sessionKey: key,
+            snapshot: old?.snapshot ?? EMPTY_DATA,
+            pending: [...(old?.pending ?? []), change],
+          }));
+          if (
+            next &&
+            sessionRef.current?.user.id === session.user.id &&
+            accessKey(sessionRef.current) === key
+          ) {
+            published = cacheView(next);
+            publish(published, next.pending.length);
+          }
         }
+        notify(typeof message === 'function' ? message(published) : message);
+        return true;
+      } catch {
+        notify('Não foi possível guardar a alteração neste dispositivo. Tente novamente.', true);
+        return false;
+      } finally {
+        pendingSavesRef.current -= 1;
+        if (pendingSavesRef.current === 0 && !accountActionRef.current) setBusy(false);
       }
-      notify(message);
-      return true;
-    } catch {
-      notify('Não foi possível guardar a alteração neste dispositivo. Tente novamente.', true);
-      return false;
-    } finally {
-      saving.current = false;
-      setBusy(false);
-    }
+    };
+    const result = queueChainRef.current.then(run, run);
+    queueChainRef.current = result.then(
+      () => undefined,
+      () => undefined,
+    );
+    return result;
   }
 
   async function saveHabit(input: HabitInput, existing?: Habit) {
@@ -404,14 +417,9 @@ export function useHabits(today: string, notify: (message: string, error?: boole
           unit: goal.unit,
         }
       : null;
-    const nextCheckins = [
-      ...dataRef.current.checkins.filter(
-        (c) => !(c.habit_id === habit.id && c.completed_on === day),
-      ),
-      ...(entry ? [entry] : []),
-    ];
-    const message = progressMessage(habit, entry, dataRef.current.habits, nextCheckins, day);
-    return queue({ id: newHabitId(), kind: 'progress', habitId: habit.id, day, entry }, message);
+    return queue({ id: newHabitId(), kind: 'progress', habitId: habit.id, day, entry }, (next) =>
+      progressMessage(habit, entry, next.habits, next.checkins, day),
+    );
   }
 
   async function toggle(habit: Habit, day: string) {
@@ -419,6 +427,10 @@ export function useHabits(today: string, notify: (message: string, error?: boole
   }
 
   async function archive(habit: Habit) {
+    if (habit.archived_at && dataRef.current.habits.filter((h) => !h.archived_at).length >= 100) {
+      notify('Você já tem 100 hábitos ativos. Arquive um hábito para reativar outro.', true);
+      return false;
+    }
     const archived_at = habit.archived_at ? null : today;
     return queue(
       { id: newHabitId(), kind: 'update', habitId: habit.id, fields: { archived_at } },
@@ -435,8 +447,8 @@ export function useHabits(today: string, notify: (message: string, error?: boole
 
   async function logout() {
     const session = sessionRef.current;
-    if (!session || saving.current) return;
-    saving.current = true;
+    if (!session || accountActionRef.current || pendingSavesRef.current > 0) return;
+    accountActionRef.current = true;
     setBusy(true);
     try {
       const cached = await readCache(session.user.id);
@@ -457,16 +469,17 @@ export function useHabits(today: string, notify: (message: string, error?: boole
     } catch {
       notify('Não foi possível sair. Confira sua conexão e tente novamente.', true);
     } finally {
-      saving.current = false;
-      setBusy(false);
+      accountActionRef.current = false;
+      if (pendingSavesRef.current === 0) setBusy(false);
     }
   }
 
   async function deleteAccount() {
     const session = sessionRef.current;
-    if (!session || saving.current) return 'Entre na sua conta e tente novamente.';
+    if (!session || accountActionRef.current || pendingSavesRef.current > 0)
+      return 'Entre na sua conta e tente novamente.';
     if (!navigator.onLine) return 'Conecte-se à internet para excluir a conta.';
-    saving.current = true;
+    accountActionRef.current = true;
     setBusy(true);
     try {
       const { data: result, error } = await getSupabase().functions.invoke<{ code: string }>(
@@ -519,8 +532,8 @@ export function useHabits(today: string, notify: (message: string, error?: boole
     } catch {
       return 'Não foi possível confirmar a exclusão. Confira sua conexão e tente novamente.';
     } finally {
-      saving.current = false;
-      setBusy(false);
+      accountActionRef.current = false;
+      if (pendingSavesRef.current === 0) setBusy(false);
     }
   }
 

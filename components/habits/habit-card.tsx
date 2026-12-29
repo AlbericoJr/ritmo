@@ -29,7 +29,7 @@ import {
   Target,
   Trash2,
 } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function HabitCard({
   habit,
@@ -65,6 +65,30 @@ export function HabitCard({
   const streak = habitStreak(habit, checkins, today);
   const cardRef = useRef<HTMLElement>(null);
   const flameRef = useRef<HTMLSpanElement>(null);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        menuRef.current?.removeAttribute('open');
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        menuRef.current?.removeAttribute('open');
+        menuRef.current?.querySelector<HTMLElement>('summary')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
   // Check-in pop: only days that newly complete while the card is on screen
   // animate; the initial set is seeded so mounting never pops.
   const completedDays = days.filter((day) => {
@@ -72,11 +96,14 @@ export function HabitCard({
     return !!entry && isComplete(entry);
   });
   const completedKey = completedDays.join(',');
+  const weekStart = days[0];
+  const seenWeek = useRef<string | null>(null);
   const seenCompleted = useRef<Set<string> | null>(null);
   const seenStreak = useRef<number | null>(null);
   useGSAP(
     () => {
-      if (seenCompleted.current === null) {
+      if (seenCompleted.current === null || seenWeek.current !== weekStart) {
+        seenWeek.current = weekStart;
         seenCompleted.current = new Set(completedDays);
       } else {
         for (const day of completedDays) {
@@ -96,7 +123,7 @@ export function HabitCard({
         seenStreak.current = streak;
       }
     },
-    { scope: cardRef, dependencies: [completedKey, streak] },
+    { scope: cardRef, dependencies: [weekStart, completedKey, streak] },
   );
 
   function menuAction(event: React.MouseEvent<HTMLButtonElement>, action: () => void) {
@@ -121,7 +148,11 @@ export function HabitCard({
             {habit.remind_at.slice(0, 5)}
           </span>
         )}
-        <details className="habit-menu">
+        <details
+          ref={menuRef}
+          className="habit-menu"
+          onToggle={(event) => setMenuOpen(event.currentTarget.open)}
+        >
           <summary aria-label={`Opções de ${habit.name}`}>
             <Ellipsis size={20} />
           </summary>

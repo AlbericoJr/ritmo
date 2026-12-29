@@ -44,11 +44,16 @@ export const metadata: Metadata = {
     apple: "/ritmo-192.png",
   },
 }
+const THEME_SCRIPT = `try{if(localStorage.getItem('ritmo.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={nunito.variable}>
+    <html lang="pt-BR" className={nunito.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body data-ritmo-shell="true">{children}</body>
     </html>
   )

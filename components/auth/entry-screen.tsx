@@ -2,6 +2,7 @@
 
 import { Brand } from '@/components/shared/brand';
 import { ArrowRight, CalendarRange, Check, LogIn, Moon, ShieldCheck, Sprout, Sun, UserPlus } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 
 // Signed-out entry screen. It deliberately has no app navigation: the
@@ -104,9 +105,9 @@ export function EntryScreen({
           </>
         )}
 
-        <a className="entry-privacy" href="/privacidade">
+        <Link className="entry-privacy" href="/privacidade">
           Aviso de privacidade
-        </a>
+        </Link>
       </section>
     </main>
   );

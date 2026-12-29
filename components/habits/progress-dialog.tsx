@@ -54,6 +54,7 @@ export function ProgressDialog({
       title="Registrar progresso"
       description={formatDay(day, { weekday: 'long', day: 'numeric', month: 'long' })}
       onClose={onClose}
+      initialFocus="input"
     >
       <form className="form-stack" onSubmit={submit}>
         <div className={`habit-preview tone-${habit.color}`}>

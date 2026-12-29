@@ -1,10 +1,10 @@
 'use client';
 import { HabitIcon } from '@/components/shared/habit-icon';
-import { habitStreak, streakLabel, weeklyProgress, type Habit } from '@/lib/habits';
+import { habitStreak, streakLabel, weeklyProgress, type Habit, type HabitData } from '@/lib/habits';
 import { ArrowDownToLine, ChevronRight } from 'lucide-react';
+import { memo } from 'react';
 
-import type { HabitData } from '@/lib/habits';
-export function HabitRankings({
+export const HabitRankings = memo(function HabitRankings({
   data,
   today,
   onExport,
@@ -62,4 +62,4 @@ export function HabitRankings({
       )}
     </section>
   );
-}
+});

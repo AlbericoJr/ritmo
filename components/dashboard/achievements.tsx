@@ -2,66 +2,80 @@
 import { ProgressRing } from '@/components/shared/progress-ring';
 import { isComplete, longestActivityStreak } from '@/lib/habits';
 import { Award, Check, Flame, Heart, Sparkles, Sprout, Trophy } from 'lucide-react';
+import { memo, useMemo } from 'react';
 
 import type { HabitData } from '@/lib/habits';
-export function Achievements({ data, today }: { data: HabitData; today: string }) {
-  const completionCount = data.checkins.filter(isComplete).length;
-  const achievements = [
-    {
-      icon: Sprout,
-      title: 'Primeiro passo',
-      description: 'Conclua seu primeiro hábito.',
-      unlocked: completionCount >= 1,
-      progress: Math.min(completionCount, 1),
-      total: 1,
-      color: 'blue',
-    },
-    {
-      icon: Flame,
-      title: 'Pegando o ritmo',
-      description: 'Registre hábitos por 7 dias seguidos.',
-      unlocked: longestActivityStreak(data.checkins, today) >= 7,
-      progress: Math.min(longestActivityStreak(data.checkins, today), 7),
-      total: 7,
-      color: 'orange',
-    },
-    {
-      icon: Heart,
-      title: 'Cuidando de você',
-      description: 'Acumule 30 hábitos concluídos.',
-      unlocked: completionCount >= 30,
-      progress: Math.min(completionCount, 30),
-      total: 30,
-      color: 'pink',
-    },
-    {
-      icon: Award,
-      title: 'Constância de ouro',
-      description: 'Chegue a 100 hábitos concluídos.',
-      unlocked: completionCount >= 100,
-      progress: Math.min(completionCount, 100),
-      total: 100,
-      color: 'purple',
-    },
-    {
-      icon: Trophy,
-      title: 'Um mês em movimento',
-      description: 'Mantenha uma sequência de 30 dias.',
-      unlocked: longestActivityStreak(data.checkins, today) >= 30,
-      progress: Math.min(longestActivityStreak(data.checkins, today), 30),
-      total: 30,
-      color: 'teal',
-    },
-    {
-      icon: Sparkles,
-      title: 'Mil pequenos passos',
-      description: 'Complete 1.000 marcações de hábitos.',
-      unlocked: completionCount >= 1000,
-      progress: Math.min(completionCount, 1000),
-      total: 1000,
-      color: 'blue',
-    },
-  ];
+export const Achievements = memo(function Achievements({
+  data,
+  today,
+}: {
+  data: HabitData;
+  today: string;
+}) {
+  const { achievements, unlockedCount } = useMemo(() => {
+    const completionCount = data.checkins.filter(isComplete).length;
+    const bestStreak = longestActivityStreak(data.checkins, today);
+    const items = [
+      {
+        icon: Sprout,
+        title: 'Primeiro passo',
+        description: 'Conclua seu primeiro hábito.',
+        unlocked: completionCount >= 1,
+        progress: Math.min(completionCount, 1),
+        total: 1,
+        color: 'blue',
+      },
+      {
+        icon: Flame,
+        title: 'Pegando o ritmo',
+        description: 'Registre hábitos por 7 dias seguidos.',
+        unlocked: bestStreak >= 7,
+        progress: Math.min(bestStreak, 7),
+        total: 7,
+        color: 'orange',
+      },
+      {
+        icon: Heart,
+        title: 'Cuidando de você',
+        description: 'Acumule 30 hábitos concluídos.',
+        unlocked: completionCount >= 30,
+        progress: Math.min(completionCount, 30),
+        total: 30,
+        color: 'pink',
+      },
+      {
+        icon: Award,
+        title: 'Constância de ouro',
+        description: 'Chegue a 100 hábitos concluídos.',
+        unlocked: completionCount >= 100,
+        progress: Math.min(completionCount, 100),
+        total: 100,
+        color: 'purple',
+      },
+      {
+        icon: Trophy,
+        title: 'Um mês em movimento',
+        description: 'Mantenha uma sequência de 30 dias.',
+        unlocked: bestStreak >= 30,
+        progress: Math.min(bestStreak, 30),
+        total: 30,
+        color: 'teal',
+      },
+      {
+        icon: Sparkles,
+        title: 'Mil pequenos passos',
+        description: 'Complete 1.000 marcações de hábitos.',
+        unlocked: completionCount >= 1000,
+        progress: Math.min(completionCount, 1000),
+        total: 1000,
+        color: 'blue',
+      },
+    ];
+    return {
+      achievements: items,
+      unlockedCount: items.filter((a) => a.unlocked).length,
+    };
+  }, [data.checkins, today]);
 
   return (
     <>
@@ -71,15 +85,13 @@ export function Achievements({ data, today }: { data: HabitData; today: string }
         </span>
         <div>
           <h2>
-            {achievements.filter((a) => a.unlocked).length} de {achievements.length} conquistas
+            {unlockedCount} de {achievements.length} conquistas
             desbloqueadas
           </h2>
           <p>A melhor comparação é com quem você era ontem.</p>
         </div>
         <ProgressRing
-          percent={Math.round(
-            (achievements.filter((a) => a.unlocked).length / achievements.length) * 100,
-          )}
+          percent={Math.round((unlockedCount / achievements.length) * 100)}
           size={65}
         />
       </div>
@@ -115,4 +127,4 @@ export function Achievements({ data, today }: { data: HabitData; today: string }
       </section>
     </>
   );
-}
+});

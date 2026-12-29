@@ -210,7 +210,7 @@ h1 > span {
 .new-habit {
   padding: 11px 17px;
   margin-top: 17px;
-  box-shadow: 0 3px 5px var(--shadow);
+  box-shadow: 0 3px 5px var(--shadow-color);
 }
 
 .tiny-progress {

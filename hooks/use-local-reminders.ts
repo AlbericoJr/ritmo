@@ -21,13 +21,17 @@ export function useLocalReminders({
   registration,
   owner,
   data,
+  knownEnabled,
 }: {
   registration: ServiceWorkerRegistration | null;
   owner?: string;
   data: HabitData;
+  knownEnabled?: boolean;
 }) {
   const [reconciled, setReconciled] = useState<{ owner: string; registration: ServiceWorkerRegistration; armed: boolean } | null>(null);
-  const armed = !!reconciled && reconciled.owner === owner && reconciled.registration === registration && reconciled.armed;
+  const reconciledArmed =
+    !!reconciled && reconciled.owner === owner && reconciled.registration === registration && reconciled.armed;
+  const armed = knownEnabled ?? reconciledArmed;
   const firedRef = useRef(new Set<string>());
   const dataRef = useRef(data);
   useEffect(() => {
@@ -56,12 +60,14 @@ export function useLocalReminders({
     let timer: ReturnType<typeof setTimeout> | undefined;
     let cancelled = false;
 
+    const fireKey = (tag: string, at: number) => `${tag}:${at}`;
+
     const schedule = () => {
       if (cancelled) return;
       clearTimeout(timer);
       const now = Date.now();
       const next = upcomingReminders(dataRef.current.habits, dataRef.current.checkins, now)
-        .find((reminder) => !firedRef.current.has(reminder.tag));
+        .find((reminder) => !firedRef.current.has(fireKey(reminder.tag, reminder.at)));
       if (!next) {
         timer = setTimeout(schedule, RECHECK_MS);
         return;
@@ -75,13 +81,14 @@ export function useLocalReminders({
         // Re-validate at fire time: the habit may have been completed,
         // archived or rescheduled while the timer slept.
         const stillDue = upcomingReminders(dataRef.current.habits, dataRef.current.checkins, Date.now())
-          .some((reminder) => reminder.tag === next.tag);
+          .some((reminder) => reminder.tag === next.tag && reminder.at === next.at);
         if (stillDue && Notification.permission === 'granted') {
-          firedRef.current.add(next.tag);
+          firedRef.current.add(fireKey(next.tag, next.at));
           void deviceFlagEnabled().then((enabled) => {
             if (!enabled) return;
+            // Keep the lock-screen notice generic, matching Web Push and the privacy policy.
             return registration.showNotification('Ritmo • lembrete', {
-              body: `Hora de ${next.name}. Abra o Ritmo para registrar seu progresso.`,
+              body: 'Abra o Ritmo para registrar seu progresso.',
               icon: '/ritmo-192.png',
               badge: '/ritmo-192.png',
               tag: next.tag,

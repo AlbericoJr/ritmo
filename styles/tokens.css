@@ -34,6 +34,7 @@
   --chart-current: #2f6b45;
   --overlay: #20312652;
   --shadow-strong: #40341c38;
+  --shadow-color: #40341c1a;
   --sidebar-width: 225px;
   --shadow: 0 3px 14px #40341c14;
   color-scheme: light;
@@ -73,6 +74,7 @@
   --chart-current: #93cf9c;
   --overlay: #0a0f0b66;
   --shadow-strong: #00000059;
+  --shadow-color: transparent;
   --shadow: none;
   color-scheme: dark;
 }

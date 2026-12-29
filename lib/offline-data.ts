@@ -37,6 +37,15 @@ export function cacheView(cache: AccountCache) {
   return cache.pending.reduce(applyChange, cache.snapshot);
 }
 
+// Permanent PostgreSQL rejections (no_data_found, Class 22 data exceptions,
+// Class 23 integrity constraint violations) can never succeed on retry.
+// Auth/RLS errors (42501) and transient failures are NOT conflicts and keep
+// the change queued.
+export function isPermanentSyncConflict(error: { code?: string } | null | undefined): boolean {
+  const code = error?.code ?? '';
+  return code === 'P0002' || /^(?:22|23)[0-9A-Z]{3}$/.test(code);
+}
+
 let database: Promise<IDBDatabase> | undefined;
 function openCache() {
   if (database) return database;

@@ -9,6 +9,7 @@ export function Modal({
   onClose,
   wide = false,
   dismissible = true,
+  initialFocus = 'top',
 }: {
   title: string;
   description?: string;
@@ -16,18 +17,27 @@ export function Modal({
   onClose: () => void;
   wide?: boolean;
   dismissible?: boolean;
+  initialFocus?: 'top' | 'input';
 }) {
   const ref = useRef<HTMLDialogElement>(null),
+    headingRef = useRef<HTMLHeadingElement>(null),
     titleId = useId(),
     descId = useId();
   useEffect(() => {
     const dialog = ref.current;
-    dialog?.showModal();
-    dialog?.querySelector<HTMLInputElement>('input')?.focus();
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (dialog && !dialog.open) dialog.showModal();
+    if (initialFocus === 'input') {
+      dialog?.querySelector<HTMLInputElement>('input:not(:disabled)')?.focus();
+    } else if (dialog) {
+      dialog.scrollTop = 0;
+      headingRef.current?.focus({ preventScroll: true });
+    }
     return () => {
-      dialog?.close();
+      if (dialog?.open) dialog.close();
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     };
-  }, []);
+  }, [initialFocus]);
   return (
     <dialog
       ref={ref}
@@ -44,12 +54,19 @@ export function Modal({
     >
       <div className="modal-inner">
         {dismissible && (
-          <button className="icon-button modal-close" aria-label="Fechar" onClick={onClose}>
+          <button
+            type="button"
+            className="icon-button modal-close"
+            aria-label="Fechar"
+            onClick={onClose}
+          >
             <X size={20} />
           </button>
         )}
         <div className="modal-heading">
-          <h2 id={titleId}>{title}</h2>
+          <h2 id={titleId} ref={headingRef} tabIndex={-1}>
+            {title}
+          </h2>
           {description && <p id={descId}>{description}</p>}
         </div>
         {children}

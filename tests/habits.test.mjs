@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, weekDays, todayKey, habitStreak, activityStreak, longestActivityStreak, weeklyProgress, isScheduled, overview, suggestedStyle, isDayComplete, progressMessage, streakLabel, mapFilterHabits, isStreakMilestone } from '../lib/habits.ts';
+import { addDays, weekDays, todayKey, habitStreak, activityStreak, longestActivityStreak, weeklyProgress, isScheduled, overview, normalizeSearchText, suggestedStyle, isDayComplete, progressMessage, streakLabel, mapFilterHabits, isStreakMilestone } from '../lib/habits.ts';
 const habit = (patch={}) => ({id:'a',user_id:'u',name:'Teste',description:'',category:'Pessoal',icon:'sparkles',color:'green',weekdays:[0,1,2,3,4,5,6],start_date:'2026-10-01',archived_at:null,created_at:'2026-10-01T00:00:00Z',...patch});
 const checkins = days => days.map(completed_on=>({habit_id:'a',user_id:'u',completed_on}));
 test('semana começa segunda e atravessa a virada do ano',()=>assert.deepEqual(weekDays('2027-01-01'),['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']));
@@ -18,6 +18,7 @@ test('maior sequência suporta dados fora de ordem e lacunas',()=>assert.equal(l
 test('painel vazio inicia sem progresso inventado',()=>assert.deepEqual(overview({habits:[],checkins:[]},'2026-11-03'),{active:0,due:0,done:0,streak:0,weeklyDone:0,weeklyTotal:0,percent:0}));
 test('arquivados não entram na meta atual e histórico é preservado',()=>{const s=overview({habits:[habit({archived_at:'2026-11-02'})],checkins:checkins(['2026-11-02'])},'2026-11-03');assert.equal(s.active,0);assert.equal(s.due,0);assert.equal(s.streak,1);assert.equal(s.percent,0);});
 test('estilo é sugerido para água e programação e admite hábitos livres',()=>{assert.equal(suggestedStyle('Beber ÁGUA').icon,'droplet');assert.equal(suggestedStyle('Praticar TypeScript').category,'Aprendizado');assert.equal(suggestedStyle('Organizar gaveta').icon,'sparkles');});
+test('busca normaliza acentos e maiúsculas em português',()=>{assert.equal(normalizeSearchText('Beber mais ÁGUA').includes(normalizeSearchText('agua')),true);assert.equal(normalizeSearchText('Meditação diária').includes(normalizeSearchText('meditacao')),true);});
 const fourHabits = () => [habit({id:'a'}), habit({id:'b'}), habit({id:'c'}), habit({id:'d'})];
 const doneOn = (ids, day) => ids.map(habit_id=>({habit_id,user_id:'u',completed_on:day}));
 test('dia com 3 de 4 hábitos não está completo',()=>assert.equal(isDayComplete(fourHabits(),doneOn(['a','b','c'],'2026-11-03'),'2026-11-03'),false));

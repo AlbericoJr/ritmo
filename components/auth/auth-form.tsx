@@ -10,6 +10,7 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react';
+import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 
 import { Modal } from '@/components/shared/modal';
@@ -127,14 +128,22 @@ export function AuthForm({
             : 'Cuide da sua conta para seguir em frente.'
       }
       onClose={onClose}
+      initialFocus="input"
     >
       {(mode === 'login' || mode === 'signup') && (
         <div className="auth-tabs">
-          <button className={mode === 'login' ? 'active' : ''} onClick={() => switchMode('login')}>
+          <button
+            type="button"
+            className={mode === 'login' ? 'active' : ''}
+            aria-pressed={mode === 'login'}
+            onClick={() => switchMode('login')}
+          >
             Entrar
           </button>
           <button
+            type="button"
             className={mode === 'signup' ? 'active' : ''}
+            aria-pressed={mode === 'signup'}
             onClick={() => switchMode('signup')}
           >
             Criar conta
@@ -249,7 +258,7 @@ export function AuthForm({
           <ShieldCheck size={15} />{' '}
           <span>
             Seus hábitos ficam vinculados à sua conta.{' '}
-            <a href="/privacidade">Aviso de privacidade</a>
+            <Link href="/privacidade">Aviso de privacidade</Link>
           </span>
         </p>
       </form>

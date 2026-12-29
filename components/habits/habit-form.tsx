@@ -126,6 +126,7 @@ export function HabitForm({
           : 'Escolha o que você quer cultivar. O resto vem com a constância.'
       }
       onClose={onClose}
+      initialFocus="input"
     >
       <form onSubmit={submit} className="form-stack" noValidate>
         {errorEntries.length > 0 && (

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { activityStreak, dailyGoal, habitStreak, isDone, parseQuantity, weeklyProgress } from '../lib/habits.ts';
-import { applyChange, cacheView } from '../lib/offline-data.ts';
+import { applyChange, cacheView, isPermanentSyncConflict } from '../lib/offline-data.ts';
 import { measuredText, monthlyReport, reportCsv } from '../lib/monthly-report.ts';
-import { createReportPdf } from '../lib/report-pdf.ts';
+import { bytesToBase64, createReportPdf } from '../lib/report-pdf.ts';
 
 const habit = {
   id: 'habit', user_id: 'owner', name: 'Beber água', description: '', category: 'Saúde',
@@ -69,4 +69,18 @@ test('PDF exporta documento paginado quando o relatório contém muitos hábitos
   const document = createReportPdf(report, { regular: font('regular'), bold: font('bold') });
   assert.ok(document.getNumberOfPages() > 1);
   assert.ok(document.output().startsWith('%PDF-'));
+});
+
+test('conflitos permanentes do Postgres liberam a fila sem descartar erros de acesso ou rede', () => {
+  for (const code of ['P0002', '22023', '22P02', '23503', '23505', '23514']) {
+    assert.equal(isPermanentSyncConflict({ code }), true);
+  }
+  for (const error of [null, undefined, {}, { code: '42501' }, { code: '57014' }, { code: 'PGRST301' }]) {
+    assert.equal(isPermanentSyncConflict(error), false);
+  }
+});
+
+test('bytesToBase64 converte buffers grandes em blocos sem estourar a pilha', () => {
+  const bytes = Uint8Array.from({ length: 150_000 }, (_, i) => i % 256);
+  assert.equal(bytesToBase64(bytes), Buffer.from(bytes).toString('base64'));
 });

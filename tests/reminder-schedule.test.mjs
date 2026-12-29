@@ -76,3 +76,13 @@ test('ordena vários hábitos pelo horário', () => {
   );
   assert.deepEqual(reminders.slice(0, 2).map((r) => r.habitId), ['cedo', 'tarde']);
 });
+
+test('fuso inválido não interrompe o agendamento dos outros hábitos', () => {
+  assert.equal(zonedTimeToEpoch('2026-12-22', '07:30', 'Invalid/Timezone'), null);
+  const reminders = upcomingReminders(
+    [habit({ id: 'invalido', remind_timezone: 'Invalid/Timezone' }), habit({ id: 'valido' })],
+    [],
+    at('2026-12-22T09:00:00Z'),
+  );
+  assert.ok(reminders.some((r) => r.habitId === 'valido'));
+});

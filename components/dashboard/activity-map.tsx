@@ -3,7 +3,6 @@ import {
   addDays,
   formatDay,
   isComplete,
-  isScheduled,
   mapFilterHabits,
   weekday,
   type HabitData,
@@ -15,8 +14,9 @@ import {
   MAP_NAV_KEYS,
 } from '@/lib/map-navigation';
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-export default function ActivityMap({
+import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+
+const ActivityMap = memo(function ActivityMap({
   data,
   today,
   onSelect,
@@ -27,6 +27,7 @@ export default function ActivityMap({
 }) {
   const [year, setYear] = useState(Number(today.slice(0, 4))),
     [habitId, setHabitId] = useState('all'),
+    [showInfo, setShowInfo] = useState(false),
     [focusedDay, setFocusedDay] = useState(() =>
       initialMapDay(Number(today.slice(0, 4)), today),
     );
@@ -43,32 +44,78 @@ export default function ActivityMap({
       el.scrollLeft = Math.max(0, week * 17 - el.clientWidth * 0.65);
     } else if (el) el.scrollLeft = 0;
   }, [year, currentYear, today]);
-  const filterHabits = mapFilterHabits(data.habits);
+
+  const filterHabits = useMemo(() => mapFilterHabits(data.habits), [data.habits]);
   const activeHabitId =
     habitId === 'all' || filterHabits.some((h) => h.id === habitId) ? habitId : 'all';
-  const habits =
-    activeHabitId === 'all' ? data.habits : data.habits.filter((h) => h.id === activeHabitId);
-  const ids = new Set(habits.map((h) => h.id));
-  const counts = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const c of data.checkins)
-      if (
-        isComplete(c) &&
-        (activeHabitId === 'all' || c.habit_id === activeHabitId) &&
-        c.completed_on <= today
-      )
-        m.set(c.completed_on, (m.get(c.completed_on) ?? 0) + 1);
-    return m;
-  }, [data.checkins, activeHabitId, today]);
-  const first = `${year}-01-01`,
-    last = `${year}-12-31`,
-    start = addDays(first, -weekday(first));
-  const columns = Math.ceil(
-    ((Date.parse(`${last}T12:00Z`) - Date.parse(`${start}T12:00Z`)) / 86400000 + 1) / 7,
-  );
-  const weeks = Array.from({ length: columns }, (_, w) =>
-    Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)),
-  );
+
+  const { columns, weekGrid, yearlyCount, activeDays } = useMemo(() => {
+    const selectedHabits =
+      activeHabitId === 'all' ? data.habits : data.habits.filter((h) => h.id === activeHabitId);
+    const ids = new Set(selectedHabits.map((h) => h.id));
+    const habitsByWeekday: Array<Array<{ start_date: string; archived_at: string | null }>> =
+      Array.from({ length: 7 }, () => []);
+    for (const h of selectedHabits) {
+      for (const dow of h.weekdays) {
+        if (dow >= 0 && dow < 7) habitsByWeekday[dow].push(h);
+      }
+    }
+
+    const counts = new Map<string, number>();
+    const yearPrefix = String(year);
+    let totalYearly = 0;
+    const yearActiveDates = new Set<string>();
+    for (const c of data.checkins) {
+      if (!isComplete(c) || c.completed_on > today) continue;
+      if (activeHabitId !== 'all' && c.habit_id !== activeHabitId) continue;
+      counts.set(c.completed_on, (counts.get(c.completed_on) ?? 0) + 1);
+      if (ids.has(c.habit_id) && c.completed_on.startsWith(yearPrefix)) {
+        totalYearly++;
+        yearActiveDates.add(c.completed_on);
+      }
+    }
+
+    const first = `${year}-01-01`;
+    const last = `${year}-12-31`;
+    const start = addDays(first, -weekday(first));
+    const cols = Math.ceil(
+      ((Date.parse(`${last}T12:00Z`) - Date.parse(`${start}T12:00Z`)) / 86400000 + 1) / 7,
+    );
+
+    const grid = Array.from({ length: cols }, (_, w) => {
+      const days = Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d));
+      const monthDay = days.find((d) => d.slice(8) === '01' && d >= first && d <= last);
+      const monthLabel = monthDay
+        ? formatDay(monthDay, { month: 'short' }).replace('.', '')
+        : w === 0
+          ? 'jan'
+          : '';
+      const cells = days.map((day, dow) => {
+        const outside = day < first || day > last;
+        const count = counts.get(day) ?? 0;
+        let due = 0;
+        if (count > 0) {
+          for (const h of habitsByWeekday[dow]) {
+            if (day >= h.start_date && (!h.archived_at || day <= h.archived_at)) due++;
+          }
+        }
+        const level = !count
+          ? 0
+          : Math.min(4, Math.max(1, Math.ceil((count / Math.max(due, count)) * 4)));
+        const label = `${formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' })}: ${count} ${count === 1 ? 'hábito concluído' : 'hábitos concluídos'}`;
+        return { day, dow, outside, level, label };
+      });
+      return { key: days[0], monthLabel, cells };
+    });
+
+    return {
+      columns: cols,
+      weekGrid: grid,
+      yearlyCount: totalYearly,
+      activeDays: yearActiveDates.size,
+    };
+  }, [data.habits, data.checkins, activeHabitId, year, today]);
+
   // Roving tabindex: um único ponto de Tab para a grade inteira. O dia do
   // ponto de Tab é o último focado trazido para o ano exibido, então trocar
   // de ano ou de filtro nunca deixa o Tab apontando para célula inexistente.
@@ -87,27 +134,32 @@ export default function ActivityMap({
     setFocusedDay(next);
     cellRefs.current.get(next)?.focus();
   };
-  const yearly = data.checkins.filter(
-    (c) =>
-      isComplete(c) &&
-      ids.has(c.habit_id) &&
-      c.completed_on.startsWith(String(year)) &&
-      c.completed_on <= today,
-  );
-  const activeDays = new Set(yearly.map((c) => c.completed_on)).size;
+
   return (
     <section className="panel activity-panel" aria-label="Mapa de atividade anual">
       <div className="section-heading">
         <div>
           <div className="title-with-info">
             <h2>Sua constância, em cores</h2>
-            <Info
-              size={15}
-              className="muted"
-              aria-label="Cada quadrado representa um dia; a intensidade indica a proporção de hábitos concluídos."
-            />
+            <button
+              type="button"
+              className="info-button"
+              aria-label="Como ler o mapa de atividade"
+              aria-expanded={showInfo}
+              aria-controls="activity-map-info"
+              title="Cada quadrado representa um dia; a intensidade indica a proporção de hábitos concluídos."
+              onClick={() => setShowInfo((open) => !open)}
+            >
+              <Info size={15} aria-hidden="true" />
+            </button>
           </div>
           <p>Cada quadradinho é um passo na direção de quem você quer ser.</p>
+          {showInfo && (
+            <p id="activity-map-info" className="map-info-note" role="note">
+              Cada quadrado representa um dia; a intensidade indica a proporção de hábitos
+              concluídos.
+            </p>
+          )}
         </div>
         <div className="map-controls">
           <select
@@ -165,59 +217,41 @@ export default function ActivityMap({
             aria-colcount={columns}
             onKeyDown={onGridKeyDown}
           >
-            {weeks.map((days, index) => {
-              const monthDay = days.find((d) => d.slice(8) === '01' && d >= first && d <= last);
-              return (
-                <div className="map-week" role="presentation" key={days[0]}>
-                  <span className="month-label">
-                    {monthDay
-                      ? formatDay(monthDay, { month: 'short' }).replace('.', '')
-                      : index === 0
-                        ? 'jan'
-                        : ''}
+            {weekGrid.map((week, index) => (
+              <div className="map-week" role="presentation" key={week.key}>
+                <span className="month-label">{week.monthLabel}</span>
+                {week.cells.map(({ day, dow, outside, level, label }) => (
+                  <span
+                    key={day}
+                    className="map-cell-wrap"
+                    role="gridcell"
+                    aria-rowindex={dow + 1}
+                    aria-colindex={index + 1}
+                  >
+                    <button
+                      ref={(el) => {
+                        if (el) cellRefs.current.set(day, el);
+                        else cellRefs.current.delete(day);
+                      }}
+                      data-day={day}
+                      className={`map-cell level-${level} ${outside ? 'outside' : ''} ${day > today ? 'future' : ''} ${day === today ? 'today' : ''}`}
+                      disabled={outside || day > today}
+                      tabIndex={day === tabDay ? 0 : -1}
+                      title={label}
+                      aria-label={label}
+                      onFocus={() => setFocusedDay(day)}
+                      onClick={() => onSelect(day)}
+                    />
                   </span>
-                  {days.map((day) => {
-                    const outside = day < first || day > last;
-                    const count = counts.get(day) ?? 0;
-                    const due = habits.filter((h) => isScheduled(h, day)).length;
-                    const level = !count
-                      ? 0
-                      : Math.min(4, Math.max(1, Math.ceil((count / Math.max(due, count)) * 4)));
-                    const label = `${formatDay(day, { day: 'numeric', month: 'long', year: 'numeric' })}: ${count} ${count === 1 ? 'hábito concluído' : 'hábitos concluídos'}`;
-                    return (
-                      <span
-                        key={day}
-                        className="map-cell-wrap"
-                        role="gridcell"
-                        aria-rowindex={weekday(day) + 1}
-                        aria-colindex={index + 1}
-                      >
-                        <button
-                          ref={(el) => {
-                            if (el) cellRefs.current.set(day, el);
-                            else cellRefs.current.delete(day);
-                          }}
-                          data-day={day}
-                          className={`map-cell level-${level} ${outside ? 'outside' : ''} ${day > today ? 'future' : ''} ${day === today ? 'today' : ''}`}
-                          disabled={outside || day > today}
-                          tabIndex={day === tabDay ? 0 : -1}
-                          title={label}
-                          aria-label={label}
-                          onFocus={() => setFocusedDay(day)}
-                          onClick={() => onSelect(day)}
-                        />
-                      </span>
-                    );
-                  })}
-                </div>
-              );
-            })}
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>
       <div className="map-footer">
         <p>
-          <strong>{yearly.length.toLocaleString('pt-BR')}</strong> hábitos concluídos em{' '}
+          <strong>{yearlyCount.toLocaleString('pt-BR')}</strong> hábitos concluídos em{' '}
           <strong>{activeDays}</strong> dias{year === currentYear ? ' neste ano' : ` em ${year}`}
         </p>
         <div className="map-legend">
@@ -230,4 +264,6 @@ export default function ActivityMap({
       </div>
     </section>
   );
-}
+});
+
+export default ActivityMap;

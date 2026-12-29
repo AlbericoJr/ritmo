@@ -62,7 +62,9 @@ export function AppSidebar({
         {navigation.map((n) => (
           <button
             key={n.id}
+            type="button"
             className={`nav-item ${tab === n.id ? 'active' : ''}`}
+            aria-current={tab === n.id ? 'page' : undefined}
             onClick={() => onNavigate(n.id)}
           >
             <n.icon size={19} strokeWidth={1.8} />

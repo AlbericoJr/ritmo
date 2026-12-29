@@ -1,7 +1,6 @@
 'use client';
-import type { Checkin } from '@/lib/habits';
 import { HabitCard } from '@/components/habits/habit-card';
-import { type Habit } from '@/lib/habits';
+import { CATEGORIES, type Checkin, type Habit } from '@/lib/habits';
 import {
   Archive,
   CalendarDays,
@@ -98,7 +97,7 @@ export function HabitsSection({
       </div>
       <div className="habits-toolbar">
         <div className="filter-tabs" aria-label="Filtrar hábitos por categoria">
-          {['Todos', 'Saúde', 'Aprendizado', 'Bem-estar'].map((category) => (
+          {['Todos', ...CATEGORIES].map((category) => (
             <button
               key={category}
               className={filter === category ? 'active' : ''}
@@ -179,10 +178,16 @@ export function HabitsSection({
               if (search || filter !== 'Todos') {
                 onSearchChange('');
                 onFilterChange('Todos');
+              } else if (archived) {
+                onArchivedChange(false);
               } else onNew();
             }}
           >
-            {search || filter !== 'Todos' ? 'Limpar filtros' : 'Criar meu primeiro hábito'}
+            {search || filter !== 'Todos'
+              ? 'Limpar filtros'
+              : archived
+                ? 'Ver hábitos ativos'
+                : 'Criar meu primeiro hábito'}
           </button>
         </div>
       )}

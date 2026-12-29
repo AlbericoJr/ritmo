@@ -19,8 +19,15 @@ export type HabitData = { habits: Habit[]; checkins: Checkin[] };
 export type HabitInput = Pick<Habit, 'name' | 'description' | 'category' | 'icon' | 'color' | 'weekdays' | 'goal_amount' | 'goal_unit' | 'remind_at' | 'remind_timezone'>;
 export const QUANTITY_UNITS = ['L', 'mL', 'min', 'páginas', 'copos', 'km', 'passos', 'vezes'];
 export const formatQuantity = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format;
+const todayFormatters = new Map<string, Intl.DateTimeFormat>();
 export function todayKey(date = new Date(), timeZone?: string): string {
-  const p = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date);
+  const key = timeZone ?? '__local__';
+  let formatter = todayFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+    if (todayFormatters.size < 32) todayFormatters.set(key, formatter);
+  }
+  const p = formatter.formatToParts(date);
   const get = (type: string) => p.find(x => x.type === type)!.value;
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
@@ -30,8 +37,15 @@ export function addDays(day: string, count: number): string {
 }
 export function weekday(day: string) { return (parseDay(day).getUTCDay() + 6) % 7; }
 export function weekDays(day: string) { const monday = addDays(day, -weekday(day)); return Array.from({ length: 7 }, (_, i) => addDays(monday, i)); }
+const dayFormatters = new Map<string, Intl.DateTimeFormat>();
 export function formatDay(day: string, options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long' }) {
-  return new Intl.DateTimeFormat('pt-BR', { ...options, timeZone: 'UTC' }).format(parseDay(day));
+  const key = JSON.stringify(Object.entries(options).sort(([a], [b]) => a.localeCompare(b)));
+  let formatter = dayFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('pt-BR', { ...options, timeZone: 'UTC' });
+    if (dayFormatters.size < 32) dayFormatters.set(key, formatter);
+  }
+  return formatter.format(parseDay(day));
 }
 export function isScheduled(habit: Habit, day: string): boolean {
   return day >= habit.start_date && (!habit.archived_at || day <= habit.archived_at) && habit.weekdays.includes(weekday(day));
@@ -45,6 +59,26 @@ export function isComplete(checkin: Checkin) {
 export function isDone(checkins: Checkin[], id: string, day: string) {
   const entry = checkinFor(checkins, id, day);
   return !!entry && isComplete(entry);
+}
+function completedSetForHabit(checkins: Checkin[], habitId: string): Set<string> {
+  const dates = new Set<string>();
+  for (const c of checkins) {
+    if (c.habit_id === habitId && isComplete(c)) dates.add(c.completed_on);
+  }
+  return dates;
+}
+function completedByHabitMap(checkins: Checkin[]): Map<string, Set<string>> {
+  const map = new Map<string, Set<string>>();
+  for (const c of checkins) {
+    if (!isComplete(c)) continue;
+    let dates = map.get(c.habit_id);
+    if (!dates) {
+      dates = new Set<string>();
+      map.set(c.habit_id, dates);
+    }
+    dates.add(c.completed_on);
+  }
+  return map;
 }
 export function dailyGoal(habit: Habit, entry?: Checkin) {
   return {
@@ -64,17 +98,22 @@ export function parseQuantity(value: string) {
 }
 export function weeklyProgress(habit: Habit, checkins: Checkin[], reference: string) {
   const due = weekDays(reference).filter(day => isScheduled(habit, day));
-  const done = due.filter(day => isDone(checkins, habit.id, day)).length;
-  return { done, total: due.length, percent: due.length ? Math.round(done / due.length * 100) : 0 };
+  if (!due.length) return { done: 0, total: 0, percent: 0 };
+  const completed = completedSetForHabit(checkins, habit.id);
+  const done = due.filter(day => completed.has(day)).length;
+  return { done, total: due.length, percent: Math.round(done / due.length * 100) };
 }
 // An unfinished current day does not break a streak until the day ends.
 // Rest days are skipped, so three scheduled workouts form a streak of three.
 export function habitStreak(habit: Habit, checkins: Checkin[], today: string) {
+  const completed = completedSetForHabit(checkins, habit.id);
+  const scheduledWeekdays = new Set(habit.weekdays);
   let count = 0;
   let day = habit.archived_at && habit.archived_at < today ? habit.archived_at : today;
-  for (; day >= habit.start_date; day = addDays(day, -1)) {
-    if (!isScheduled(habit, day)) continue;
-    if (isDone(checkins, habit.id, day)) count++;
+  let dayOfWeek = weekday(day);
+  for (; day >= habit.start_date; day = addDays(day, -1), dayOfWeek = (dayOfWeek + 6) % 7) {
+    if (!scheduledWeekdays.has(dayOfWeek)) continue;
+    if (completed.has(day)) count++;
     else if (day !== today) break;
   }
   return count;
@@ -93,11 +132,28 @@ export function longestActivityStreak(checkins: Checkin[], today: string) {
 }
 export function overview(data: HabitData, today: string) {
   const active = data.habits.filter(h => !h.archived_at);
-  const due = active.filter(h => isScheduled(h, today));
-  const done = due.filter(h => isDone(data.checkins, h.id, today)).length;
-  const weekly = active.map(h => weeklyProgress(h, data.checkins, today));
-  const weeklyDone = weekly.reduce((s, w) => s + w.done, 0), weeklyTotal = weekly.reduce((s, w) => s + w.total, 0);
-  return { active: active.length, due: due.length, done, streak: activityStreak(data.checkins, today), weeklyDone, weeklyTotal, percent: weeklyTotal ? Math.round(weeklyDone / weeklyTotal * 100) : 0 };
+  const completedByHabit = completedByHabitMap(data.checkins);
+  const currentWeek = weekDays(today);
+  const todayDow = weekday(today);
+  let due = 0;
+  let done = 0;
+  let weeklyDone = 0;
+  let weeklyTotal = 0;
+  for (const h of active) {
+    const completed = completedByHabit.get(h.id);
+    if (today >= h.start_date && h.weekdays.includes(todayDow)) {
+      due++;
+      if (completed?.has(today)) done++;
+    }
+    for (let i = 0; i < 7; i++) {
+      const day = currentWeek[i];
+      if (day >= h.start_date && h.weekdays.includes(i)) {
+        weeklyTotal++;
+        if (completed?.has(day)) weeklyDone++;
+      }
+    }
+  }
+  return { active: active.length, due, done, streak: activityStreak(data.checkins, today), weeklyDone, weeklyTotal, percent: weeklyTotal ? Math.round(weeklyDone / weeklyTotal * 100) : 0 };
 }
 // A day only closes at 100% when every habit scheduled for it is done;
 // archived habits still count for days up to their archive date.
@@ -152,8 +208,11 @@ export function makeDemo(today: string): HabitData {
   }});
   return { habits, checkins };
 }
+export function normalizeSearchText(value: string) {
+  return value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
 export function suggestedStyle(name: string): Pick<HabitInput, 'category' | 'color' | 'icon'> {
-  const text = name.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const text = normalizeSearchText(name);
   if (/agua|hidrat/.test(text)) return { category: 'Saúde', color: 'blue', icon: 'droplet' };
   if (/ler|leitura|livro/.test(text)) return { category: 'Aprendizado', color: 'orange', icon: 'book' };
   if (/cod|program|react|estud|ingles|espanhol|typescript|javascript|python|flutter|kotlin/.test(text)) return { category: 'Aprendizado', color: 'green', icon: 'code' };

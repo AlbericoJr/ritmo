@@ -20,13 +20,19 @@ create function ritmo_private.dispatch_reminders() returns void
 language plpgsql security invoker set search_path = '' as $$
 declare
   token text;
+  reminders_url text;
   request_id bigint;
 begin
   select decrypted_secret into token from vault.decrypted_secrets where name = 'ritmo_push_cron_token';
   if token is null then raise exception 'Ritmo reminder token unavailable'; end if;
 
+  select decrypted_secret into reminders_url from vault.decrypted_secrets where name = 'ritmo_reminders_url';
+  if reminders_url is null or reminders_url not like 'https://%/functions/v1/ritmo-reminders' then
+    raise exception 'Ritmo reminders URL unavailable';
+  end if;
+
   request_id := net.http_post(
-    url := 'https://ybqrkqcnfacjfrirjspa.supabase.co/functions/v1/ritmo-reminders',
+    url := reminders_url,
     headers := jsonb_build_object('Authorization', 'Bearer ' || token, 'Content-Type', 'application/json'),
     body := '{}'::jsonb,
     timeout_milliseconds := 55000

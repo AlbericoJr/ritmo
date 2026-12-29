@@ -14,10 +14,12 @@ export function DeviceSettings({
   pwa,
   owner,
   onSecurity,
+  onPushChange,
 }: {
   pwa: ReturnType<typeof usePwa>;
   owner?: string;
   onSecurity: () => void;
+  onPushChange?: (enabled: boolean) => void;
 }) {
   const [subscription, setSubscription] = useState<{ owner: string; registration: ServiceWorkerRegistration; enabled: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -36,7 +38,10 @@ export function DeviceSettings({
       // deleted after an expired endpoint, instead of only reporting off.
       void reconcileDevicePush(registration, owner)
         .then((enabled) => {
-          if (active) setSubscription({ owner, registration, enabled });
+          if (active) {
+            setSubscription({ owner, registration, enabled });
+            onPushChange?.(enabled);
+          }
         })
         .catch(() => {
           if (active) setMessage('Não foi possível consultar as notificações deste dispositivo.');
@@ -45,7 +50,7 @@ export function DeviceSettings({
     return () => {
       active = false;
     };
-  }, [registration, owner, supported]);
+  }, [registration, owner, supported, onPushChange]);
 
   async function changePush() {
     if (!owner || !registration) return;
@@ -54,7 +59,9 @@ export function DeviceSettings({
     try {
       if (push) await disableDevicePush(registration, owner);
       else await enableDevicePush(registration, owner);
-      setSubscription({ owner, registration, enabled: !push });
+      const next = !push;
+      setSubscription({ owner, registration, enabled: next });
+      onPushChange?.(next);
       setMessage(
         push
           ? 'Notificações desativadas neste dispositivo.'

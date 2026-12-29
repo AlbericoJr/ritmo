@@ -78,6 +78,7 @@ export function MfaChallenge({
       description="Use o código do seu app autenticador para acessar seus hábitos."
       onClose={() => {}}
       dismissible={false}
+      initialFocus="input"
     >
       <form className="form-stack" onSubmit={verify}>
         {factors.length > 1 && (

@@ -1,8 +1,13 @@
 'use client';
 import { overview } from '@/lib/habits';
 import { CalendarDays, CheckCheck, Flame, Sprout, Target, TrendingUp } from 'lucide-react';
+import { memo } from 'react';
 
-export function SummaryCards({ stats }: { stats: ReturnType<typeof overview> }) {
+export const SummaryCards = memo(function SummaryCards({
+  stats,
+}: {
+  stats: ReturnType<typeof overview>;
+}) {
   const doneToday = stats.due ? Math.round((stats.done / stats.due) * 100) : 0;
   return (
     <section className="stats-grid" aria-label="Resumo dos hábitos">
@@ -83,4 +88,4 @@ export function SummaryCards({ stats }: { stats: ReturnType<typeof overview> }) 
       </div>
     </section>
   );
-}
+});

@@ -1,10 +1,15 @@
-const CACHE = 'ritmo-shell-v6';
+const CACHE = 'ritmo-shell-v7';
 const ROOT = '/';
 const PRECACHE = ['/offline.html', '/manifest.webmanifest', '/favicon.svg', '/ritmo-192.png', '/ritmo-512.png', '/fonts/ritmo-report-regular.ttf', '/fonts/ritmo-report-bold.ttf'];
 const assets = /\.(?:js|mjs|css|woff2|png|svg|webmanifest)$/;
 const safeAsset = url => url.origin === self.location.origin && (
   PRECACHE.includes(url.pathname) || url.pathname.startsWith('/fonts/') ||
   ((url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/assets/')) && assets.test(url.pathname))
+);
+// Intercept bare root and tab deep links (?aba=...) so notification clicks and
+// reloads on other tabs work offline, while leaving auth callbacks (?code=...) untouched.
+const isAppNavigation = url => url.pathname === ROOT && (
+  !url.search || [...url.searchParams.keys()].every(key => key === 'aba')
 );
 
 async function cacheShell(response, cache) {
@@ -37,7 +42,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   // Cache only the generic shell, never auth callbacks, user requests, or API responses.
-  if (request.mode === 'navigate' && url.pathname === ROOT && !url.search) {
+  if (request.mode === 'navigate' && isAppNavigation(url)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {

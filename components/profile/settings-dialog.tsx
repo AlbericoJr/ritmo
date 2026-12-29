@@ -6,6 +6,7 @@ import { usePwa } from '@/hooks/use-pwa';
 import { ArrowDownToLine, ArrowRight, CalendarDays, LogOut, ShieldCheck } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
 import type { ProfileAvatar } from '@/lib/profile-avatar';
+import Link from 'next/link';
 import { type FormEvent } from 'react';
 
 export function SettingsDialog({
@@ -15,6 +16,7 @@ export function SettingsDialog({
   initials,
   canEditAvatar,
   profileName,
+  savingProfile = false,
   dark,
   onClose,
   onSecurity,
@@ -26,6 +28,7 @@ export function SettingsDialog({
   onExport,
   onLogout,
   onDelete,
+  onPushChange,
 }: {
   user: User | null;
   pwa: ReturnType<typeof usePwa>;
@@ -33,6 +36,7 @@ export function SettingsDialog({
   initials: string;
   canEditAvatar: boolean;
   profileName: string;
+  savingProfile?: boolean;
   dark: boolean;
   onClose: () => void;
   onSecurity: () => void;
@@ -44,6 +48,7 @@ export function SettingsDialog({
   onExport: () => void;
   onLogout: () => void;
   onDelete: () => void;
+  onPushChange?: (enabled: boolean) => void;
 }) {
   return (
     <Modal
@@ -52,7 +57,7 @@ export function SettingsDialog({
       onClose={onClose}
     >
       <div className="settings-stack">
-        <DeviceSettings pwa={pwa} owner={user?.id} onSecurity={onSecurity} />
+        <DeviceSettings pwa={pwa} owner={user?.id} onSecurity={onSecurity} onPushChange={onPushChange} />
         {user ? (
           <>
             <div className="avatar-settings">
@@ -74,11 +79,12 @@ export function SettingsDialog({
                   required
                   minLength={2}
                   maxLength={60}
+                  disabled={savingProfile}
                   onChange={(e) => onNameChange(e.target.value)}
                 />
               </label>
-              <button className="button secondary" type="submit">
-                Salvar nome
+              <button className="button secondary" type="submit" disabled={savingProfile}>
+                {savingProfile ? 'Salvando…' : 'Salvar nome'}
               </button>
               <p className="settings-email">
                 <ShieldCheck size={15} />
@@ -132,9 +138,9 @@ export function SettingsDialog({
             Sair da conta
           </button>
         )}
-        <a className="privacy-link" href="/privacidade">
+        <Link className="privacy-link" href="/privacidade">
           Aviso de privacidade
-        </a>
+        </Link>
         {user && (
           <button className="account-delete-link" onClick={onDelete}>
             Excluir minha conta

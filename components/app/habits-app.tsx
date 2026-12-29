@@ -35,6 +35,7 @@ import {
   formatQuantity,
   isComplete,
   isScheduled,
+  normalizeSearchText,
   overview,
   todayKey,
   weekDays,
@@ -55,7 +56,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 
 import { type Tab } from '@/config/navigation';
 function hasAuthError(url: URL) {
@@ -89,7 +90,19 @@ export default function HabitsApp() {
   const [quantityDialog, setQuantityDialog] = useState<{ habit: Habit; day: string } | null>(null);
   const { user, data, loading, busy, loadError } = store;
   const avatarOwner = user && !loading && !store.mfaRequired ? user.id : undefined;
-  useLocalReminders({ registration: pwa.registration, owner: avatarOwner, data });
+  const [pushSync, setPushSync] = useState<{ owner: string; enabled: boolean } | null>(null);
+  const handlePushChange = useCallback(
+    (enabled: boolean) => {
+      if (avatarOwner) setPushSync({ owner: avatarOwner, enabled });
+    },
+    [avatarOwner],
+  );
+  useLocalReminders({
+    registration: pwa.registration,
+    owner: avatarOwner,
+    data,
+    knownEnabled: pushSync && pushSync.owner === avatarOwner ? pushSync.enabled : undefined,
+  });
   const profileAvatar = useProfileAvatar(avatarOwner);
   const [avatarEditorOwner, setAvatarEditorOwner] = useState<string | null>(null);
   const [requestedAuth, setAuth] = useState<AuthMode | null>(null),
@@ -177,19 +190,24 @@ export default function HabitsApp() {
   }, []);
   const savedName: string = user?.user_metadata?.display_name ?? '';
   const [editedName, setEditedName] = useState<{ owner: string; original: string; value: string } | null>(null);
+  const [savingProfile, setSavingProfile] = useState(false);
   const profileName = editedName && editedName.owner === user?.id && editedName.original === savedName
     ? editedName.value : savedName;
-  const stats = overview(data, today);
-  const days = weekDays(addDays(today, weekOffset * 7));
+  const stats = useMemo(() => overview(data, today), [data, today]);
+  const days = useMemo(() => weekDays(addDays(today, weekOffset * 7)), [today, weekOffset]);
+  const openHelp = useCallback(() => setHelp(true), []);
   const firstName = user?.user_metadata?.display_name?.split(' ')[0] || 'Seu espaço';
   const initials = user
     ? (user.user_metadata?.display_name || user.email || 'U').slice(0, 2).toUpperCase()
     : 'V';
+  const query = normalizeSearchText(search.trim());
   const visibleHabits = data.habits.filter(
     (h) =>
       (archived ? !!h.archived_at : !h.archived_at) &&
       (filter === 'Todos' || h.category === filter) &&
-      h.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
+      (!query ||
+        normalizeSearchText(h.name).includes(query) ||
+        normalizeSearchText(h.description).includes(query)),
   );
   function openHabitDay(habit: Habit, day: string) {
     const entry = checkinFor(data.checkins, habit.id, day);
@@ -316,17 +334,32 @@ export default function HabitsApp() {
     const a = document.createElement('a');
     a.href = href;
     a.download = `ritmo-habitos-${today}.json`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(href);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 30000);
     notify('Seu histórico foi exportado.');
   }
   async function saveProfile(e: FormEvent) {
     e.preventDefault();
-    if (!user) return;
-    const { error } = await getSupabase().auth.updateUser({
-      data: { display_name: profileName.trim() },
-    });
-    notify(error ? 'Não foi possível atualizar seu nome.' : 'Nome atualizado!', !!error);
+    if (!user || savingProfile) return;
+    const trimmed = profileName.trim();
+    if (trimmed.length < 2) {
+      notify('Informe um nome com pelo menos 2 caracteres.', true);
+      return;
+    }
+    setSavingProfile(true);
+    try {
+      const { error } = await getSupabase().auth.updateUser({
+        data: { display_name: trimmed },
+      });
+      if (!error) setEditedName(null);
+      notify(error ? 'Não foi possível atualizar seu nome.' : 'Nome atualizado!', !!error);
+    } catch {
+      notify('Não foi possível atualizar seu nome.', true);
+    } finally {
+      setSavingProfile(false);
+    }
   }
   function openAvatarEditor() {
     if (!avatarOwner) return;
@@ -558,7 +591,7 @@ export default function HabitsApp() {
                   data={data}
                   today={today}
                   onDay={setSelectedDay}
-                  onHelp={() => setHelp(true)}
+                  onHelp={openHelp}
                 />
               )}
               {tab === 'stats' && (
@@ -717,6 +750,7 @@ export default function HabitsApp() {
           initials={initials}
           canEditAvatar={!!avatarOwner}
           profileName={profileName}
+          savingProfile={savingProfile}
           dark={dark}
           onClose={() => setSettings(false)}
           onSecurity={() => {
@@ -740,6 +774,7 @@ export default function HabitsApp() {
             setSettings(false);
             setDeleteAccount(true);
           }}
+          onPushChange={handlePushChange}
         />
       )}
       {access === 'app' &&

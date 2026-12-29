@@ -88,7 +88,7 @@ O painel foi organizado para apresentar rapidamente:
 - Quando cada atividade foi realizada.
 - Quais conquistas já foram alcançadas.
 
-As informações são apresentadas em cartões, gráficos e calendários com uma identidade visual em azul e violeta, com suporte a tema claro e escuro.
+As informações são apresentadas em cartões, gráficos e calendários com uma identidade visual em verde-folha sobre papel quente, com suporte a tema claro e escuro.
 
 ---
 

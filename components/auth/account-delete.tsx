@@ -32,6 +32,7 @@ export function AccountDelete({
       description="Sua conta, seus hábitos, suas marcações e seus lembretes serão apagados. Você pode exportar seu histórico em Configurações antes de continuar."
       onClose={onClose}
       dismissible={!submitting}
+      initialFocus="input"
     >
       <form className="form-stack" onSubmit={submit}>
         <label>
